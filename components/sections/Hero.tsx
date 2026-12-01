@@ -1,4 +1,5 @@
 import dynamic from 'next/dynamic'
+import Horizon from '@/components/Horizon'
 import { Reveal, ArrowUpRight } from '@/components/ui'
 import HeroHeadline from '@/components/sections/HeroHeadline'
 import SocialLinks from '@/components/SocialLinks'
@@ -14,6 +15,7 @@ export default function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-gradient-to-b from-surface/70 to-transparent"
       />
+      <Horizon />
 
       <div className="shell relative pb-16 pt-28 md:pb-24 md:pt-36">
         <div className="grid gap-16 md:grid-cols-12 md:items-center md:gap-10">

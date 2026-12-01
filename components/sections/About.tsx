@@ -1,10 +1,12 @@
 import TextReveal from '@/components/TextReveal'
+import SectionNumeral from '@/components/SectionNumeral'
 import { Reveal, SectionLabel } from '@/components/ui'
 import { facts, site } from '@/lib/site'
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 border-b border-line">
+    <section id="about" className="relative isolate scroll-mt-24 overflow-hidden border-b border-line">
+      <SectionNumeral value="01" />
       <div className="shell grid gap-12 py-24 md:grid-cols-12 md:gap-10 md:py-32">
         <div className="md:col-span-4">
           <Reveal>

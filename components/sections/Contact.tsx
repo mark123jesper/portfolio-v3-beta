@@ -1,10 +1,12 @@
 import TextReveal from '@/components/TextReveal'
+import SectionNumeral from '@/components/SectionNumeral'
 import { Reveal, SectionLabel, ArrowUpRight, SocialIcon } from '@/components/ui'
 import { site, socials } from '@/lib/site'
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24">
+    <section id="contact" className="relative isolate scroll-mt-24 overflow-hidden">
+      <SectionNumeral value="05" />
       <div className="shell py-24 md:py-32">
         <div className="grid gap-14 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-7">

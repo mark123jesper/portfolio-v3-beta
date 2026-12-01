@@ -1,13 +1,15 @@
 import Link from 'next/link'
 
 import TextReveal from '@/components/TextReveal'
+import SectionNumeral from '@/components/SectionNumeral'
 import { Reveal, SectionLabel, Tag, ArrowUpRight } from '@/components/ui'
 import { clientWork, featuredProjects, moreProjects } from '@/lib/site'
 import { avifSrcSet, colorOf, sizeOf, webpSrcSet } from '@/lib/images'
 
 export default function Work() {
   return (
-    <section id="work" className="scroll-mt-24 border-b border-line">
+    <section id="work" className="relative isolate scroll-mt-24 overflow-hidden border-b border-line">
+      <SectionNumeral value="02" />
       <div className="shell py-24 md:py-32">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
