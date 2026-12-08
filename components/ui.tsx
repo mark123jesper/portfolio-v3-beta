@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
 
-const EASE = [0.22, 1, 0.36, 1] as const
+import { DISTANCE, DURATION, EASE_OUT as EASE } from '@/lib/motion'
 
 export function Reveal({
   children,
@@ -19,10 +19,10 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 26 }}
+      initial={reduce ? false : { opacity: 0, y: DISTANCE.reveal }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-70px' }}
-      transition={{ duration: 0.75, delay, ease: EASE }}
+      transition={{ duration: DURATION.reveal, delay, ease: EASE }}
     >
       {children}
     </motion.div>

@@ -1,12 +1,11 @@
-import dynamic from 'next/dynamic'
+import CounterDrift from '@/components/CounterDrift'
 import Horizon from '@/components/Horizon'
 import { Reveal, ArrowUpRight } from '@/components/ui'
 import HeroHeadline from '@/components/sections/HeroHeadline'
+import ProfileStage from '@/components/three/ProfileStage'
 import SocialLinks from '@/components/SocialLinks'
 import StatValue from '@/components/StatValue'
 import { site, stats } from '@/lib/site'
-
-const ProfileStage = dynamic(() => import('@/components/three/ProfileScene'), { ssr: false })
 
 export default function Hero() {
   return (
@@ -60,7 +59,7 @@ export default function Hero() {
           </div>
 
           <Reveal delay={0.2} className="md:col-span-5">
-            <div className="relative mx-auto max-w-[340px] md:ml-auto md:mr-0">
+            <CounterDrift className="relative mx-auto max-w-[340px] md:ml-auto md:mr-0">
               <div
                 aria-hidden
                 className="absolute -inset-3 rounded-[190px_190px_32px_32px] bg-accent/10"
@@ -77,7 +76,7 @@ export default function Hero() {
                 <p className="font-display text-lg leading-none text-ink">{site.name}</p>
                 <p className="label mt-2 text-muted">{site.role}</p>
               </div>
-            </div>
+            </CounterDrift>
           </Reveal>
         </div>
 

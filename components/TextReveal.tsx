@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 
-const EASE = [0.22, 1, 0.36, 1] as const
+import { DURATION, EASE_OUT as EASE } from '@/lib/motion'
 
 const normalise = (word: string) => word.replace(/[^\p{L}\p{N}’'-]/gu, '').toLowerCase()
 
@@ -44,7 +44,7 @@ export default function TextReveal({
                 className={`inline-block ${accented.has(normalise(word)) ? 'italic text-accent' : ''}`}
                 variants={{
                   hidden: { y: reduce ? 0 : '112%' },
-                  visible: { y: 0, transition: { duration: 0.9, ease: EASE } },
+                  visible: { y: 0, transition: { duration: DURATION.word, ease: EASE } },
                 }}
               >
                 {word}

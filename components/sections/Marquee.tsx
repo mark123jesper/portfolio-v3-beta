@@ -1,39 +1,43 @@
 'use client'
 
-import { useReducedMotion } from 'framer-motion'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import { useEffect, useRef } from 'react'
+
+import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { useMotionPreference } from '@/lib/motion'
 import { marqueeWords } from '@/lib/site'
 import { useViewportActive } from '@/lib/useViewport'
 
 export default function Marquee() {
   const { ref: root, active } = useViewportActive<HTMLDivElement>()
   const loopRef = useRef<gsap.core.Tween | null>(null)
-  const reduceMotion = useReducedMotion()
+  const reduced = useMotionPreference()
 
   useEffect(() => {
     const element = root.current
     const track = element?.querySelector<HTMLElement>('[data-track]')
-    if (!element || !track || reduceMotion) return
-
-    gsap.registerPlugin(ScrollTrigger)
+    if (!element || !track || reduced) return
 
     const loop = gsap.to(track, { xPercent: -50, duration: 30, ease: 'none', repeat: -1 })
     loop.pause()
     loopRef.current = loop
 
+    // The strip answers the scroll: faster with speed, backwards on the way up,
+    // and a couple of degrees of skew that settles with it. All transforms, so
+    // nothing here can trigger a re-layout while the page is moving.
+    const skew = gsap.quickTo(track, 'skewX', { duration: 0.5, ease: 'power2.out' })
+
     // One timer that re-arms itself, rather than a clear/set pair allocated on
     // every scroll tick just to learn that scrolling is still going on.
     let settle = 0
     let settleAt = 0
-    const slowDown = () => {
+    const rest = () => {
       settle = 0
       if (performance.now() < settleAt) {
-        settle = window.setTimeout(slowDown, 60)
+        settle = window.setTimeout(rest, 60)
         return
       }
       loop.timeScale(1)
+      skew(0)
     }
 
     const trigger = ScrollTrigger.create({
@@ -41,10 +45,12 @@ export default function Marquee() {
       start: 'top bottom',
       end: 'bottom top',
       onUpdate: (self) => {
-        // Scrolling speeds the loop up, then it settles back to its idle pace.
-        loop.timeScale(gsap.utils.clamp(1, 3.5, 1 + Math.abs(self.getVelocity()) / 900))
+        const velocity = self.getVelocity()
+        const speed = gsap.utils.clamp(1, 3.5, 1 + Math.abs(velocity) / 900)
+        loop.timeScale(velocity < 0 ? -Math.min(2, speed) : speed)
+        skew(gsap.utils.clamp(-3, 3, velocity / 900))
         settleAt = performance.now() + 160
-        if (!settle) settle = window.setTimeout(slowDown, 160)
+        if (!settle) settle = window.setTimeout(rest, 160)
       },
     })
 
@@ -61,7 +67,7 @@ export default function Marquee() {
       element.removeEventListener('mouseenter', pause)
       element.removeEventListener('mouseleave', resume)
     }
-  }, [reduceMotion, root])
+  }, [reduced, root])
 
   // Run only while the strip is on screen and the tab is visible.
   useEffect(() => {

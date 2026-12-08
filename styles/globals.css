@@ -157,3 +157,55 @@ html.custom-cursor .cursor-ring[data-hover='true'] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Focus moved into a section by an anchor is the feedback; ringing the whole
+   section would read as an error state. */
+[data-scroll-target]:focus {
+  outline: none;
+}
+
+/* Theme change: the browser's view transition crossfades the palette */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* A route change fades the incoming page in; see components/PageTransition */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Case-study images settle as they travel through the viewport. Driven by the
+   scroll position itself, so it runs on the compositor and costs no JS; where
+   `animation-timeline` is unsupported the picture is simply still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .media-settle > :first-child {
+      animation: media-settle linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes media-settle {
+  from {
+    transform: scale(1.04) translateY(-1.2%);
+  }
+
+  to {
+    transform: scale(1) translateY(1.2%);
+  }
+}

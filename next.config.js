@@ -1,4 +1,3 @@
-/** @type {import('next').NextConfig} */
 const dev = process.env.NODE_ENV !== 'production'
 
 const withPWA = require('next-pwa')({

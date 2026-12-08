@@ -26,9 +26,18 @@ const SITE_FILES = [
   'pages/index.tsx',
   'pages/work/index.tsx',
   'components/sections',
+  'components/three',
   'components/Nav.tsx',
   'components/Footer.tsx',
   'components/PageHead.tsx',
+  'components/SmoothScroll.tsx',
+  'components/Horizon.tsx',
+  'components/SectionNumeral.tsx',
+  'components/PageTransition.tsx',
+  'components/CounterDrift.tsx',
+  'components/MediaSettle.tsx',
+  'lib/motion.ts',
+  'pages/_app.tsx',
   'styles/globals.css',
 ]
 

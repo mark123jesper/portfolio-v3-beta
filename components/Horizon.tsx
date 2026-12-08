@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 import { gsap } from '@/lib/gsap'
+import { SCROLL, useMotionPreference } from '@/lib/motion'
 
 /**
  * Concentric arcs rising out of the bottom of the hero, with a warm glow
@@ -29,16 +30,17 @@ const CX = 500
 
 export default function Horizon() {
   const root = useRef<HTMLDivElement>(null)
+  const reduced = useMotionPreference()
 
   useEffect(() => {
     const host = root.current
-    if (!host) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!host || reduced) return
 
     const context = gsap.context(() => {
       const hero = host.closest('section')
       const arcs = gsap.utils.toArray<SVGSVGElement>('[data-arc]', host)
       const glow = host.querySelector('[data-glow]')
+      const layers = [glow, ...arcs].filter((layer): layer is Element => layer !== null)
 
       const timeline = gsap.timeline({
         // GSAP's own default is half a second; every tween here is one whole
@@ -49,8 +51,13 @@ export default function Horizon() {
           trigger: hero ?? host,
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.6,
+          scrub: SCROLL.scrub,
           invalidateOnRefresh: true,
+          // Promote the layers only while the hero is the thing on screen;
+          // keeping four full-size SVG layers composited for the whole session
+          // costs memory on a phone long after the hero is gone.
+          onToggle: (self) =>
+            gsap.set(layers, { willChange: self.isActive ? 'transform' : 'auto' }),
         },
       })
 
@@ -68,7 +75,7 @@ export default function Horizon() {
     }, host)
 
     return () => context.revert()
-  }, [])
+  }, [reduced])
 
   return (
     <div
@@ -78,7 +85,7 @@ export default function Horizon() {
     >
       <div
         data-glow
-        className="absolute inset-x-0 bottom-0 h-[78vh] bg-[radial-gradient(ellipse_58%_70%_at_50%_100%,rgb(var(--accent)/0.17),transparent_72%)] dark:bg-[radial-gradient(ellipse_58%_70%_at_50%_100%,rgb(var(--accent)/0.13),transparent_72%)] will-change-transform"
+        className="absolute inset-x-0 bottom-0 h-[78vh] bg-[radial-gradient(ellipse_58%_70%_at_50%_100%,rgb(var(--accent)/0.17),transparent_72%)] dark:bg-[radial-gradient(ellipse_58%_70%_at_50%_100%,rgb(var(--accent)/0.13),transparent_72%)]"
       />
 
       {ARCS.map((arc) => (
@@ -87,7 +94,7 @@ export default function Horizon() {
           data-arc
           viewBox="0 0 1000 1000"
           preserveAspectRatio="none"
-          className={`absolute inset-0 h-full w-full text-accent ${arc.className} will-change-transform`}
+          className={`absolute inset-0 h-full w-full text-accent ${arc.className}`}
         >
           <circle
             cx={CX}

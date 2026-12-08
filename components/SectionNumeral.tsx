@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 import { gsap } from '@/lib/gsap'
+import { SCROLL, useMotionPreference } from '@/lib/motion'
 
 /**
  * The section index, drawn at display size in outline and set behind the
@@ -14,15 +15,16 @@ import { gsap } from '@/lib/gsap'
  */
 export default function SectionNumeral({ value }: { value: string }) {
   const root = useRef<HTMLDivElement>(null)
+  const reduced = useMotionPreference()
 
   useEffect(() => {
     const host = root.current
-    if (!host) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!host || reduced) return
 
     const context = gsap.context(() => {
       const glyph = host.querySelector('[data-glyph]')
       const rule = host.querySelector('[data-rule]')
+      const marks = [glyph, rule].filter((mark): mark is Element => mark !== null)
 
       const timeline = gsap.timeline({
         // One unit of the timeline is the section's whole travel (GSAP would
@@ -32,8 +34,11 @@ export default function SectionNumeral({ value }: { value: string }) {
           trigger: host,
           start: 'top bottom',
           end: 'bottom top',
-          scrub: 0.6,
+          scrub: SCROLL.scrub,
           invalidateOnRefresh: true,
+          // A section's numeral is only composited while that section is in
+          // play, rather than for the whole page.
+          onToggle: (self) => gsap.set(marks, { willChange: self.isActive ? 'transform' : 'auto' }),
         },
       })
 
@@ -44,18 +49,18 @@ export default function SectionNumeral({ value }: { value: string }) {
     }, host)
 
     return () => context.revert()
-  }, [])
+  }, [reduced])
 
   return (
     <div ref={root} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-y-0 right-0 flex items-start justify-end gap-3 pt-14 md:gap-6 md:pt-20">
         <span
           data-rule
-          className="mt-4 h-[30vh] w-px origin-top bg-accent/30 md:mt-6 md:h-[36vh] will-change-transform"
+          className="mt-4 h-[30vh] w-px origin-top bg-accent/30 md:mt-6 md:h-[36vh]"
         />
         <span
           data-glyph
-          className="select-none pr-2 font-display text-[clamp(8rem,40vw,17rem)] font-light leading-[0.78] tracking-[-0.05em] md:pr-0 will-change-transform"
+          className="select-none pr-2 font-display text-[clamp(8rem,40vw,17rem)] font-light leading-[0.78] tracking-[-0.05em] md:pr-0"
           style={{
             color: 'transparent',
             WebkitTextStroke: '1px rgb(var(--accent) / 0.28)',

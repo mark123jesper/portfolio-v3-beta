@@ -5,6 +5,8 @@ import { ThemeProvider } from 'next-themes'
 import { Analytics } from '@vercel/analytics/react'
 
 import '@/styles/globals.css'
+import DevFrameProbe from '@/components/DevFrameProbe'
+import PageTransition from '@/components/PageTransition'
 
 const Cursor = dynamic(() => import('@/components/Cursor'), { ssr: false })
 const SmoothScroll = dynamic(() => import('@/components/SmoothScroll'), { ssr: false })
@@ -23,8 +25,11 @@ export default function App({ Component, pageProps }: AppProps) {
       <div className={`${body.variable} ${display.variable} font-sans`}>
         <SmoothScroll />
         <Cursor />
-        <Component {...pageProps} />
+        <PageTransition>
+          <Component {...pageProps} />
+        </PageTransition>
         <Analytics />
+        {process.env.NODE_ENV === 'development' && <DevFrameProbe />}
       </div>
     </ThemeProvider>
   )

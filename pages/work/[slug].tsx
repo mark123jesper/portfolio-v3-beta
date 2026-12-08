@@ -6,6 +6,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import Lightbox from '@/components/Lightbox'
+import MediaSettle from '@/components/MediaSettle'
 import PageHead from '@/components/PageHead'
 import TextReveal from '@/components/TextReveal'
 import { Reveal, SectionLabel, Tag, ArrowUpRight } from '@/components/ui'
@@ -156,27 +157,29 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
 
           <Reveal>
             <div className="shell">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcSet={avifSrcSet(study.cover.src)}
-                  sizes="(min-width: 1280px) 1152px, 92vw"
-                />
-                <source
-                  type="image/webp"
-                  srcSet={webpSrcSet(study.cover.src)}
-                  sizes="(min-width: 1280px) 1152px, 92vw"
-                />
-                <img
-                  src={study.cover.src}
-                  alt={study.cover.alt}
-                  width={coverWidth}
-                  height={coverHeight}
-                  decoding="async"
-                  style={{ backgroundColor: colorOf(study.cover.src) }}
-                  className="w-full rounded-2xl border border-line object-cover"
-                />
-              </picture>
+              <MediaSettle className="rounded-2xl border border-line">
+                <picture className="block">
+                  <source
+                    type="image/avif"
+                    srcSet={avifSrcSet(study.cover.src)}
+                    sizes="(min-width: 1280px) 1152px, 92vw"
+                  />
+                  <source
+                    type="image/webp"
+                    srcSet={webpSrcSet(study.cover.src)}
+                    sizes="(min-width: 1280px) 1152px, 92vw"
+                  />
+                  <img
+                    src={study.cover.src}
+                    alt={study.cover.alt}
+                    width={coverWidth}
+                    height={coverHeight}
+                    decoding="async"
+                    style={{ backgroundColor: colorOf(study.cover.src) }}
+                    className="block w-full object-cover"
+                  />
+                </picture>
+              </MediaSettle>
             </div>
           </Reveal>
 
@@ -258,28 +261,30 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
                           aria-label={`Open screenshot: ${shot.alt}`}
                           className="group block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                         >
-                          <picture>
-                            <source
-                              type="image/avif"
-                              srcSet={avifSrcSet(shot.src)}
-                              sizes="(min-width: 768px) 44vw, 92vw"
-                            />
-                            <source
-                              type="image/webp"
-                              srcSet={webpSrcSet(shot.src)}
-                              sizes="(min-width: 768px) 44vw, 92vw"
-                            />
-                            <img
-                              src={shot.src}
-                              alt={shot.alt}
-                              width={width}
-                              height={height}
-                              loading="lazy"
-                              decoding="async"
-                              style={{ backgroundColor: colorOf(shot.src) }}
-                              className="w-full rounded-2xl border border-line"
-                            />
-                          </picture>
+                          <MediaSettle className="rounded-2xl border border-line">
+                            <picture className="block">
+                              <source
+                                type="image/avif"
+                                srcSet={avifSrcSet(shot.src)}
+                                sizes="(min-width: 768px) 44vw, 92vw"
+                              />
+                              <source
+                                type="image/webp"
+                                srcSet={webpSrcSet(shot.src)}
+                                sizes="(min-width: 768px) 44vw, 92vw"
+                              />
+                              <img
+                                src={shot.src}
+                                alt={shot.alt}
+                                width={width}
+                                height={height}
+                                loading="lazy"
+                                decoding="async"
+                                style={{ backgroundColor: colorOf(shot.src) }}
+                                className="block w-full"
+                              />
+                            </picture>
+                          </MediaSettle>
                         </button>
                         <figcaption className="mt-4 text-sm leading-relaxed text-muted">{shot.caption}</figcaption>
                       </figure>

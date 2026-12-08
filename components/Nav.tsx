@@ -1,12 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { AnimatePresence, motion, useReducedMotion, useScroll, type Variants } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
 import BrandMark from '@/components/BrandMark'
 import ThemeToggle from '@/components/ThemeToggle'
 import { getLenis } from '@/lib/lenis'
+import { EASE_OUT } from '@/lib/motion'
+import { subscribeProgress } from '@/lib/scroll-progress'
 import { site } from '@/lib/site'
 
 const sections = [
@@ -17,7 +19,7 @@ const sections = [
   { id: 'contact', label: 'Contact' },
 ]
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+const EASE = EASE_OUT
 
 const panel: Variants = {
   closed: {
@@ -48,8 +50,8 @@ const stillItem: Variants = {
 
 export default function Nav() {
   const { pathname } = useRouter()
-  const { scrollYProgress } = useScroll()
   const reduce = useReducedMotion()
+  const progress = useRef<HTMLDivElement>(null)
   const onHome = pathname === '/'
   const prefix = onHome ? '' : '/'
   const [scrolled, setScrolled] = useState(false)
@@ -67,6 +69,16 @@ export default function Nav() {
 
     return () => lenis.start()
   }, [open])
+
+  // The rule under the header is page progress, driven from the one place the
+  // site measures it: a direct style write, so it never re-renders the header.
+  useEffect(
+    () =>
+      subscribeProgress((value) => {
+        if (progress.current) progress.current.style.transform = `scaleX(${value})`
+      }),
+    [],
+  )
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -163,12 +175,12 @@ export default function Nav() {
           </div>
         </nav>
 
-        <motion.div
+        <div
+          ref={progress}
           aria-hidden
-          style={{ scaleX: scrollYProgress }}
-          animate={{ opacity: scrolled ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
-          className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent/70"
+          className={`absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent/70 transition-opacity duration-300 ${
+            scrolled ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       </header>
 

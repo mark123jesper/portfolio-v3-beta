@@ -1,8 +1,9 @@
 'use client'
 
 import { useReducedMotion } from 'framer-motion'
-import gsap from 'gsap'
 import { useEffect, useLayoutEffect, useRef } from 'react'
+
+import { gsap } from '@/lib/gsap'
 
 const words = [
   { text: 'Front-end', accent: false },

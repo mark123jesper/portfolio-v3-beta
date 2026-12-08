@@ -1,10 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useTheme } from 'next-themes'
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+import { DURATION, EASE_OUT as EASE } from '@/lib/motion'
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void | Promise<void>) => { finished: Promise<void> }
+}
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -15,13 +20,32 @@ export default function ThemeToggle() {
 
   const isDark = resolvedTheme === 'dark'
 
+  // A palette change repaints the whole page, so it is crossfaded rather than
+  // flashed. Browsers without view transitions, and reduced motion, switch.
+  const toggle = () => {
+    const next = isDark ? 'light' : 'dark'
+    const doc = document as ViewTransitionDocument
+
+    if (reduce || typeof doc.startViewTransition !== 'function') {
+      setTheme(next)
+      return
+    }
+
+    doc.startViewTransition(async () => {
+      flushSync(() => setTheme(next))
+      // next-themes applies the class in an effect; give it two frames so the
+      // new snapshot is taken after the palette has actually changed.
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    })
+  }
+
   return (
     <motion.button
       type="button"
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      onClick={toggle}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       whileTap={reduce ? undefined : { scale: 0.94 }}
-      transition={{ duration: 0.18, ease: EASE }}
+      transition={{ duration: DURATION.fast, ease: EASE }}
       className="group inline-flex h-9 items-center gap-2 rounded-full border border-line px-3 text-muted transition-colors hover:border-accent hover:text-accent"
     >
       <span className="relative h-4 w-4" aria-hidden>
@@ -33,7 +57,7 @@ export default function ThemeToggle() {
               initial={reduce ? { opacity: 0 } : { opacity: 0, rotate: isDark ? -90 : 90, scale: 0.55 }}
               animate={{ opacity: 1, rotate: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, rotate: isDark ? 90 : -90, scale: 0.55 }}
-              transition={{ duration: 0.35, ease: EASE }}
+              transition={{ duration: DURATION.base, ease: EASE }}
             >
               {isDark ? (
                 <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4">
