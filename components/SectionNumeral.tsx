@@ -25,6 +25,7 @@ export default function SectionNumeral({ value }: { value: string }) {
       const glyph = host.querySelector('[data-glyph]')
       const rule = host.querySelector('[data-rule]')
       const marks = [glyph, rule].filter((mark): mark is Element => mark !== null)
+      const promote = (isActive: boolean) => gsap.set(marks, { willChange: isActive ? 'transform' : 'auto' })
 
       const timeline = gsap.timeline({
         // One unit of the timeline is the section's whole travel (GSAP would
@@ -38,7 +39,8 @@ export default function SectionNumeral({ value }: { value: string }) {
           invalidateOnRefresh: true,
           // A section's numeral is only composited while that section is in
           // play, rather than for the whole page.
-          onToggle: (self) => gsap.set(marks, { willChange: self.isActive ? 'transform' : 'auto' }),
+          onToggle: (self) => promote(self.isActive),
+          onRefresh: (self) => promote(self.isActive),
         },
       })
 

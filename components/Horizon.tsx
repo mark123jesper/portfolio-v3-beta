@@ -41,6 +41,7 @@ export default function Horizon() {
       const arcs = gsap.utils.toArray<SVGSVGElement>('[data-arc]', host)
       const glow = host.querySelector('[data-glow]')
       const layers = [glow, ...arcs].filter((layer): layer is Element => layer !== null)
+      const promote = (isActive: boolean) => gsap.set(layers, { willChange: isActive ? 'transform' : 'auto' })
 
       const timeline = gsap.timeline({
         // GSAP's own default is half a second; every tween here is one whole
@@ -55,9 +56,10 @@ export default function Horizon() {
           invalidateOnRefresh: true,
           // Promote the layers only while the hero is the thing on screen;
           // keeping four full-size SVG layers composited for the whole session
-          // costs memory on a phone long after the hero is gone.
-          onToggle: (self) =>
-            gsap.set(layers, { willChange: self.isActive ? 'transform' : 'auto' }),
+          // costs memory on a phone long after the hero is gone. onRefresh
+          // covers the initial state, onToggle every crossing after it.
+          onToggle: (self) => promote(self.isActive),
+          onRefresh: (self) => promote(self.isActive),
         },
       })
 
