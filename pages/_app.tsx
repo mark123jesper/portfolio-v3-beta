@@ -7,6 +7,7 @@ import { Analytics } from '@vercel/analytics/react'
 import '@/styles/globals.css'
 
 const Cursor = dynamic(() => import('@/components/Cursor'), { ssr: false })
+const SmoothScroll = dynamic(() => import('@/components/SmoothScroll'), { ssr: false })
 
 const body = Rubik({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 const display = Fraunces({
@@ -20,6 +21,7 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
       <div className={`${body.variable} ${display.variable} font-sans`}>
+        <SmoothScroll />
         <Cursor />
         <Component {...pageProps} />
         <Analytics />

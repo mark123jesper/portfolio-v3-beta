@@ -1,33 +1,61 @@
 'use client'
 
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+
+import { gsap } from '@/lib/gsap'
 
 /**
  * The section index, drawn at display size in outline and set behind the
  * section it numbers. It drifts against the scroll while a bronze rule beside
  * it stretches from a stub to full height as the section comes into view.
+ *
+ * Both are scrubbed by one ScrollTrigger over the section's own travel, and
+ * both are transforms, so the numeral costs nothing until it is on screen.
  */
 export default function SectionNumeral({ value }: { value: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const reduce = Boolean(useReducedMotion())
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const root = useRef<HTMLDivElement>(null)
 
-  const drift = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 56, reduce ? 0 : -56])
-  const grow = useTransform(scrollYProgress, [0, 0.6], [reduce ? 1 : 0.12, 1])
+  useEffect(() => {
+    const host = root.current
+    if (!host) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const context = gsap.context(() => {
+      const glyph = host.querySelector('[data-glyph]')
+      const rule = host.querySelector('[data-rule]')
+
+      const timeline = gsap.timeline({
+        // One unit of the timeline is the section's whole travel (GSAP would
+        // otherwise default to half a second and finish halfway through).
+        defaults: { ease: 'none', duration: 1 },
+        scrollTrigger: {
+          trigger: host,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      })
+
+      if (glyph) timeline.fromTo(glyph, { y: 56 }, { y: -56 }, 0)
+      // The rule finishes earlier than the drift, so it is at full height by
+      // the time the section is centred rather than only as it leaves.
+      if (rule) timeline.fromTo(rule, { scaleY: 0.12 }, { scaleY: 1, duration: 0.7, ease: 'power1.out' }, 0)
+    }, host)
+
+    return () => context.revert()
+  }, [])
 
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <motion.div
-        style={{ y: drift }}
-        className="absolute inset-y-0 right-0 flex items-start justify-end gap-3 pt-14 md:gap-6 md:pt-20"
-      >
-        <motion.span
-          style={{ scaleY: grow }}
-          className="mt-4 h-[30vh] w-px origin-top bg-accent/30 md:mt-6 md:h-[36vh]"
+    <div ref={root} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div className="absolute inset-y-0 right-0 flex items-start justify-end gap-3 pt-14 md:gap-6 md:pt-20">
+        <span
+          data-rule
+          className="mt-4 h-[30vh] w-px origin-top bg-accent/30 md:mt-6 md:h-[36vh] will-change-transform"
         />
         <span
-          className="select-none pr-2 font-display text-[clamp(8rem,40vw,17rem)] font-light leading-[0.78] tracking-[-0.05em] md:pr-0"
+          data-glyph
+          className="select-none pr-2 font-display text-[clamp(8rem,40vw,17rem)] font-light leading-[0.78] tracking-[-0.05em] md:pr-0 will-change-transform"
           style={{
             color: 'transparent',
             WebkitTextStroke: '1px rgb(var(--accent) / 0.28)',
@@ -35,7 +63,7 @@ export default function SectionNumeral({ value }: { value: string }) {
         >
           {value}
         </span>
-      </motion.div>
+      </div>
     </div>
   )
 }

@@ -28,7 +28,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -85,6 +84,28 @@
   .link-underline:hover {
     background-size: 100% 1px;
   }
+}
+
+/* Lenis drives the scroll itself, so CSS smooth-scroll has to stand down */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
+html.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+html.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.lenis iframe {
+  pointer-events: none;
 }
 
 /* Custom cursor only where a precise pointer exists */

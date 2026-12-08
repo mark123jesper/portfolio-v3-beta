@@ -6,6 +6,7 @@ import { useRouter } from 'next/router'
 import { AnimatePresence, motion, useReducedMotion, useScroll, type Variants } from 'framer-motion'
 import BrandMark from '@/components/BrandMark'
 import ThemeToggle from '@/components/ThemeToggle'
+import { getLenis } from '@/lib/lenis'
 import { site } from '@/lib/site'
 
 const sections = [
@@ -54,6 +55,18 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
+
+  // The menu covers the page; with Lenis driving the scroll, freezing the page
+  // means stopping it rather than setting overflow on the body.
+  useEffect(() => {
+    const lenis = getLenis()
+    if (!lenis) return
+
+    if (open) lenis.stop()
+    else lenis.start()
+
+    return () => lenis.start()
+  }, [open])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
