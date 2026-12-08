@@ -1,6 +1,11 @@
 import { useMemo, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { GetStaticProps } from 'next'
 import Link from 'next/link'
+
+import CaseLink from '@/components/CaseLink'
+import { useLiteMotion } from '@/lib/capability'
+import { startViewTransition, supportsViewTransition } from '@/lib/view-transition'
 
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -51,6 +56,17 @@ const graph = {
 
 export default function WorkIndex({ studies }: Props) {
   const [filter, setFilter] = useState('All')
+  const still = useLiteMotion()
+
+  // The filtered list is a different set in the same place; letting the browser
+  // crossfade between the two states keeps the change legible instead of a snap.
+  const select = (name: string) => {
+    if (still || !supportsViewTransition() || name === filter) {
+      setFilter(name)
+      return
+    }
+    void startViewTransition(() => flushSync(() => setFilter(name)))
+  }
 
   // Only stacks shared by more than one study: a chip that matches one page
   // is a button that does nothing useful.
@@ -118,7 +134,7 @@ export default function WorkIndex({ studies }: Props) {
                 <button
                   key={name}
                   type="button"
-                  onClick={() => setFilter(name)}
+                  onClick={() => select(name)}
                   aria-pressed={active}
                   className={`rounded-full border px-3.5 py-1.5 text-[11px] leading-none transition-colors ${
                     active
@@ -144,7 +160,7 @@ export default function WorkIndex({ studies }: Props) {
                 <Reveal key={study.slug}>
                   <article className="grid gap-8 py-12 md:grid-cols-12 md:items-start">
                     <div className="md:col-span-5">
-                      <Link href={`/work/${study.slug}`} className="group block">
+                      <CaseLink href={`/work/${study.slug}`} name={`cover-${study.slug}`} className="group block">
                         <picture>
                           <source
                             type="image/avif"
@@ -167,7 +183,7 @@ export default function WorkIndex({ studies }: Props) {
                             className="w-full rounded-xl border border-line transition-transform duration-500 ease-out group-hover:scale-[1.01]"
                           />
                         </picture>
-                      </Link>
+                      </CaseLink>
                     </div>
 
                     <div className="md:col-span-7">

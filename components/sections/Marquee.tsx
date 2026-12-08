@@ -2,15 +2,15 @@
 
 import { useEffect, useRef } from 'react'
 
+import { useLiteMotion } from '@/lib/capability'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
-import { useMotionPreference } from '@/lib/motion'
 import { marqueeWords } from '@/lib/site'
 import { useViewportActive } from '@/lib/useViewport'
 
 export default function Marquee() {
   const { ref: root, active } = useViewportActive<HTMLDivElement>()
   const loopRef = useRef<gsap.core.Tween | null>(null)
-  const reduced = useMotionPreference()
+  const reduced = useLiteMotion()
 
   useEffect(() => {
     const element = root.current

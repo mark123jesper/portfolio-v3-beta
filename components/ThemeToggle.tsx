@@ -6,10 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useTheme } from 'next-themes'
 
 import { DURATION, EASE_OUT as EASE } from '@/lib/motion'
-
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void | Promise<void>) => { finished: Promise<void> }
-}
+import { startViewTransition, supportsViewTransition } from '@/lib/view-transition'
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -24,14 +21,13 @@ export default function ThemeToggle() {
   // flashed. Browsers without view transitions, and reduced motion, switch.
   const toggle = () => {
     const next = isDark ? 'light' : 'dark'
-    const doc = document as ViewTransitionDocument
 
-    if (reduce || typeof doc.startViewTransition !== 'function') {
+    if (reduce || !supportsViewTransition()) {
       setTheme(next)
       return
     }
 
-    doc.startViewTransition(async () => {
+    void startViewTransition(async () => {
       flushSync(() => setTheme(next))
       // next-themes applies the class in an effect; give it two frames so the
       // new snapshot is taken after the palette has actually changed.

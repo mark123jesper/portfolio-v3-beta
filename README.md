@@ -69,6 +69,12 @@ on a cover, gallery shot or project card without its manifest entry or both vari
 Content edits happen in `lib/`; no component changes are needed to update copy, add a project or add a case study.
 Adding a case study to `lib/case-studies.ts` adds it to the sitemap, the `/work` index and the share cards.
 
+## Motion
+
+The scroll and motion system has its own write-up at `/motion`: the single frame loop, the vocabulary in
+`lib/motion.ts`, the reduced-motion and constrained-device paths, and the measured payload numbers behind the hero
+plate. `docs/motion-matrix.md` is the short cross-browser checklist to run before changing any of it.
+
 ## Sitemap dates
 
 Every `<lastmod>` comes from git, not from memory:

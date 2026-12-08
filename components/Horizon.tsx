@@ -2,22 +2,24 @@
 
 import { useEffect, useRef } from 'react'
 
+import { useLiteMotion } from '@/lib/capability'
 import { gsap } from '@/lib/gsap'
-import { SCROLL, useMotionPreference } from '@/lib/motion'
+import { SCROLL } from '@/lib/motion'
 
 /**
  * Concentric arcs rising out of the bottom of the hero, with a warm glow
  * behind them — the moon-gate curve from the portrait frame, enlarged until it
  * reads as a horizon.
  *
- * The scroll work is one scrubbed GSAP timeline: the three arcs rise at
- * different rates and open outwards while the glow lifts and the whole layer
- * recedes, so the horizon behaves like a backdrop moving past a camera rather
- * than a picture sliding up. Transform and opacity only, so the browser never
+ * The scroll work is one scrubbed timeline: the three arcs rise at different
+ * rates and open outwards while the glow lifts and the whole layer recedes, so
+ * the horizon behaves like a backdrop moving past a camera rather than a
+ * picture sliding up. Transform and opacity only, so the browser never
  * re-lays-out the hero while you scroll.
  *
- * Rendered as an absolute layer inside the hero, so it belongs to the opening
- * screen and gives way to the outlined section numerals further down.
+ * Where the browser can drive the same thing from the scroll position itself,
+ * the animation runs on the compositor instead and this file hands it the range;
+ * the GSAP timeline is the fallback for everything else.
  */
 const ARCS = [
   { r: 1000, drift: -60, scale: 1.05, className: 'opacity-[0.5] dark:opacity-[0.34]' },
@@ -28,28 +30,81 @@ const ARCS = [
 const CY = 1250
 const CX = 500
 
+/**
+ * Hands the backdrop to CSS scroll-driven animations, measured over the hero's
+ * own travel so it starts and ends exactly where the trigger did. Returns a
+ * cleanup when it takes over, or null where the browser cannot do it.
+ */
+function nativeScrub(host: HTMLElement, hero: Element, glow: HTMLElement | null, arcs: SVGSVGElement[]) {
+  if (typeof document === 'undefined' || !('animationTimeline' in document.documentElement.style)) return null
+
+  const animated = [...(glow ? [glow] : []), ...arcs, host]
+  const setRange = () => {
+    const range = `0 ${Math.max(1, Math.round(hero.getBoundingClientRect().height))}px`
+    animated.forEach((element) => element.style.setProperty('animation-range', range))
+  }
+
+  if (glow) {
+    glow.style.setProperty('animation', 'hero-glow linear both')
+    glow.style.setProperty('animation-timeline', 'scroll(root)')
+  }
+
+  arcs.forEach((arc, index) => {
+    arc.style.setProperty('--drift', `${ARCS[index].drift}px`)
+    arc.style.setProperty('--scale', String(ARCS[index].scale))
+    arc.style.setProperty('animation', 'hero-arc linear both')
+    arc.style.setProperty('animation-timeline', 'scroll(root)')
+  })
+
+  host.style.setProperty('animation', 'hero-fade linear both')
+  host.style.setProperty('animation-timeline', 'scroll(root)')
+  host.setAttribute('data-scrub', 'native')
+
+  setRange()
+
+  const observer = new ResizeObserver(setRange)
+  observer.observe(hero)
+
+  return () => {
+    observer.disconnect()
+    host.removeAttribute('data-scrub')
+    animated.forEach((element) => {
+      const { style } = element
+      style.removeProperty('animation')
+      style.removeProperty('animation-timeline')
+      style.removeProperty('animation-range')
+      style.removeProperty('--drift')
+      style.removeProperty('--scale')
+    })
+  }
+}
+
 export default function Horizon() {
   const root = useRef<HTMLDivElement>(null)
-  const reduced = useMotionPreference()
+  const still = useLiteMotion()
 
   useEffect(() => {
     const host = root.current
-    if (!host || reduced) return
+    if (!host || still) return
+
+    const hero = host.closest('section') ?? host
+    const arcs = gsap.utils.toArray<SVGSVGElement>('[data-arc]', host)
+    const glow = host.querySelector<HTMLElement>('[data-glow]')
+
+    const native = nativeScrub(host, hero, glow, arcs)
+    if (native) return native
+
+    const layers = [glow, ...arcs].filter((layer): layer is HTMLElement | SVGSVGElement => layer !== null)
+    const promote = (isActive: boolean) => gsap.set(layers, { willChange: isActive ? 'transform' : 'auto' })
 
     const context = gsap.context(() => {
-      const hero = host.closest('section')
-      const arcs = gsap.utils.toArray<SVGSVGElement>('[data-arc]', host)
-      const glow = host.querySelector('[data-glow]')
-      const layers = [glow, ...arcs].filter((layer): layer is Element => layer !== null)
-      const promote = (isActive: boolean) => gsap.set(layers, { willChange: isActive ? 'transform' : 'auto' })
-
       const timeline = gsap.timeline({
         // GSAP's own default is half a second; every tween here is one whole
         // unit of the timeline, so the drift runs the full height of the hero
         // instead of finishing at its halfway mark.
         defaults: { ease: 'none', duration: 1 },
         scrollTrigger: {
-          trigger: hero ?? host,
+          trigger: hero,
           start: 'top top',
           end: 'bottom top',
           scrub: SCROLL.scrub,
@@ -77,7 +132,7 @@ export default function Horizon() {
     }, host)
 
     return () => context.revert()
-  }, [reduced])
+  }, [still])
 
   return (
     <div

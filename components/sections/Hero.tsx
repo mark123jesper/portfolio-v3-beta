@@ -2,7 +2,7 @@ import CounterDrift from '@/components/CounterDrift'
 import Horizon from '@/components/Horizon'
 import { Reveal, ArrowUpRight } from '@/components/ui'
 import HeroHeadline from '@/components/sections/HeroHeadline'
-import ProfileStage from '@/components/three/ProfileStage'
+import ProfilePlate from '@/components/ProfilePlate'
 import SocialLinks from '@/components/SocialLinks'
 import StatValue from '@/components/StatValue'
 import { site, stats } from '@/lib/site'
@@ -69,7 +69,7 @@ export default function Hero() {
                   aria-hidden
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgb(var(--accent)/0.16),transparent_64%)]"
                 />
-                <ProfileStage />
+                <ProfilePlate />
                 <p className="label absolute top-7 left-1/2 -translate-x-1/2 text-muted/80">Move to orbit</p>
               </div>
               <div className="relative -mt-9 mx-4 rounded-2xl border border-line bg-paper px-5 py-4 shadow-[0_24px_50px_-36px_rgba(0,0,0,0.55)] md:mx-6">

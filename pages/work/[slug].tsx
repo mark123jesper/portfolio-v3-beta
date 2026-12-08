@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { GetStaticPaths, GetStaticProps } from 'next'
 import Link from 'next/link'
 
@@ -157,7 +157,12 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
 
           <Reveal>
             <div className="shell">
-              <MediaSettle className="rounded-2xl border border-line">
+              <MediaSettle
+                className="rounded-2xl border border-line"
+                // Paired with the card that opened this page: the browser morphs
+                // one into the other where view transitions are supported.
+                style={{ viewTransitionName: `cover-${study.slug}` } as CSSProperties}
+              >
                 <picture className="block">
                   <source
                     type="image/avif"

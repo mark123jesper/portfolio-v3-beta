@@ -29,6 +29,8 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    /* Anchors and programmatic scrolls clear the fixed header by default */
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -207,5 +209,98 @@ html.custom-cursor .cursor-ring[data-hover='true'] {
 
   to {
     transform: scale(1) translateY(1.2%);
+  }
+}
+
+/* The hero mark: a slow float so the pre-rendered plate is not a frozen
+   picture. The pointer parallax is applied in components/ProfilePlate. */
+@keyframes plate-float {
+  from {
+    transform: translateY(-5px) rotate(-0.7deg);
+  }
+
+  to {
+    transform: translateY(5px) rotate(0.7deg);
+  }
+}
+
+.plate-float {
+  animation: plate-float 11s ease-in-out infinite alternate;
+}
+
+/* Hero scrub where the browser can drive it from the scroll position itself;
+   the range is set from the hero's height in components/Horizon. */
+[data-scrub='native'] [data-arc] {
+  transform-box: border-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes hero-arc {
+  from {
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    transform: translateY(var(--drift, 0px)) scale(var(--scale, 1));
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-30px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes hero-fade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.35;
+  }
+}
+
+/* Windows High Contrast: the outlined numerals and the horizon are the first
+   things to vanish, so give them system colours and a real outline. */
+@media (forced-colors: active) {
+  [data-glyph] {
+    color: GrayText !important;
+    -webkit-text-stroke: 0 !important;
+  }
+
+  [data-arc] {
+    color: CanvasText !important;
+  }
+
+  [data-glow] {
+    display: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-glyph] {
+    -webkit-text-stroke-width: 1.5px !important;
+    -webkit-text-stroke-color: rgb(var(--ink) / 0.6) !important;
+  }
+}
+
+/* Reduced transparency: the glow becomes a flat tint rather than a gradient. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-glow] {
+    background: rgb(var(--accent) / 0.08) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-float {
+    animation: none !important;
   }
 }

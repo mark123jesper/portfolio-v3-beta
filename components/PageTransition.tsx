@@ -4,6 +4,8 @@ import { useRouter } from 'next/router'
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 
+import { viewTransitionActive } from '@/lib/view-transition'
+
 /**
  * Whether this session has already rendered a page. Module scope on purpose:
  * it resets on a hard load (where the document itself is the transition) and
@@ -27,8 +29,12 @@ export default function PageTransition({ children }: { children: ReactNode }) {
     hasNavigated = true
   }, [asPath])
 
+  // A view transition already owns the change; a second fade over it reads as
+  // a stutter rather than an entrance.
+  const animate = hasNavigated && !viewTransitionActive()
+
   return (
-    <div key={asPath} className={hasNavigated ? 'page-enter' : undefined}>
+    <div key={asPath} className={animate ? 'page-enter' : undefined}>
       {children}
     </div>
   )

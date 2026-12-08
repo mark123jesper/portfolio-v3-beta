@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 
+import { useLiteMotion } from '@/lib/capability'
 import { gsap } from '@/lib/gsap'
-import { DISTANCE, SCROLL, useMotionPreference } from '@/lib/motion'
+import { DISTANCE, SCROLL } from '@/lib/motion'
 
 /**
  * Drifts its contents against the scroll. The horizon behind the hero recedes;
@@ -21,7 +22,7 @@ export default function CounterDrift({
   distance?: number
 }) {
   const root = useRef<HTMLDivElement>(null)
-  const reduced = useMotionPreference()
+  const reduced = useLiteMotion()
 
   useEffect(() => {
     const host = root.current
