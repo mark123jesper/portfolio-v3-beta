@@ -6,7 +6,7 @@ export const site = {
   email: 'whitecat123dev@gmail.com',
   url: 'https://whitecatdev.vercel.app',
   /** ISO date of the site's last change — maintained by `npm run lastmod`. */
-  updated: '2026-12-01',
+  updated: '2026-12-08',
   description:
     'Mark Jesper Pillerva — front-end developer in Ontario, Canada. React, Next.js and Tailwind interfaces built with an engineer’s eye for detail.',
 }
@@ -75,6 +75,13 @@ export const skillGroups = [
   },
 ]
 
+export type ProjectLegacy = {
+  /** What the site was before the rework, or what it became after. */
+  title: string
+  note: string
+  href?: string
+}
+
 export type Project = {
   title: string
   year: string
@@ -84,6 +91,29 @@ export type Project = {
   live?: string
   source?: string
   caseStudy?: string
+  /** What the site is used for, in the visitor's words. */
+  useCases: string[]
+  /** Set when the site was redesigned or rebranded into another version. */
+  legacy?: ProjectLegacy
+}
+
+export type Experiment = {
+  title: string
+  description: string
+  tags: string[]
+  image: string
+  live?: string
+  source: string
+  useCases: string[]
+  legacy?: ProjectLegacy
+}
+
+export type ClientProject = {
+  title: string
+  description: string
+  tags: string[]
+  useCases: string[]
+  legacy?: ProjectLegacy
 }
 
 export const featuredProjects: Project[] = [
@@ -92,6 +122,11 @@ export const featuredProjects: Project[] = [
     year: '2026',
     description:
       'A daily Bible PWA: all 31,102 verses of the KJV offline, five reading plans, devotionals, prayer and a journal — installable, and usable without an account.',
+    useCases: [
+      'A chapter a day with a streak that survives a closed tab',
+      'Studying offline — the whole KJV ships with the app',
+      'Keeping highlights, notes, prayers and a journal in one library',
+    ],
     tags: ['Vite', 'React 19', 'TypeScript', 'Supabase'],
     image: '/projects/lib.jpg',
     live: 'https://living-in-bible.vercel.app',
@@ -102,6 +137,11 @@ export const featuredProjects: Project[] = [
     year: '2026',
     description:
       'A weekly meal planner built from your filters, one grocery list sorted by aisle, a cook mode for the kitchen, and four AI features fed by its own 60-recipe library.',
+    useCases: [
+      'Planning a week of dinners from one set of filters',
+      'Shopping a list that is already sorted by aisle',
+      'Cooking from the phone on the counter in cook mode',
+    ],
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Groq'],
     image: '/projects/foodtrip.jpg',
     live: 'https://food-trip-ai.vercel.app',
@@ -112,6 +152,11 @@ export const featuredProjects: Project[] = [
     year: '2026',
     description:
       'A free, no-signup wedding dashboard: budget, guest replies, seating, suppliers, checklist, wedding-day run sheet and an assistant that reads the numbers.',
+    useCases: [
+      'Budget, guest replies, seating and suppliers on one plan',
+      'Guests answering for their party without an account',
+      'Printing the run sheet and invitations from the same data',
+    ],
     tags: ['Next.js', 'TypeScript', 'MongoDB', 'Gemini'],
     image: '/projects/everly.jpg',
     live: 'https://everly-wedding-planner.vercel.app',
@@ -123,6 +168,11 @@ export const featuredProjects: Project[] = [
     year: '2026',
     description:
       'A booking site for a Toronto-area home cleaning service: service pages, a two-minute booking flow and email confirmations.',
+    useCases: [
+      'Pricing a clean from the catalogue before booking',
+      'The office moving a job from request to completed',
+      'A customer keeping the arrival window in their inbox',
+    ],
     tags: ['Next.js', 'TypeScript', 'MongoDB', 'Tailwind CSS'],
     image: '/projects/safety-sparkle.jpg',
     live: 'https://www.ssghouseservices.ca',
@@ -133,16 +183,31 @@ export const featuredProjects: Project[] = [
     year: '2023',
     description:
       'The second version of this site: a teal, sidebar-led single page built as a React app, with a dark-mode toggle and sections for about, skills and projects.',
+    useCases: [
+      'A hiring manager reading the CV and projects on one page',
+      'Opening the site in whichever palette you left it in',
+      'A record of where the cat mark and the name started',
+    ],
     tags: ['React', 'JavaScript', 'CSS'],
     image: '/projects/v2.jpg',
     live: 'https://mark123jesper-v2.vercel.app',
     caseStudy: '/work/white-cat-v2',
+    legacy: {
+      title: 'Redesigned as the site you are reading (2026)',
+      note: 'The teal rail, the single page and the script-built React app were replaced by this Next.js portfolio. The name, the cat mark and the one-button palette switch carried over.',
+      href: '/',
+    },
   },
   {
     title: 'Escuela de Sto. Rosario',
     year: '2022',
     description:
       'A school web app with an inquiry and enrollee pipeline, Firebase-backed listings and Auth0 admin access.',
+    useCases: [
+      'A parent enquiring and enrolling from one form',
+      'The office reading every enquiry and enrollee in a grid',
+      'A teacher signing in through Auth0 to the portal',
+    ],
     tags: ['React', 'Material UI', 'Firebase', 'Auth0'],
     image: '/projects/escuela.jpg',
     live: 'https://react-school-web-app.vercel.app/',
@@ -154,6 +219,11 @@ export const featuredProjects: Project[] = [
     year: '2022',
     description:
       'A full-stack social feed — posts, likes and editing — built to learn the MERN stack end to end.',
+    useCases: [
+      'Posting a memory with a photo and tags',
+      'Liking and editing what is already on the feed',
+      'A worked example of the whole MERN request path',
+    ],
     tags: ['MongoDB', 'Express', 'React', 'Node.js'],
     image: '/projects/memories.jpg',
     live: 'https://mern-mermories.vercel.app/',
@@ -165,6 +235,11 @@ export const featuredProjects: Project[] = [
     year: '2021',
     description:
       'My first KodeGo project: a magazine and digital-services site in plain HTML, CSS and JavaScript.',
+    useCases: [
+      'Reading one section — business, lifestyle, sports — on its own page',
+      'Finding a writer and the pieces they filed',
+      'Opening the folder and having the site work, no build step',
+    ],
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: '/projects/digilife.jpg',
     live: 'https://mark123jesper.github.io/digi-life-magazine/',
@@ -176,6 +251,11 @@ export const featuredProjects: Project[] = [
     year: '2021',
     description:
       'A group build for a fictional web-development studio, with a scroll-driven Bootstrap front end.',
+    useCases: [
+      'A studio pitch: services, demos and articles in one scroll',
+      'Sending a proposal from the slide-in panel',
+      'A reference build for SASS partials and CSS transitions',
+    ],
     tags: ['Bootstrap', 'jQuery', 'JavaScript'],
     image: '/projects/dotlogix.jpg',
     live: 'https://dot-logix.vercel.app/',
@@ -187,6 +267,11 @@ export const featuredProjects: Project[] = [
     year: '2021',
     description:
       'A blockchain forum and social app — my first Laravel and Vue full-stack build, backed by MySQL.',
+    useCases: [
+      'Asking a question and getting answers in a category',
+      'Liking a reply and watching it land in another browser',
+      'Keeping notifications in an inbox instead of the thread',
+    ],
     tags: ['Laravel', 'PHP', 'Vue.js', 'MySQL'],
     image: '/projects/chainlink.jpg',
     source: 'https://github.com/mark123jesper/laravel-blog',
@@ -197,6 +282,11 @@ export const featuredProjects: Project[] = [
     year: '2022',
     description:
       'A meetup CRUD prototype on React and React-Bootstrap, with Firebase as a tiny JSON database.',
+    useCases: [
+      'Listing meetups and adding a new one',
+      'Collecting favourites while browsing',
+      'A smallest-possible CRUD exercise',
+    ],
     tags: ['React', 'React-Bootstrap', 'Firebase'],
     image: '/projects/meetups.jpg',
     live: 'https://react-meetup-rosy.vercel.app/',
@@ -208,71 +298,106 @@ export const featuredProjects: Project[] = [
     year: '2021',
     description:
       'My first portfolio — a terminal-green single page with Bootstrap scrollspy and jQuery everywhere else.',
+    useCases: [
+      'A first portfolio that showed the work in one scroll',
+      'Reaching skills, projects and contact from the prompt line',
+      'The reference list every later version started from',
+    ],
     tags: ['HTML', 'CSS', 'jQuery'],
     image: '/projects/markbit.jpg',
     live: 'https://mark123jesper-beta.vercel.app/',
     source: 'https://github.com/mark123jesper/mark123jesper-v1',
     caseStudy: '/work/mark-bit',
+    legacy: {
+      title: 'Rebuilt twice: White Cat v2 (2023), then this site (2026)',
+      note: 'The terminal-green page became a teal React app, and that app became the portfolio you are reading. The project-card shape and the running list of references are what survived both rebuilds.',
+      href: '/work/white-cat-v2',
+    },
   },
 ]
 
-export const moreProjects = [
+export const moreProjects: Experiment[] = [
   {
     title: 'White Cat Gaming',
     description: 'A gaming-site concept sharing the design vocabulary of this portfolio.',
+    useCases: ['A games landing page as a design exercise', 'Testing a dark palette before using it on a real build'],
     tags: ['React', 'Material UI'],
+    image: '/projects/gaming.jpg',
     live: 'https://whitecatgaming.vercel.app/',
     source: 'https://github.com/mark123jesper/gaming-site',
   },
   {
     title: 'Healthcare Login Form',
     description: 'Login and registration screens with client-side validation only.',
+    useCases: ['Sign-in and registration screens for a clinic intake', 'Client-side validation with no server behind it'],
     tags: ['HTML', 'Bootstrap', 'JavaScript'],
+    image: '/projects/healthcare.jpg',
     live: 'https://healthcare-regform.netlify.app/',
     source: 'https://github.com/mark123jesper/healthcare-registration',
   },
   {
     title: 'React Journals',
     description: 'A small to-do journal in React.',
+    useCases: ['Writing a to-do and a thought for the day in one screen', 'A first pass at React list state'],
     tags: ['React', 'Bootstrap'],
+    image: '/projects/journal.jpg',
     live: 'https://react-journals.vercel.app/',
     source: 'https://github.com/mark123jesper/react-journals',
   },
   {
     title: 'Task and Thoughts',
     description: 'CRUD to-dos persisted to localStorage as JSON.',
+    useCases: ['A to-do list that survives a refresh', 'localStorage standing in for a database'],
     tags: ['React', 'localStorage'],
+    image: '/projects/tasks.jpg',
     live: 'https://react-tasks-thoughts.vercel.app/',
     source: 'https://github.com/mark123jesper/react-todos',
   },
 ]
 
-export const clientWork = [
+export const clientWork: ClientProject[] = [
   {
     title: 'Finpay',
     description:
       'A payment aggregator for merchants and consumers — PayPal, debit and credit cards via manual entry or NFC.',
+    useCases: ['Merchants taking cards, PayPal and NFC in one flow', 'Shoppers paying without leaving the merchant site'],
     tags: ['React', 'Laravel', 'GraphQL', 'Tailwind CSS'],
   },
   {
     title: 'Kwikpay',
     description:
       'A progressive web app for merchant registration and shopper checkout, with Google Pay alongside card payments.',
+    useCases: ['A merchant registering from a phone', 'Checkout with Google Pay or a card'],
     tags: ['React', 'Gatsby', 'Next.js', 'GraphQL'],
+    legacy: {
+      title: 'Rebranded as Joltpay, then Timpay',
+      note: 'The same registration and checkout flows were carried through two rebrands and a major interface revamp, each with its own identity.',
+    },
   },
   {
     title: 'Joltpay',
     description: 'A rebranded build of the Kwikpay platform, carried through a major interface revamp.',
+    useCases: ['The same payments platform under a new brand', 'A checkout rebuilt in the revamp rather than reskinned'],
     tags: ['React', 'Next.js', 'Tailwind CSS'],
+    legacy: {
+      title: 'Carried over from Kwikpay',
+      note: 'The merchant registration and checkout flows came across unchanged; what the revamp replaced was the interface around them.',
+    },
   },
   {
     title: 'Timpay',
     description: 'A second rebrand of the same payments platform, with its own identity and flows.',
+    useCases: ['A second brand on the same platform', 'Checkout flows adjusted for a new market'],
     tags: ['React', 'Next.js', 'Tailwind CSS'],
+    legacy: {
+      title: 'A second rebrand of Kwikpay',
+      note: 'Its own identity and flows on the platform that started as Kwikpay.',
+    },
   },
   {
     title: 'ChangeGPS',
     description: 'Accounting software for business structuring and tax planning.',
+    useCases: ['Accountants structuring a business and planning tax', 'Client reports built from the same plan'],
     tags: ['React', 'Next.js', 'Laravel', 'GraphQL'],
   },
 ]

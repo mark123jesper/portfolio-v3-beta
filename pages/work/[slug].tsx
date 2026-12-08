@@ -114,6 +114,8 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
                       <Tag key={item}>{item}</Tag>
                     ))}
                   </dd>
+                  <dt className="label text-muted">Used for</dt>
+                  <dd className="text-ink">{study.useCases.join(' · ')}</dd>
                   {study.live && study.liveLabel && (
                     <>
                       <dt className="label text-muted">Live</dt>
@@ -214,6 +216,27 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
                   <p className="mt-4 text-sm leading-relaxed text-muted">{study.hindsight}</p>
                 </Reveal>
               </div>
+
+              {study.legacy && (
+                <Reveal>
+                  <div className="mt-12 grid gap-4 border-t border-line pt-8 md:grid-cols-12 md:gap-8">
+                    <p className="label text-accent md:col-span-3">Earlier versions</p>
+                    <div className="md:col-span-9">
+                      <p className="font-display text-xl leading-snug text-ink">{study.legacy.title}</p>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{study.legacy.note}</p>
+                      {study.legacy.href && (
+                        <Link
+                          href={study.legacy.href}
+                          className="label link-underline mt-4 inline-flex items-center gap-1.5 text-ink hover:text-accent"
+                        >
+                          The next version
+                          <ArrowUpRight className="h-3 w-3" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </Reveal>
+              )}
             </div>
           </section>
 

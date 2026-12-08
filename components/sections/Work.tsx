@@ -3,8 +3,36 @@ import Link from 'next/link'
 import TextReveal from '@/components/TextReveal'
 import SectionNumeral from '@/components/SectionNumeral'
 import { Reveal, SectionLabel, Tag, ArrowUpRight } from '@/components/ui'
-import { clientWork, featuredProjects, moreProjects } from '@/lib/site'
+import { clientWork, featuredProjects, moreProjects, type ProjectLegacy } from '@/lib/site'
 import { avifSrcSet, colorOf, sizeOf, webpSrcSet } from '@/lib/images'
+
+function UseCases({ items }: { items: string[] }) {
+  return (
+    <div className="mt-3">
+      <p className="label text-muted">Use cases</p>
+      <p className="mt-1 max-w-lg text-sm leading-relaxed text-muted">{items.join(' · ')}</p>
+    </div>
+  )
+}
+
+function Legacy({ entry, boxed }: { entry: ProjectLegacy; boxed?: boolean }) {
+  return (
+    <div className={boxed ? 'mt-5 rounded-xl border border-line bg-surface/60 p-4' : 'mt-3 border-l-2 border-accent/30 pl-4'}>
+      <p className="label text-accent">Legacy</p>
+      <p className="mt-1.5 text-sm font-medium text-ink">{entry.title}</p>
+      <p className="mt-1 text-sm leading-relaxed text-muted">{entry.note}</p>
+      {entry.href && (
+        <Link
+          href={entry.href}
+          className="label link-underline mt-3 inline-flex items-center gap-1.5 text-ink hover:text-accent"
+        >
+          The next version
+          <ArrowUpRight className="h-3 w-3" />
+        </Link>
+      )}
+    </div>
+  )
+}
 
 export default function Work() {
   return (
@@ -87,6 +115,7 @@ export default function Work() {
                   <span className="label mt-1 shrink-0 text-muted">{project.year}</span>
                 </div>
                 <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">{project.description}</p>
+                <UseCases items={project.useCases} />
 
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
@@ -127,6 +156,7 @@ export default function Work() {
                     </a>
                   )}
                 </div>
+                {project.legacy && <Legacy entry={project.legacy} boxed />}
               </article>
             </Reveal>
           ))}
@@ -138,9 +168,40 @@ export default function Work() {
             <ul className="mt-6 divide-y divide-line border-y border-line">
               {moreProjects.map((project, index) => (
                 <li key={project.title}>
-                  <div className="grid gap-3 py-6 md:grid-cols-12 md:items-baseline md:gap-6">
-                    <span className="label text-muted md:col-span-1">{String(index + 1).padStart(2, '0')}</span>
-                    <div className="md:col-span-6">
+                  <div className="grid gap-4 py-6 md:grid-cols-12 md:items-start md:gap-6">
+                    <span className="label text-muted md:col-span-1 md:pt-1.5">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <a
+                      href={project.live ?? project.source}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block overflow-hidden rounded-lg border border-line bg-surface md:col-span-2"
+                    >
+                      <picture>
+                        <source
+                          type="image/avif"
+                          srcSet={avifSrcSet(project.image)}
+                          sizes="(min-width: 768px) 15vw, 92vw"
+                        />
+                        <source
+                          type="image/webp"
+                          srcSet={webpSrcSet(project.image)}
+                          sizes="(min-width: 768px) 15vw, 92vw"
+                        />
+                        <img
+                          src={project.image}
+                          alt={`${project.title} preview`}
+                          width={sizeOf(project.image)[0]}
+                          height={sizeOf(project.image)[1]}
+                          loading="lazy"
+                          decoding="async"
+                          style={{ backgroundColor: colorOf(project.image) }}
+                          className="aspect-[16/10] w-full object-cover"
+                        />
+                      </picture>
+                    </a>
+                    <div className="md:col-span-5">
                       <a
                         href={project.live ?? project.source}
                         target="_blank"
@@ -150,8 +211,10 @@ export default function Work() {
                         {project.title}
                       </a>
                       <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
+                      <UseCases items={project.useCases} />
+                      {project.legacy && <Legacy entry={project.legacy} />}
                     </div>
-                    <div className="flex flex-wrap gap-1.5 md:col-span-4">
+                    <div className="flex flex-wrap gap-1.5 md:col-span-3 md:pt-1">
                       {project.tags.map((tag) => (
                         <Tag key={tag}>{tag}</Tag>
                       ))}
@@ -184,11 +247,13 @@ export default function Work() {
                 <li key={project.title} className="border-t border-line pt-5">
                   <h4 className="text-sm font-medium text-ink">{project.title}</h4>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.description}</p>
+                  <UseCases items={project.useCases} />
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <Tag key={tag}>{tag}</Tag>
                     ))}
                   </div>
+                  {project.legacy && <Legacy entry={project.legacy} />}
                 </li>
               ))}
             </ul>

@@ -4,6 +4,13 @@ export type CaseShot = {
   caption: string
 }
 
+export type CaseLegacy = {
+  /** What the build was replaced by, or what it replaced. */
+  title: string
+  note: string
+  href?: string
+}
+
 export type CaseStudy = {
   slug: string
   title: string
@@ -13,6 +20,8 @@ export type CaseStudy = {
   updated: string
   role: string
   summary: string
+  /** What the site is used for, in the visitor's words. */
+  useCases: string[]
   stack: string[]
   live?: string
   liveLabel?: string
@@ -25,18 +34,25 @@ export type CaseStudy = {
   hindsight: string
   sections: { title: string; body: string }[]
   shots?: CaseShot[]
+  /** Set when the build replaced, or was replaced by, another version. */
+  legacy?: CaseLegacy
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'living-in-bible',
-    updated: '2026-11-22',
+    updated: '2026-12-08',
     title: 'LIB — Living in Bible',
     kicker: 'Product build',
     year: '2026',
     role: 'Design, front-end and back-end',
     summary:
       'A daily Bible PWA: all 31,102 verses of the King James text bundled for offline reading and search, five reading plans, ten devotionals, prayer, a journal, and a reader that can speak a chapter aloud — usable as a guest, synced once you make an account.',
+    useCases: [
+      'A chapter a day with a streak that survives a closed tab',
+      'Studying offline — the whole KJV ships with the app',
+      'Keeping highlights, notes, prayers and a journal in one library',
+    ],
     stack: ['Vite', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Express', 'Supabase'],
     live: 'https://living-in-bible.vercel.app',
     liveLabel: 'living-in-bible.vercel.app',
@@ -101,13 +117,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'food-trip',
-    updated: '2026-11-22',
+    updated: '2026-12-08',
     title: 'Food Trip',
     kicker: 'Product build',
     year: '2026',
     role: 'Design, front-end and back-end',
     summary:
       'A weekly meal planner that takes the deciding out of dinner: a week built from your filters, one grocery list sorted by aisle, a cook mode for the phone on the counter, and four AI features on Groq that only ever work from Food Trip’s own recipe library.',
+    useCases: [
+      'Planning a week of dinners from one set of filters',
+      'Shopping a list that is already sorted by aisle',
+      'Cooking from the phone on the counter in cook mode',
+    ],
     stack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Supabase', 'Groq'],
     live: 'https://food-trip-ai.vercel.app',
     liveLabel: 'food-trip-ai.vercel.app',
@@ -161,13 +182,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'everly-wedding-planner',
-    updated: '2026-11-22',
+    updated: '2026-12-08',
     title: 'Everly Wedding Planner',
     kicker: 'Product build',
     year: '2026',
     role: 'Design, front-end and back-end',
     summary:
       'A wedding planner that keeps the whole wedding in one place — budget, guest replies, seating, suppliers, checklist and the wedding-day run sheet — with an assistant that reads the plan before it answers.',
+    useCases: [
+      'Budget, guest replies, seating and suppliers on one plan',
+      'Guests answering for their party without an account',
+      'Printing the run sheet and invitations from the same data',
+    ],
     stack: ['Next.js App Router', 'TypeScript', 'MongoDB', 'Tailwind CSS 4', 'Gemini', 'Stripe', 'Turnstile'],
     live: 'https://everly-wedding-planner.vercel.app',
     liveLabel: 'everly-wedding-planner.vercel.app',
@@ -221,13 +247,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'safety-sparkle',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: 'Safety, Sparkle & Green',
     kicker: 'Client build',
     year: '2026',
     role: 'Design, front-end and back-end',
     summary:
       'A booking site for a Scarborough cleaning company: priced services, a two-minute request form, and an admin dashboard that runs the week — with bookings in MongoDB and email confirmations that stay optional.',
+    useCases: [
+      'Pricing a clean from the catalogue before booking',
+      'The office moving a job from request to completed',
+      'A customer keeping the arrival window in their inbox',
+    ],
     stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS 4', 'MongoDB', 'Resend', 'Zod'],
     live: 'https://www.ssghouseservices.ca',
     liveLabel: 'ssghouseservices.ca',
@@ -281,13 +312,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'white-cat-v2',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: 'White Cat Developer v2',
     kicker: 'Site rebuild',
     year: '2023',
     role: 'Design and front-end',
     summary:
       'The second version of this site: a pale-teal, sidebar-led single page where the navigation never scrolls away, a cat mark in the corner, and one button that flips the whole palette.',
+    useCases: [
+      'A hiring manager reading the CV and projects on one page',
+      'Opening the site in whichever palette you left it in',
+      'A record of where the cat mark and the name started',
+    ],
     stack: ['React', 'Vite', 'JavaScript', 'CSS'],
     live: 'https://mark123jesper-v2.vercel.app',
     liveLabel: 'mark123jesper-v2.vercel.app',
@@ -296,6 +332,11 @@ export const caseStudies: CaseStudy[] = [
       'A working single page that stayed live for a couple of years: fixed rail, a palette toggle remembered in localStorage, projects and CV on one screen. It is the version that settled the White Cat Dev name and the cat mark this site still uses.',
     hindsight:
       'I would drop the rail on small screens instead of shrinking it, and give every section a real URL rather than an anchor — sending someone a link to the projects should not land them back at the top. The palette should follow prefers-color-scheme first and treat the toggle as an override.',
+    legacy: {
+      title: 'Redesigned as the site you are reading (2026)',
+      note: 'The teal rail, the single page and the script-built React app were replaced by this Next.js portfolio. The name, the cat mark and the one-button palette switch are what carried over.',
+      href: '/',
+    },
     sections: [
       {
         title: 'A sidebar instead of a menu bar',
@@ -330,13 +371,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'escuela-de-sto-rosario',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: 'Escuela de Sto. Rosario',
     kicker: 'School site build',
     year: '2022',
     role: 'Front-end, routing and portal UI',
     summary:
       'A school website with admissions, programmes and two portals — a parent-facing enquiry funnel on a Firebase database, and an admin grid that reads every enquiry back.',
+    useCases: [
+      'A parent enquiring and enrolling from one form',
+      'The office reading every enquiry and enrollee in a grid',
+      'A teacher signing in through Auth0 to the portal',
+    ],
     stack: ['React', 'React Router', 'Material UI', 'React-Bootstrap', 'Auth0', 'Firebase Realtime DB'],
     live: 'https://react-school-web-app.vercel.app/',
     liveLabel: 'react-school-web-app.vercel.app',
@@ -380,13 +426,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'mern-memories',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: 'Mern Memories',
     kicker: 'Learning build',
     year: '2022',
     role: 'Full-stack',
     summary:
       'A social feed of photo memories — posts, tags, likes and editing — built to learn the MERN stack end to end, from the Mongoose schema to the Redux store.',
+    useCases: [
+      'Posting a memory with a photo and tags',
+      'Liking and editing what is already on the feed',
+      'A worked example of the whole MERN request path',
+    ],
     stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Redux', 'Material UI'],
     live: 'https://mern-mermories.vercel.app/',
     liveLabel: 'mern-mermories.vercel.app',
@@ -430,13 +481,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'digilife-magazine',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: 'DigiLife Magazine',
     kicker: 'First KodeGo build',
     year: '2021',
     role: 'Design and front-end',
     summary:
       'My first project at KodeGo: a magazine and digital-services site in plain HTML, CSS and JavaScript, with a page per section and a page per writer.',
+    useCases: [
+      'Reading one section — business, lifestyle, sports — on its own page',
+      'Finding a writer and the pieces they filed',
+      'Opening the folder and having the site work, no build step',
+    ],
     stack: ['HTML', 'CSS', 'JavaScript'],
     live: 'https://mark123jesper.github.io/digi-life-magazine/',
     liveLabel: 'mark123jesper.github.io/digi-life-magazine',
@@ -480,13 +536,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'dot-logix',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: '(dot)Logix',
     kicker: 'Group build',
     year: '2021',
     role: 'Front-end and motion',
     summary:
       'A group build for a fictional web-development studio: a scroll-driven Bootstrap front end with a full-screen sidebar menu, a preloader and SASS partials compiled into one stylesheet.',
+    useCases: [
+      'A studio pitch: services, demos and articles in one scroll',
+      'Sending a proposal from the slide-in panel',
+      'A reference build for SASS partials and CSS transitions',
+    ],
     stack: ['HTML', 'SASS', 'Bootstrap 5', 'jQuery', 'Swiper'],
     live: 'https://dot-logix.vercel.app/',
     liveLabel: 'dot-logix.vercel.app',
@@ -530,13 +591,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'chainlink',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: 'Chainlink',
     kicker: 'First full-stack build',
     year: '2021',
     role: 'Full-stack',
     summary:
       'A blockchain forum and social app — my first Laravel and Vue build: questions, replies, categories, likes and notifications in MySQL, with replies updating live over Pusher.',
+    useCases: [
+      'Asking a question and getting answers in a category',
+      'Liking a reply and watching it land in another browser',
+      'Keeping notifications in an inbox instead of the thread',
+    ],
     stack: ['Laravel', 'PHP', 'Vue 2', 'Vuetify', 'MySQL', 'JWT', 'Pusher'],
     source: 'https://github.com/mark123jesper/laravel-blog',
     sourceNote: 'No live link — the original database and API keys are long gone, so the repository is the record.',
@@ -573,13 +639,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'react-meetups',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: 'React Meetups',
     kicker: 'Learning build',
     year: '2022',
     role: 'Front-end',
     summary:
       'A meetup CRUD prototype on React and React Router, with Firebase as a tiny JSON database and a favourites list kept in context.',
+    useCases: [
+      'Listing meetups and adding a new one',
+      'Collecting favourites while browsing',
+      'A smallest-possible CRUD exercise',
+    ],
     stack: ['React', 'React Router', 'Firebase Realtime DB', 'CSS Modules'],
     live: 'https://react-meetup-rosy.vercel.app/',
     liveLabel: 'react-meetup-rosy.vercel.app',
@@ -623,13 +694,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'mark-bit',
-    updated: '2026-11-21',
+    updated: '2026-12-08',
     title: 'Mark.bit',
     kicker: 'First portfolio',
     year: '2021',
     role: 'Design and front-end',
     summary:
       'My first portfolio: a terminal-green single page with a typewriter heading, Bootstrap scrollspy navigation pinned to the bottom edge, and a preloader in front of it all.',
+    useCases: [
+      'A first portfolio that showed the work in one scroll',
+      'Reaching skills, projects and contact from the prompt line',
+      'The reference list every later version started from',
+    ],
     stack: ['HTML', 'CSS', 'Bootstrap 5', 'jQuery'],
     live: 'https://mark123jesper-beta.vercel.app/',
     liveLabel: 'mark123jesper-beta.vercel.app',
@@ -639,6 +715,11 @@ export const caseStudies: CaseStudy[] = [
       'The first portfolio, still live at mark123jesper-beta.vercel.app: a terminal-green single page with a typewriter heading, scrollspy navigation pinned to the bottom edge and the project-card shape this site still uses. It is where the name, the colour discipline and the habit of keeping references started.',
     hindsight:
       'The loader and the typewriter both stand between a visitor and the work. I would keep the typewriter as a flourish and delete the loader. I would also write the project copy as outcomes rather than feature lists — that difference is most of the distance between this version and the current one.',
+    legacy: {
+      title: 'Rebuilt twice: White Cat v2 (2023), then this site (2026)',
+      note: 'The terminal-green page became a teal React app, and that app became the portfolio you are reading. The project-card shape and the running list of references survived both rebuilds.',
+      href: '/work/white-cat-v2',
+    },
     sections: [
       {
         title: 'A portfolio that looked like a terminal',
