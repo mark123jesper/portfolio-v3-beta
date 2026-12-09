@@ -27,11 +27,13 @@ export default function ThemeToggle() {
       return
     }
 
-    void startViewTransition(async () => {
+    // No frame wait inside the callback. The browser holds the old snapshot and
+    // suspends rendering until the callback settles, so a requestAnimationFrame
+    // there never fires and the page stays frozen on the previous palette.
+    // flushSync commits the class (and its effect) before the new snapshot is
+    // taken, which is all the transition needs.
+    void startViewTransition(() => {
       flushSync(() => setTheme(next))
-      // next-themes applies the class in an effect; give it two frames so the
-      // new snapshot is taken after the palette has actually changed.
-      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
     })
   }
 

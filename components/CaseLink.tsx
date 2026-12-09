@@ -44,10 +44,10 @@ export default function CaseLink({
     const card = event.currentTarget
     card.style.setProperty('view-transition-name', name)
 
-    void startViewTransition(async () => {
-      await router.push(href)
-      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
-    }).finally(() => {
+    // Only the navigation is awaited. Waiting for a frame here would never
+    // return: rendering is suspended while the update callback is pending, so
+    // the new snapshot would never be taken and the page would appear to hang.
+    void startViewTransition(() => router.push(href).then(() => undefined)).finally(() => {
       busy.current = false
       if (card.isConnected) card.style.removeProperty('view-transition-name')
     })

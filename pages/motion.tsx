@@ -9,11 +9,11 @@ import { Reveal, SectionLabel, ArrowUpRight } from '@/components/ui'
 import { site } from '@/lib/site'
 
 const numbers = [
-  ['Home first load', '204 kB', '186 kB'],
-  ['Case-study first load', '139 kB', '137 kB'],
-  ['Hero WebGL chunk', '669 kB', 'removed'],
-  ['Hero image', '—', '72 kB WebP'],
-  ['Draw calls with the hero off screen', '0', '0, and no scene to run'],
+  ['Home first load, Next report', '204 kB', '186 kB'],
+  ['Scripts fetched for /', '650 kB', '654 kB'],
+  ['Hero scene chunk', '669 kB', '669 kB, capable devices only'],
+  ['Hero still', '—', '72 kB WebP, every device'],
+  ['WebGL work with the hero off screen', '0 draw calls', '0, scene paused'],
 ]
 
 const grammar = [
@@ -175,6 +175,13 @@ export default function Motion() {
                 The same path serves constrained devices: Data Saver, a very slow connection or a phone reporting
                 little memory gets the still version. The marquee stops answering the scroll, the portrait stops
                 drifting, the hero holds. Nothing is hidden and nothing breaks; the page simply spends less.
+              </p>
+              <p>
+                Either version can be forced, so the still one can be looked at on a desktop and the moving one on a
+                phone: <Link href="/?motion=lite" className="link-underline text-ink">?motion=lite</Link> keeps the
+                hero still, <Link href="/?motion=full" className="link-underline text-ink">?motion=full</Link> leaves
+                it turning, unless the system asks for reduced motion, which always wins. The plate is what paints first either way; the scene replaces it only after the page has
+                loaded, when the browser is idle and only where WebGL exists.
               </p>
               <p>
                 The moving image on each case study is a CSS scroll-driven animation rather than a scroll listener.

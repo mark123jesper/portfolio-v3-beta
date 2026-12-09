@@ -72,8 +72,11 @@ Adding a case study to `lib/case-studies.ts` adds it to the sitemap, the `/work`
 ## Motion
 
 The scroll and motion system has its own write-up at `/motion`: the single frame loop, the vocabulary in
-`lib/motion.ts`, the reduced-motion and constrained-device paths, and the measured payload numbers behind the hero
-plate. `docs/motion-matrix.md` is the short cross-browser checklist to run before changing any of it.
+`lib/motion.ts`, the reduced-motion and constrained-device paths, and the measured payload numbers behind the hero.
+The hero paints a 72 kB plate from the initial HTML and upgrades to the WebGL scene only when the portrait is near
+the screen, the page has loaded, the browser is idle and the device reports no reason to hold back. `?motion=lite`
+and `?motion=full` force either version for testing, and `docs/motion-matrix.md` is the short cross-browser
+checklist to run before changing any of it.
 
 ## Sitemap dates
 

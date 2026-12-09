@@ -104,6 +104,19 @@ export default function SmoothScroll() {
     // it on reload; both are handled below, so they must not also fight us.
     window.history.scrollRestoration = 'manual'
 
+    /**
+     * Where the section has to sit for the header to clear it. Lenis honours the
+     * target's own scroll margin; `scrollIntoView` would honour that and the
+     * document's scroll padding as well, so the still version used to stop a
+     * header's worth of page lower than the smooth one. Both now subtract the
+     * same margin.
+     */
+    const landing = (target: HTMLElement) => {
+      const margin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop)
+      const offset = Number.isFinite(margin) ? margin : 0
+      return target.getBoundingClientRect().top + window.scrollY - offset
+    }
+
     const jumpTo = (target: HTMLElement | number) => {
       const lenis = getLenis()
       if (lenis) {
@@ -111,13 +124,13 @@ export default function SmoothScroll() {
         return
       }
       if (typeof target === 'number') window.scrollTo(0, target)
-      else target.scrollIntoView({ block: 'start' })
+      else window.scrollTo(0, landing(target))
     }
 
     const glideTo = (target: HTMLElement) => {
       const lenis = getLenis()
       if (lenis) lenis.scrollTo(target, { duration: SCROLL.duration })
-      else target.scrollIntoView({ block: 'start' })
+      else window.scrollTo(0, landing(target))
     }
 
     // Move focus, not just the viewport: a keyboard reader who follows a skip
@@ -158,7 +171,7 @@ export default function SmoothScroll() {
           onComplete: keyboard ? () => moveFocus(target) : undefined,
         })
       } else {
-        target.scrollIntoView({ block: 'start' })
+        window.scrollTo(0, landing(target))
         if (keyboard) moveFocus(target)
       }
 
