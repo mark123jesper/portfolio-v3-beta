@@ -8,10 +8,9 @@ import { gsap } from '@/lib/gsap'
 const words = [
   { text: 'Front-end', accent: false },
   { text: 'developer', accent: false },
-  { text: 'with', accent: false },
-  { text: 'an', accent: false },
-  { text: 'engineer’s', accent: true },
-  { text: 'eye.', accent: false },
+  { text: 'in', accent: false },
+  { text: 'Ontario,', accent: true },
+  { text: 'Canada.', accent: false },
 ]
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect

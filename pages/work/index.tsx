@@ -12,7 +12,7 @@ import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import PageHead from '@/components/PageHead'
 import TextReveal from '@/components/TextReveal'
-import { Reveal, SectionLabel, Tag, ArrowUpRight } from '@/components/ui'
+import { Reveal, SectionLabel, Tag } from '@/components/ui'
 import { caseStudies, type CaseStudy } from '@/lib/case-studies'
 import { avifSrcSet, colorOf, sizeOf, webpSrcSet } from '@/lib/images'
 import { site } from '@/lib/site'
@@ -113,17 +113,16 @@ export default function WorkIndex({ studies }: Props) {
 
           <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <p className="label text-accent">Case studies</p>
               <TextReveal
                 as="h1"
-                className="mt-5 font-display text-[clamp(2.2rem,5vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em] text-ink"
+                className="font-display text-[clamp(2.2rem,5vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em] text-ink"
               >
-                The longer versions of the work.
+                Case studies.
               </TextReveal>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted md:col-span-5 md:justify-self-end">
-              {studies.length} builds, newest first, ordered by what they forced me to learn — a Bible PWA that reads
-              offline back to a bootcamp magazine in plain HTML.
+              {studies.length} builds, newest first, from a Bible PWA that reads offline to a bootcamp magazine in
+              plain HTML.
             </p>
           </div>
 
@@ -188,7 +187,7 @@ export default function WorkIndex({ studies }: Props) {
 
                     <div className="md:col-span-7">
                       <p className="label text-muted">
-                        {String(studies.indexOf(study) + 1).padStart(2, '0')} · {study.kicker} · {study.year}
+                        {study.kicker} · {study.year}
                       </p>
                       <h2 className="mt-3 font-display text-2xl leading-tight text-ink md:text-3xl">
                         <Link href={`/work/${study.slug}`} className="link-underline hover:text-accent">
@@ -203,10 +202,9 @@ export default function WorkIndex({ studies }: Props) {
                       </div>
                       <Link
                         href={`/work/${study.slug}`}
-                        className="label link-underline mt-5 inline-flex items-center gap-1.5 text-ink hover:text-accent"
+                        className="label link-underline mt-5 inline-block text-ink hover:text-accent"
                       >
                         Read the case study
-                        <ArrowUpRight className="h-3 w-3" />
                       </Link>
                     </div>
                   </article>
@@ -219,17 +217,16 @@ export default function WorkIndex({ studies }: Props) {
         <section className="border-y border-line bg-surface/50">
           <div className="shell flex flex-col gap-4 py-14 md:flex-row md:items-center md:justify-between">
             <div>
-              <SectionLabel index="01">Last updated</SectionLabel>
+              <SectionLabel>Last updated</SectionLabel>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                Most recent change across these studies: <time dateTime={newest}>{newest}</time>.
+                Most recent change: <time dateTime={newest}>{newest}</time>.
               </p>
             </div>
             <Link
               href="/#work"
               className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
             >
-              See every project
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              See all projects
             </Link>
           </div>
         </section>

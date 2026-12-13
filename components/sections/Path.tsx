@@ -1,23 +1,18 @@
 import TextReveal from '@/components/TextReveal'
-import SectionNumeral from '@/components/SectionNumeral'
-import { Reveal, SectionLabel } from '@/components/ui'
+import { Reveal } from '@/components/ui'
 import { education, experience } from '@/lib/site'
 
 export default function Path() {
   return (
     <section id="path" className="relative isolate scroll-mt-24 overflow-hidden border-b border-line">
-      <SectionNumeral value="04" />
       <div className="shell py-24 md:py-32">
         <div className="grid gap-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
-            <Reveal>
-              <SectionLabel index="04">Path</SectionLabel>
-            </Reveal>
             <TextReveal
               as="h2"
-              className="mt-6 font-display text-[clamp(2rem,3.6vw,2.9rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
+              className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
             >
-              A slightly sideways route into software.
+              Where I have worked.
             </TextReveal>
           </div>
 

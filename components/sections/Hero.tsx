@@ -1,10 +1,9 @@
 import CounterDrift from '@/components/CounterDrift'
 import Horizon from '@/components/Horizon'
-import { Reveal, ArrowUpRight } from '@/components/ui'
+import { Reveal } from '@/components/ui'
 import HeroHeadline from '@/components/sections/HeroHeadline'
 import ProfileStage from '@/components/three/ProfileStage'
 import SocialLinks from '@/components/SocialLinks'
-import StatValue from '@/components/StatValue'
 import { site, stats } from '@/lib/site'
 
 export default function Hero() {
@@ -19,19 +18,11 @@ export default function Hero() {
       <div className="shell relative pb-16 pt-28 md:pb-24 md:pt-36">
         <div className="grid gap-16 md:grid-cols-12 md:items-center md:gap-10">
           <div className="md:col-span-7">
-            <Reveal>
-              <p className="label flex items-center gap-3 text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-                {site.brand} — {site.location}
-              </p>
-            </Reveal>
-
             <HeroHeadline />
 
             <Reveal delay={0.16}>
               <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-muted">
-                I’m {site.name}. I build considered interfaces — React, Next.js and Tailwind — for products that
-                deserve more care than the default template.
+                I build web interfaces with React, Next.js and Tailwind CSS, from first sketch to deployed build.
               </p>
             </Reveal>
 
@@ -42,7 +33,6 @@ export default function Hero() {
                   className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
                 >
                   View selected work
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
                 <a
                   href={`mailto:${site.email}`}
@@ -60,17 +50,8 @@ export default function Hero() {
 
           <Reveal delay={0.2} className="md:col-span-5">
             <CounterDrift className="relative mx-auto max-w-[340px] md:ml-auto md:mr-0">
-              <div
-                aria-hidden
-                className="absolute -inset-3 rounded-[190px_190px_32px_32px] bg-accent/10"
-              />
               <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[170px_170px_24px_24px] border border-line bg-surface">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgb(var(--accent)/0.16),transparent_64%)]"
-                />
                 <ProfileStage />
-                <p className="label absolute top-7 left-1/2 -translate-x-1/2 text-muted/80">Move to orbit</p>
               </div>
               <div className="relative -mt-9 mx-4 rounded-2xl border border-line bg-paper px-5 py-4 shadow-[0_24px_50px_-36px_rgba(0,0,0,0.55)] md:mx-6">
                 <p className="font-display text-lg leading-none text-ink">{site.name}</p>
@@ -87,14 +68,13 @@ export default function Hero() {
                 <div key={stat.label}>
                   <dt className="label text-muted">{stat.label}</dt>
                   <dd className="mt-2 font-display text-2xl leading-none text-ink">
-                    <StatValue value={stat.value} />
+                    {stat.value}
                   </dd>
                 </div>
               ))}
             </dl>
-            <a href="#about" className="label group flex items-center gap-3 text-muted hover:text-accent">
+            <a href="#about" className="label text-muted hover:text-accent">
               Scroll to explore
-              <span className="h-px w-10 bg-line transition-all group-hover:w-14 group-hover:bg-accent" aria-hidden />
             </a>
           </div>
         </Reveal>

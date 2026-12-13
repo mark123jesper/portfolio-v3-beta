@@ -21,11 +21,10 @@ the production bundles all differ.
 Do each on iOS Safari and Firefox, with the desktop or device setting for
 reduced motion turned on for the second pass.
 
-1. **Hero.** Scroll past the hero. The arcs drift and open, the glow lifts, and
-   the whole backdrop recedes and fades. In browsers without scroll-driven CSS
-   this must be GSAP, and it must not run twice.
-2. **Numerals.** Each section's outlined number drifts against the scroll and
-   its rule grows. Nothing jumps when the header shows its background.
+1. **Hero.** Scroll past the hero. The arcs drift and open, and the whole
+   backdrop recedes and fades. In browsers without scroll-driven CSS this must
+   be GSAP, and it must not run twice.
+2. **Header.** Nothing jumps when the header shows its background.
 3. **Anchors.** From mid-page, activate "About" in the nav with the keyboard.
    The page eases there, the section top sits below the fixed header, focus
    lands inside the section, and the URL gains `#about` without a history entry

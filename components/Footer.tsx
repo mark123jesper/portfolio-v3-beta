@@ -21,7 +21,6 @@ export default function Footer() {
           <Link href="/motion" className="label link-underline hover:text-accent">
             How this site moves
           </Link>
-          <span>Built with Next.js &amp; Tailwind CSS</span>
           <a href={onHome ? '#top' : '/'} className="label link-underline hover:text-accent">
             Back to top
           </a>

@@ -190,16 +190,15 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
 
           <section className="shell py-20 md:py-28">
             <Reveal>
-              <SectionLabel index="01">What the build involved</SectionLabel>
+              <SectionLabel>What the build involved</SectionLabel>
             </Reveal>
 
             <div className="mt-12 divide-y divide-line border-t border-line">
-              {study.sections.map((section, index) => (
+              {study.sections.map((section) => (
                 <Reveal key={section.title}>
                   <div className="grid gap-5 py-9 md:grid-cols-12 md:gap-8">
                     <div className="md:col-span-4">
-                      <p className="label text-accent">{String(index + 1).padStart(2, '0')}</p>
-                      <h2 className="mt-3 font-display text-xl leading-snug text-ink">{section.title}</h2>
+                      <h2 className="font-display text-xl leading-snug text-ink">{section.title}</h2>
                     </div>
                     <p className="text-sm leading-relaxed text-muted md:col-span-8">{section.body}</p>
                   </div>
@@ -211,7 +210,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
           <section className="border-y border-line bg-surface/50">
             <div className="shell py-20 md:py-24">
               <Reveal>
-                <SectionLabel index="02">What it left behind</SectionLabel>
+                <SectionLabel>What it left behind</SectionLabel>
               </Reveal>
 
               <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-12">
@@ -235,10 +234,9 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
                       {study.legacy.href && (
                         <Link
                           href={study.legacy.href}
-                          className="label link-underline mt-4 inline-flex items-center gap-1.5 text-ink hover:text-accent"
+                          className="label link-underline mt-4 inline-block text-ink hover:text-accent"
                         >
                           The next version
-                          <ArrowUpRight className="h-3 w-3" />
                         </Link>
                       )}
                     </div>
@@ -251,7 +249,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
           {study.shots && study.shots.length > 0 && (
             <section className="shell pb-20 md:pb-28">
               <Reveal>
-                <SectionLabel index="03">Inside the product</SectionLabel>
+                <SectionLabel>Inside the product</SectionLabel>
               </Reveal>
 
               <div className="mt-12 grid gap-12 md:grid-cols-2 md:items-start">
@@ -297,7 +295,6 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
                   )
                 })}
               </div>
-              <p className="label mt-10 text-muted">Click any screenshot to view it full size</p>
             </section>
           )}
 
@@ -331,8 +328,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
                   href={`/work/${next.slug}`}
                   className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
                 >
-                  Read it
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  Read the next case study
                 </Link>
                 <Link
                   href="/#work"

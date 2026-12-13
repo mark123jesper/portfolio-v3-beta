@@ -8,12 +8,11 @@ export default function NotFound() {
     <>
       <PageHead title={`Page not found — ${site.name}`} path="/404" />
       <main className="shell flex min-h-screen flex-col justify-center py-24">
-        <p className="label text-accent">Error 404</p>
-        <h1 className="mt-5 max-w-xl font-display text-[clamp(2.4rem,6vw,4rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
-          This page wandered off.
+        <h1 className="max-w-xl font-display text-[clamp(2.4rem,6vw,4rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
+          Page not found.
         </h1>
         <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
-          The link may be out of date, or the page may have moved somewhere quieter.
+          The link may be out of date, or the page has moved.
         </p>
         <div className="mt-9">
           <Link

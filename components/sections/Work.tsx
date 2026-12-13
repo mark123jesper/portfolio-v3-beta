@@ -1,15 +1,14 @@
 import Link from 'next/link'
 
 import TextReveal from '@/components/TextReveal'
-import SectionNumeral from '@/components/SectionNumeral'
-import { Reveal, SectionLabel, Tag, ArrowUpRight } from '@/components/ui'
+import { Reveal, Tag, ArrowUpRight } from '@/components/ui'
 import { clientWork, featuredProjects, moreProjects, type ProjectLegacy } from '@/lib/site'
 import { avifSrcSet, colorOf, sizeOf, webpSrcSet } from '@/lib/images'
 
 function UseCases({ items }: { items: string[] }) {
   return (
     <div className="mt-3">
-      <p className="label text-muted">Use cases</p>
+      <p className="label text-muted">Used for</p>
       <p className="mt-1 max-w-lg text-sm leading-relaxed text-muted">{items.join(' · ')}</p>
     </div>
   )
@@ -17,17 +16,13 @@ function UseCases({ items }: { items: string[] }) {
 
 function Legacy({ entry, boxed }: { entry: ProjectLegacy; boxed?: boolean }) {
   return (
-    <div className={boxed ? 'mt-5 rounded-xl border border-line bg-surface/60 p-4' : 'mt-3 border-l-2 border-accent/30 pl-4'}>
+    <div className={boxed ? 'mt-5 rounded-xl border border-line bg-surface/60 p-4' : 'mt-3 rounded-lg border border-line p-3'}>
       <p className="label text-accent">Legacy</p>
       <p className="mt-1.5 text-sm font-medium text-ink">{entry.title}</p>
       <p className="mt-1 text-sm leading-relaxed text-muted">{entry.note}</p>
       {entry.href && (
-        <Link
-          href={entry.href}
-          className="label link-underline mt-3 inline-flex items-center gap-1.5 text-ink hover:text-accent"
-        >
+        <Link href={entry.href} className="label link-underline mt-3 inline-block text-ink hover:text-accent">
           The next version
-          <ArrowUpRight className="h-3 w-3" />
         </Link>
       )}
     </div>
@@ -37,16 +32,12 @@ function Legacy({ entry, boxed }: { entry: ProjectLegacy; boxed?: boolean }) {
 export default function Work() {
   return (
     <section id="work" className="relative isolate scroll-mt-24 overflow-hidden border-b border-line">
-      <SectionNumeral value="02" />
       <div className="shell py-24 md:py-32">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <Reveal>
-              <SectionLabel index="02">Selected work</SectionLabel>
-            </Reveal>
             <TextReveal
               as="h2"
-              className="mt-6 max-w-2xl font-display text-[clamp(2rem,3.6vw,2.9rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
+              className="max-w-2xl font-display text-[clamp(2rem,3.6vw,2.9rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
             >
               Things I’ve built, from bootcamp to production.
             </TextReveal>
@@ -54,15 +45,10 @@ export default function Work() {
           <Reveal delay={0.08}>
             <div className="md:text-right">
               <p className="max-w-xs text-sm leading-relaxed text-muted">
-                Personal and client projects — the early ones in plain HTML, the newer ones in React, Next.js and
-                Laravel.
+                Personal and client projects, from plain HTML through to React, Next.js and Laravel.
               </p>
-              <Link
-                href="/work"
-                className="label link-underline mt-4 inline-flex items-center gap-1.5 text-ink hover:text-accent"
-              >
+              <Link href="/work" className="label link-underline mt-4 inline-block text-ink hover:text-accent">
                 All case studies
-                <ArrowUpRight className="h-3 w-3" />
               </Link>
             </div>
           </Reveal>
@@ -127,10 +113,9 @@ export default function Work() {
                   {project.caseStudy && (
                     <Link
                       href={project.caseStudy}
-                      className="label link-underline inline-flex items-center gap-1.5 text-ink hover:text-accent"
+                      className="label link-underline inline-block text-ink hover:text-accent"
                     >
                       Case study
-                      <ArrowUpRight className="h-3 w-3" />
                     </Link>
                   )}
                   {project.live && (
@@ -166,12 +151,9 @@ export default function Work() {
           <div className="mt-24">
             <h3 className="label text-muted">More experiments</h3>
             <ul className="mt-6 divide-y divide-line border-y border-line">
-              {moreProjects.map((project, index) => (
+              {moreProjects.map((project) => (
                 <li key={project.title}>
                   <div className="grid gap-4 py-6 md:grid-cols-12 md:items-start md:gap-6">
-                    <span className="label text-muted md:col-span-1 md:pt-1.5">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
                     <a
                       href={project.live ?? project.source}
                       target="_blank"
@@ -201,7 +183,7 @@ export default function Work() {
                         />
                       </picture>
                     </a>
-                    <div className="md:col-span-5">
+                    <div className="md:col-span-6">
                       <a
                         href={project.live ?? project.source}
                         target="_blank"
@@ -240,7 +222,7 @@ export default function Work() {
           <div className="mt-20 rounded-3xl border border-line bg-surface/60 p-8 md:p-10">
             <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
               <h3 className="font-display text-2xl text-ink">Client work at Fligno</h3>
-              <p className="label text-muted">Corporate · no public links</p>
+              <p className="label text-muted">No public links</p>
             </div>
             <ul className="mt-7 grid gap-x-10 gap-y-7 md:grid-cols-2">
               {clientWork.map((project) => (

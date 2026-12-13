@@ -41,32 +41,32 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'living-in-bible',
-    updated: '2026-12-08',
-    title: 'LIB — Living in Bible',
+    updated: '2026-12-13',
+    title: 'LIB: Living in Bible',
     kicker: 'Product build',
     year: '2026',
     role: 'Design, front-end and back-end',
     summary:
-      'A daily Bible PWA: all 31,102 verses of the King James text bundled for offline reading and search, five reading plans, ten devotionals, prayer, a journal, and a reader that can speak a chapter aloud — usable as a guest, synced once you make an account.',
+      'A daily Bible PWA: all 31,102 verses of the King James text bundled for offline reading and search, five reading plans, ten devotionals, prayer, a journal, and a reader that can speak a chapter aloud. It is usable as a guest, and it syncs once you make an account.',
     useCases: [
       'A chapter a day with a streak that survives a closed tab',
-      'Studying offline — the whole KJV ships with the app',
+      'Studying offline, since the whole KJV ships with the app',
       'Keeping highlights, notes, prayers and a journal in one library',
     ],
     stack: ['Vite', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Express', 'Supabase'],
     live: 'https://living-in-bible.vercel.app',
     liveLabel: 'living-in-bible.vercel.app',
-    sourceNote: 'The repository is private — happy to walk through the code on request.',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
     cover: { src: '/projects/lib.jpg', alt: 'The LIB home screen with the verse of the day and reading streak' },
     outcome:
       'Live at living-in-bible.vercel.app and installable from the browser: the reader, search, plans and devotions work as a guest with no account and no network, and a free account adds synced highlights, notes and prayers. Licensed translations sit behind the server, so the key they depend on never reaches the browser.',
     hindsight:
-      'I would build the licensed-translation cache and its per-IP ceiling before the last two translations, because the forty-requests-an-hour limit is what decides how much of the NIV a visitor can actually read. I would also make the verse action sheet a single component from the start — highlight, note, bookmark, copy and share each reopened the same popover — and design the plans screen around a resumed day rather than a list of plans, which is the state most people come back in.',
+      'I would build the licensed-translation cache and its per-IP ceiling before the last two translations, because the forty-requests-an-hour limit is what decides how much of the NIV a visitor can actually read. I would also make the verse action sheet a single component from the start, since highlight, note, bookmark, copy and share each reopened the same popover, and to design the plans screen around a resumed day rather than a list of plans, which is the state most people come back in.',
     sections: [
       {
         title: 'The whole King James text, offline',
         body:
-          'The reader gets 66 books and 1,189 chapters from a single bundled JSON file — 31,102 verses, shipped with the app rather than fetched. That one decision is what makes the rest possible: the service worker caches the app shell and the pages you have opened, so a chapter read on the train is still there in a tunnel, and full-text search runs locally instead of against an API. Other public-domain translations — WEB, ASV, BBE, Darby, OEB — are fetched from bible-api.com and cached by the worker, and a failed request falls back to the offline KJV rather than to an error page.',
+          'The reader gets 66 books and 1,189 chapters from a single bundled JSON file: 31,102 verses, shipped with the app rather than fetched. That one decision is what makes the rest possible: the service worker caches the app shell and the pages you have opened, so a chapter read on the train is still there in a tunnel, and full-text search runs locally instead of against an API. Other public-domain translations (WEB, ASV, BBE, Darby, OEB) are fetched from bible-api.com and cached by the worker, and a failed request falls back to the offline KJV rather than to an error page.',
       },
       {
         title: 'A reader built for one thumb',
@@ -76,12 +76,12 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Plans and devotions that finish',
         body:
-          'Five plans run from seven days to twenty-one, each with day-by-day passages and a short teaching focus, and progress is saved per plan, so the second day opens where the first left off. Ten original devotionals rotate by day of the year — Scripture, a reflection and a prayer, about four minutes — and the same day-of-year rule picks the verse of the day. A reading streak counts the days in a row something was opened, which is the smallest nudge the app could make and the only one it makes.',
+          'Five plans run from seven days to twenty-one, each with day-by-day passages and a short teaching focus, and progress is saved per plan, so the second day opens where the first left off. Ten original devotionals rotate by day of the year: Scripture, a reflection and a prayer, about four minutes. The same day-of-year rule picks the verse of the day. A reading streak counts the days in a row something was opened, which is the smallest nudge the app could make and the only one it makes.',
       },
       {
         title: 'Search that understands a reference',
         body:
-          'Search covers the whole KJV, plus a set of curated topics — anxiety, hope, grief and the like — for when you know the feeling rather than the book. It also parses references: `john 3:16`, `1 cor 13:4-7` and `rom 8` jump straight to the passage, ranges included, so the fastest way into the text is typing what you already know. Everything saved — highlights, bookmarks, notes, journal entries, open and answered prayers with their praise notes — lands in one Library screen instead of five menus.',
+          'Search covers the whole KJV, plus a set of curated topics for when you know the feeling rather than the book: anxiety, hope, grief and the like. It also parses references: `john 3:16`, `1 cor 13:4-7` and `rom 8` jump straight to the passage, ranges included, so the fastest way into the text is typing what you already know. Everything saved lands in one Library screen instead of five menus: highlights, bookmarks, notes, journal entries, open and answered prayers with their praise notes.',
       },
       {
         title: 'Guest first, accounts second',
@@ -91,7 +91,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Licensed translations stay on the server',
         body:
-          'NIV, NKJV and NLT are copyrighted, so they arrive through API.Bible with the key held server-side — the browser only ever calls `/api/bible/versions` and `/api/bible/chapter`. Licensed chapters are cached for seven days as the terms require, uncached requests are capped per IP per hour and answered with a 429 and a retry time past the ceiling, and the deployment can trust a proxy’s forwarded address when it sits behind one. It is the part of the build where the licence, not the layout, set the design.',
+          'NIV, NKJV and NLT are copyrighted, so they arrive through API.Bible with the key held server-side. The browser only ever calls `/api/bible/versions` and `/api/bible/chapter`. Licensed chapters are cached for seven days as the terms require, uncached requests are capped per IP per hour and answered with a 429 and a retry time past the ceiling, and the deployment can trust a proxy’s forwarded address when it sits behind one. It is the part of the build where the licence, not the layout, set the design.',
       },
     ],
     shots: [
@@ -111,13 +111,13 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/lib-devotions.jpg',
         alt: 'The devotions page with today’s devotion and the archive below it',
         caption:
-          'Ten original devotionals rotate by day of the year — Scripture, a reflection and a prayer — with the archive one scroll below today’s reading.',
+          'Ten original devotionals rotate by day of the year: Scripture, a reflection and a prayer. The archive sits one scroll below today’s reading.',
       },
     ],
   },
   {
     slug: 'food-trip',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'Food Trip',
     kicker: 'Product build',
     year: '2026',
@@ -132,12 +132,12 @@ export const caseStudies: CaseStudy[] = [
     stack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Supabase', 'Groq'],
     live: 'https://food-trip-ai.vercel.app',
     liveLabel: 'food-trip-ai.vercel.app',
-    sourceNote: 'The repository is private — happy to walk through the code on request.',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
     cover: { src: '/projects/foodtrip.jpg', alt: 'The Food Trip home page' },
     outcome:
       'Live at food-trip-ai.vercel.app, with the whole non-AI half usable without an account or a key: preferences, the planner, the derived grocery list and cook mode. The AI routes are quota-limited per account rather than open-ended, so the demo can stay up without an unpredictable bill.',
     hindsight:
-      'I would build the recipe record and the grocery derivation before the planner screens. Every AI feature leans on ingredient data being clean, and I ended up reshaping the schema after the scale-by-household maths landed. I would also show the pantry subtraction per ingredient line — “why is this not on my list” was the question I kept asking while testing.',
+      'I would build the recipe record and the grocery derivation before the planner screens. Every AI feature leans on ingredient data being clean, and I ended up reshaping the schema after the scale-by-household maths landed. I would also show the pantry subtraction per ingredient line, because “why is this not on my list” was the question I kept asking while testing.',
     sections: [
       {
         title: 'A week built from filters, not from scratch',
@@ -147,17 +147,17 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'One list, merged and sorted by aisle',
         body:
-          'The grocery page is derived, never typed. It walks the whole week, merges the same ingredient across recipes, scales every quantity to the household size and subtracts what the pantry page says is already in the cupboard. Rows are grouped in aisle order — produce, dairy, dry goods — because a list you shop in the order of the shop is a list you finish, and ticks persist so a mid-trip refresh does not lose your place. Metric and imperial are converted at render time from one stored quantity, so switching units never edits the plan.',
+          'The grocery page is derived, never typed. It walks the whole week, merges the same ingredient across recipes, scales every quantity to the household size and subtracts what the pantry page says is already in the cupboard. Rows are grouped in aisle order (produce, dairy, dry goods) because a list you shop in the order of the shop is a list you finish, and ticks persist so a mid-trip refresh does not lose your place. Metric and imperial are converted at render time from one stored quantity, so switching units never edits the plan.',
       },
       {
         title: 'Four AI features, each with a fence around it',
         body:
-          'Groq does four jobs behind four routes: build a week from the filters, propose three alternatives for one slot, write a recipe from what is in the pantry, and turn a recipe URL into a library entry. Cheap work goes to `openai/gpt-oss-20b`, full weeks and URL extraction to `openai/gpt-oss-120b`, and `qwen/qwen3.8-27b` takes over when either is throttled. Each prompt carries part of Food Trip’s own catalogue, so the model is choosing from real recipes with real ingredient lists instead of inventing dishes that would not survive the grocery page. The guardrails matter more than the prompts: per-account daily call and token limits, a per-feature quota, a twelve-hour response cache, a fallback model when the first is busy, and honest errors — 503 when the key is missing, 429 when a limit is hit. Without a key every non-AI feature still works.',
+          'Groq does four jobs behind four routes: build a week from the filters, propose three alternatives for one slot, write a recipe from what is in the pantry, and turn a recipe URL into a library entry. Cheap work goes to `openai/gpt-oss-20b`, full weeks and URL extraction to `openai/gpt-oss-120b`, and `qwen/qwen3.8-27b` takes over when either is throttled. Each prompt carries part of Food Trip’s own catalogue, so the model is choosing from real recipes with real ingredient lists instead of inventing dishes that would not survive the grocery page. The guardrails matter more than the prompts: per-account daily call and token limits, a per-feature quota, a twelve-hour response cache, a fallback model when the first is busy, and honest errors: 503 when the key is missing, 429 when a limit is hit. Without a key every non-AI feature still works.',
       },
       {
         title: 'Cook mode is a screen, not a printout',
         body:
-          'Cook mode shows one step at a time with the quantities scaled to the table, reads timers out of the step text, keeps the screen awake while you work, lets you tick ingredients off as they go in and moves with the keyboard. A service worker caches the pages you have opened plus a dedicated offline page, and the manifest makes the whole thing installable, which is the difference between a recipe site and something you actually use with wet hands. The recipe page itself is the unit everything else is built from — ingredients, numbered method and an estimated nutrition panel per serving.',
+          'Cook mode shows one step at a time with the quantities scaled to the table, reads timers out of the step text, keeps the screen awake while you work, lets you tick ingredients off as they go in and moves with the keyboard. A service worker caches the pages you have opened plus a dedicated offline page, and the manifest makes the whole thing installable, which is the difference between a recipe site and something you actually use with wet hands. The recipe page itself is the unit everything else is built from: ingredients, numbered method and an estimated nutrition panel per serving.',
       },
       {
         title: 'Nothing leaves the browser until you sign in',
@@ -170,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/foodtrip-home.jpg',
         alt: 'The Food Trip home page with the hero heading and recipe cards',
         caption:
-          'The home page states the one promise the app keeps — a week of dinners planned from your filters — and describes the four AI features next to the plan they feed.',
+          'The home page states the one promise the app keeps, a week of dinners planned from your filters, and describes the four AI features next to the plan they feed.',
       },
       {
         src: '/case/foodtrip-recipe.jpg',
@@ -182,13 +182,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'everly-wedding-planner',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'Everly Wedding Planner',
     kicker: 'Product build',
     year: '2026',
     role: 'Design, front-end and back-end',
     summary:
-      'A wedding planner that keeps the whole wedding in one place — budget, guest replies, seating, suppliers, checklist and the wedding-day run sheet — with an assistant that reads the plan before it answers.',
+      'A wedding planner that keeps the whole wedding in one place: budget, guest replies, seating, suppliers, checklist and the wedding-day run sheet. An assistant reads the plan before it answers.',
     useCases: [
       'Budget, guest replies, seating and suppliers on one plan',
       'Guests answering for their party without an account',
@@ -207,17 +207,17 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'One plan object, eleven views',
         body:
-          'Every tab — overview, budget, guests, seating, suppliers, checklist, wedding day, details, honeymoon, assistant, share — reads and writes a single plan document. The numbers that matter are derived in one place: cost per head comes from the budget split and the confirmed guest count, committed spending comes from the budget lines, and overdue tasks come from the checklist and the wedding date. Tabs can disagree about layout, not about arithmetic.',
+          'Every tab reads and writes a single plan document: overview, budget, guests, seating, suppliers, checklist, wedding day, details, honeymoon, assistant, share. The numbers that matter are derived in one place: cost per head comes from the budget split and the confirmed guest count, committed spending comes from the budget lines, and overdue tasks come from the checklist and the wedding date. Tabs can disagree about layout, not about arithmetic.',
       },
       {
         title: 'An assistant that can see the plan',
         body:
-          'The assistant is not a chat window bolted to the side. Before a question is answered, a brief is assembled from the plan — what is committed against the budget, which invitations are still unanswered, what is due next — and that brief is what Gemini reasons over. A lightweight Gemini model answers first and a Gemma model takes over if it fails, so a spent quota still gets the couple a reply. The reply talks about this couple’s wedding, using their own numbers, instead of generic planning advice.',
+          'The assistant is not a chat window bolted to the side. Before a question is answered, a brief is assembled from the plan: what is committed against the budget, which invitations are still unanswered, what is due next. That brief is what Gemini reasons over. A lightweight Gemini model answers first and a Gemma model takes over if it fails, so a spent quota still gets the couple a reply. The reply talks about this couple’s wedding, using their own numbers, instead of generic planning advice.',
       },
       {
         title: 'Guests reply without an account',
         body:
-          'Owners share a link; each guest gets a reply token and answers for their own party, so an eighty-guest list never needs eighty sign-ups. Lists can be pasted in or imported from a CSV, and everything guests type is sanitised before it lands in the plan — the couple’s data stays theirs, and the reply page never sees the budget.',
+          'Owners share a link; each guest gets a reply token and answers for their own party, so an eighty-guest list never needs eighty sign-ups. Lists can be pasted in or imported from a CSV, and everything guests type is sanitised before it lands in the plan, so the couple’s data stays theirs and the reply page never sees the budget.',
       },
       {
         title: 'A beta with a queue',
@@ -227,7 +227,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Printed matter from the same data',
         body:
-          'The invitation card, the print-friendly run sheet and the QR code that links to the invitation are generated from the plan itself, with six colour palettes and an optional custom heading. Change a detail in the app and the card follows — there is no second copy of the wedding to keep in sync.',
+          'The invitation card, the print-friendly run sheet and the QR code that links to the invitation are generated from the plan itself, with six colour palettes and an optional custom heading. Change a detail in the app and the card follows. There is no second copy of the wedding to keep in sync.',
       },
     ],
     shots: [
@@ -247,13 +247,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'safety-sparkle',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'Safety, Sparkle & Green',
     kicker: 'Client build',
     year: '2026',
     role: 'Design, front-end and back-end',
     summary:
-      'A booking site for a Scarborough cleaning company: priced services, a two-minute request form, and an admin dashboard that runs the week — with bookings in MongoDB and email confirmations that stay optional.',
+      'A booking site for a Scarborough cleaning company: priced services, a two-minute request form, and an admin dashboard that runs the week, with bookings in MongoDB and email confirmations that stay optional.',
     useCases: [
       'Pricing a clean from the catalogue before booking',
       'The office moving a job from request to completed',
@@ -262,10 +262,10 @@ export const caseStudies: CaseStudy[] = [
     stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS 4', 'MongoDB', 'Resend', 'Zod'],
     live: 'https://www.ssghouseservices.ca',
     liveLabel: 'ssghouseservices.ca',
-    sourceNote: 'The repository is private — happy to walk through the code on request.',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
     cover: { src: '/projects/safety-sparkle.jpg', alt: 'The Safety, Sparkle & Green landing page' },
     outcome:
-      'Live for the client at ssghouseservices.ca and taking real bookings: an estimate from the service catalogue, a confirmation email with an arrival window, and a dashboard that moves a job through its statuses. One identifier — the document id — covers both the database and the customer’s reference.',
+      'Live for the client at ssghouseservices.ca and taking real bookings: an estimate from the service catalogue, a confirmation email with an arrival window, and a dashboard that moves a job through its statuses. One identifier, the document id, covers both the database and the customer’s reference.',
     hindsight:
       'One admin account held in environment variables suited the size of the job, but it turns adding a second staff member into a redeploy instead of a click. I would put the team in a collection now, keeping the same signed-cookie session. The mail templates also deserve a preview screen, because the confirmation email is the only part of the site a customer keeps.',
     sections: [
@@ -282,7 +282,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'A dashboard that runs the week',
         body:
-          'The team signs in to a bookings list with status filters and a week-by-week schedule. Moving a booking between pending, scheduled, completed, declined and cancelled emails the customer the new date and arrival window, keeps a reschedule history capped at the last twenty changes, and locks the date once a job is closed — enforced in the form and again on the server.',
+          'The team signs in to a bookings list with status filters and a week-by-week schedule. Moving a booking between pending, scheduled, completed, declined and cancelled emails the customer the new date and arrival window, keeps a reschedule history capped at the last twenty changes, and locks the date once a job is closed, enforced in the form and again on the server.',
       },
       {
         title: 'No user table',
@@ -300,7 +300,7 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/ssg-services.jpg',
         alt: 'Six cleaning services with prices and what is included',
         caption:
-          'Services, prices and inclusions come from the catalogue the team edits in the dashboard — what customers read here is what the booking form quotes.',
+          'Services, prices and inclusions come from the catalogue the team edits in the dashboard, so what customers read here is what the booking form quotes.',
       },
       {
         src: '/case/ssg-booking.jpg',
@@ -312,7 +312,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'white-cat-v2',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'White Cat Developer v2',
     kicker: 'Site rebuild',
     year: '2023',
@@ -331,7 +331,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       'A working single page that stayed live for a couple of years: fixed rail, a palette toggle remembered in localStorage, projects and CV on one screen. It is the version that settled the White Cat Dev name and the cat mark this site still uses.',
     hindsight:
-      'I would drop the rail on small screens instead of shrinking it, and give every section a real URL rather than an anchor — sending someone a link to the projects should not land them back at the top. The palette should follow prefers-color-scheme first and treat the toggle as an override.',
+      'I would drop the rail on small screens instead of shrinking it, and give every section a real URL rather than an anchor. Sending someone a link to the projects should not land them back at the top. The palette should follow prefers-color-scheme first and treat the toggle as an override.',
     legacy: {
       title: 'Redesigned as the site you are reading (2026)',
       note: 'The teal rail, the single page and the script-built React app were replaced by this Next.js portfolio. The name, the cat mark and the one-button palette switch are what carried over.',
@@ -341,7 +341,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'A sidebar instead of a menu bar',
         body:
-          'Navigation sits in a fixed left rail — the cat mark at the top, then Home, About, Skill and Project — while the right pane holds the content and swaps what it shows. Nothing competes with the heading, which is the whole screen: “Welcome to White Cat Developer’s Den”, a one-line subtitle and a single Contact Me button. A traditional top bar would have eaten the space that made that opening feel calm.',
+          'Navigation sits in a fixed left rail: the cat mark at the top, then Home, About, Skill and Project. The right pane holds the content and swaps what it shows. Nothing competes with the heading, which is the whole screen: “Welcome to White Cat Developer’s Den”, a one-line subtitle and a single Contact Me button. A traditional top bar would have eaten the space that made that opening feel calm.',
       },
       {
         title: 'One button for the lights',
@@ -351,7 +351,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Where the cat came from',
         body:
-          'This was the first version to call the site White Cat Dev and to put the cat mark on the brand rather than a photo of me. It also carried a fuller CV than v1 — Fligno, the Finpay and Kwikpay era — plus the corporate projects, education and skills. The current site keeps the monogram and the name; the sidebar and the teal did not survive, but the idea of a single page with nowhere to get lost did.',
+          'This was the first version to call the site White Cat Dev and to put the cat mark on the brand rather than a photo of me. It also carried a fuller CV than v1 (Fligno, the Finpay and Kwikpay era), plus the corporate projects, education and skills. The current site keeps the monogram and the name; the sidebar and the teal did not survive, but the idea of a single page with nowhere to get lost did.',
       },
     ],
     shots: [
@@ -365,19 +365,19 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/v2-projects.jpg',
         alt: 'The projects list in v2, each card opening a live site',
         caption:
-          'Projects were part of the same page rather than a route of their own — the work sat beside the about and skills sections, one click from the rail.',
+          'Projects were part of the same page rather than a route of their own. The work sat beside the about and skills sections, one click from the rail.',
       },
     ],
   },
   {
     slug: 'escuela-de-sto-rosario',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'Escuela de Sto. Rosario',
     kicker: 'School site build',
     year: '2022',
     role: 'Front-end, routing and portal UI',
     summary:
-      'A school website with admissions, programmes and two portals — a parent-facing enquiry funnel on a Firebase database, and an admin grid that reads every enquiry back.',
+      'A school website with admissions, programmes and two portals: a parent-facing enquiry funnel on a Firebase database, and an admin grid that reads every enquiry back.',
     useCases: [
       'A parent enquiring and enrolling from one form',
       'The office reading every enquiry and enrollee in a grid',
@@ -389,14 +389,14 @@ export const caseStudies: CaseStudy[] = [
     source: 'https://github.com/mark123jesper/react-school-web-app',
     cover: { src: '/projects/escuela.jpg', alt: 'The school landing page with enrolment announcements' },
     outcome:
-      'A live school site at react-school-web-app.vercel.app: public admissions pages, an enquiry and admission funnel writing to Firebase, and a teacher portal reading both lists back in data grids — with no server to maintain and no account needed for a parent.',
+      'A live school site at react-school-web-app.vercel.app: public admissions pages, an enquiry and admission funnel writing to Firebase, and a teacher portal reading both lists back in data grids, with no server to maintain and no account needed for a parent.',
     hindsight:
       'The student portal’s front-end-only login is the thing I would remove before calling this finished: an admin view over every family’s enquiry needs a server-side check, so both portals would sit behind Auth0 with one role table. I would also move the Firebase reads behind a small API route, so the dashboard stops knowing the database’s shape.',
     sections: [
       {
         title: 'A site with two front doors',
         body:
-          'Parents get the public pages: home, about, the preschool gallery, programmes and admission. Staff get a teacher portal, students get their own. Routes switch through a TransitionGroup fade, and a ScrollToTop component resets the window on every navigation — small things, but without them a long admissions page left you halfway down the next screen with no explanation.',
+          'Parents get the public pages: home, about, the preschool gallery, programmes and admission. Staff get a teacher portal, students get their own. Routes switch through a TransitionGroup fade, and a ScrollToTop component resets the window on every navigation. Small things, but without them a long admissions page left you halfway down the next screen with no explanation.',
       },
       {
         title: 'Real data, no server of its own',
@@ -406,7 +406,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Two kinds of sign-in, one lesson',
         body:
-          'The teacher portal goes through Auth0 with a redirect back to /teacher-portal. The student portal is a front-end demo: a form that flips a boolean and shows the student dashboard, with no server check behind it. It was fine for a prototype, but an admin screen that can read every family’s enquiry is exactly the wrong place for a demo login — that is the habit I took into later builds, where the session is checked again on every request.',
+          'The teacher portal goes through Auth0 with a redirect back to /teacher-portal. The student portal is a front-end demo: a form that flips a boolean and shows the student dashboard, with no server check behind it. It was fine for a prototype, but an admin screen that can read every family’s enquiry is exactly the wrong place for a demo login. That is the habit I took into later builds, where the session is checked again on every request.',
       },
     ],
     shots: [
@@ -414,7 +414,7 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/escuela-home.jpg',
         alt: 'The school home page with its announcement carousel',
         caption:
-          'The public front door: a carousel for enrolment announcements, then the sections parents actually came for — about, preschool, programmes and contact.',
+          'The public front door: a carousel for enrolment announcements, then the sections parents actually came for: about, preschool, programmes and contact.',
       },
       {
         src: '/case/escuela-about.jpg',
@@ -426,13 +426,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'mern-memories',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'Mern Memories',
     kicker: 'Learning build',
     year: '2022',
     role: 'Full-stack',
     summary:
-      'A social feed of photo memories — posts, tags, likes and editing — built to learn the MERN stack end to end, from the Mongoose schema to the Redux store.',
+      'A social feed of photo memories (posts, tags, likes and editing) built to learn the MERN stack end to end, from the Mongoose schema to the Redux store.',
     useCases: [
       'Posting a memory with a photo and tags',
       'Liking and editing what is already on the feed',
@@ -446,7 +446,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       'A complete MERN exercise live at mern-mermories.vercel.app: sign-up, sign-in, create, edit, delete, like and search, with the Express routes, the JWT middleware and the Redux store forming one request path instead of separate tutorials.',
     hindsight:
-      'Base64 images inside the document were fine for a demo and wrong for anything real — uploads belong in object storage with a URL on the schema. The middleware that guesses the token type from its length is the other shortcut I would replace: name the issuer on the request and verify each kind properly.',
+      'Base64 images inside the document were fine for a demo and wrong for anything real. Uploads belong in object storage with a URL on the schema. The middleware that guesses the token type from its length is the other shortcut I would replace: name the issuer on the request and verify each kind properly.',
     sections: [
       {
         title: 'One schema, the whole feed',
@@ -456,7 +456,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Two tokens, one middleware',
         body:
-          'Sign-in issues a JWT signed with a secret, and the client can also sign in with Google through react-google-login. Rather than two middleware paths, the auth file looks at the token: short means my own JWT and it verifies the signature, long means a Google ID token and it decodes the subject instead. It worked, and it taught me why relying on token length is a shortcut — today I would name the issuer in the request and verify each one properly.',
+          'Sign-in issues a JWT signed with a secret, and the client can also sign in with Google through react-google-login. Rather than two middleware paths, the auth file looks at the token: short means my own JWT and it verifies the signature, long means a Google ID token and it decodes the subject instead. It worked, and it taught me why relying on token length is a shortcut. Today I would name the issuer in the request and verify each one properly.',
       },
       {
         title: 'State kept in one place',
@@ -481,7 +481,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'digilife-magazine',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'DigiLife Magazine',
     kicker: 'First KodeGo build',
     year: '2021',
@@ -489,7 +489,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'My first project at KodeGo: a magazine and digital-services site in plain HTML, CSS and JavaScript, with a page per section and a page per writer.',
     useCases: [
-      'Reading one section — business, lifestyle, sports — on its own page',
+      'Reading one section (business, lifestyle, sports) on its own page',
       'Finding a writer and the pieces they filed',
       'Opening the folder and having the site work, no build step',
     ],
@@ -501,12 +501,12 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       'Six section pages and three author pages, live on GitHub Pages, each section with its own stylesheet on top of a shared one and no build step anywhere. It was the first project I shipped end to end, and the first where I added pages nobody asked for because the site felt unfinished without them.',
     hindsight:
-      'Six hand-copied headers are the lesson. One templating pass — even a static one — would have paid for itself the first time the navigation changed, and the section stylesheets bought less than they cost. I would also design the narrow layout first: the mobile version of each page was an afterthought here.',
+      'Six hand-copied headers are the lesson. One templating pass, even a static one, would have paid for itself the first time the navigation changed, and the section stylesheets bought less than they cost. I would also design the narrow layout first: the mobile version of each page was an afterthought here.',
     sections: [
       {
         title: 'Six pages, no build step',
         body:
-          'Home, business, lifestyle, sports, about us and contact us are six separate HTML files sharing a main stylesheet and adding their own — business.css, lifestyle.css, sports.css. No framework, no bundler, no npm: the folder opens in a browser and works. Making the same navigation, footer and card rhythm behave across six files by hand is where I first felt the cost of repetition, and why componentisation made sense later.',
+          'Home, business, lifestyle, sports, about us and contact us are six separate HTML files sharing a main stylesheet and adding their own: business.css, lifestyle.css, sports.css. No framework, no bundler, no npm: the folder opens in a browser and works. Making the same navigation, footer and card rhythm behave across six files by hand is where I first felt the cost of repetition, and why componentisation made sense later.',
       },
       {
         title: 'A front page made of parts',
@@ -516,7 +516,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'A page per writer',
         body:
-          'The site had three authors, so it got three author pages — francis.html, mark.html and jonaadres.html — with a short bio and a portrait. Nobody asked for them. They were the first time I built something because a site felt unfinished without it, which is roughly the instinct the rest of this portfolio runs on.',
+          'The site had three authors, so it got three author pages (francis.html, mark.html and jonaadres.html), each with a short bio and a portrait. Nobody asked for them. They were the first time I built something because a site felt unfinished without it, which is roughly the instinct the rest of this portfolio runs on.',
       },
     ],
     shots: [
@@ -530,13 +530,13 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/digilife-sports.jpg',
         alt: 'The sports section page',
         caption:
-          'Six hand-built pages with the same masthead, dropdown and footer — and no build step between editing a file and seeing it in the browser.',
+          'Six hand-built pages with the same masthead, dropdown and footer, and no build step between editing a file and seeing it in the browser.',
       },
     ],
   },
   {
     slug: 'dot-logix',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: '(dot)Logix',
     kicker: 'Group build',
     year: '2021',
@@ -554,24 +554,24 @@ export const caseStudies: CaseStudy[] = [
     source: 'https://github.com/mark123jesper/dot-logix',
     cover: { src: '/projects/dotlogix.jpg', alt: 'The (dot)Logix studio home page' },
     outcome:
-      'A fictional studio site at dot-logix.vercel.app with a scroll-driven entrance, a proposal panel that slides over the page and twelve SASS partials compiled into one stylesheet — the build where CSS transitions and a single linked file stopped being abstract advice.',
+      'A fictional studio site at dot-logix.vercel.app with a scroll-driven entrance, a proposal panel that slides over the page and twelve SASS partials compiled into one stylesheet. It is the build where CSS transitions and a single linked file stopped being abstract advice.',
     hindsight:
       'Both the loader and the full-screen menu stand between a visitor and the content, and I would not make that trade twice: the loader goes, and the menu keeps a visible close control instead of relying on the same corner button that opened it. I would also compile the SASS in a real pipeline, with source maps, rather than through an editor plugin.',
     sections: [
       {
         title: 'A studio site with a big entrance',
         body:
-          'The page opens on a loader, then hands over to a layout that animates in as you scroll: services, demos, articles, blogs, careers and contact, with a Swiper slider and a full-screen sidebar menu instead of a conventional navbar. Open and close are two small functions that set the sidebar width, which is either exactly right or a mess — there was no in-between, and that made it a good place to learn where CSS transitions earn their keep.',
+          'The page opens on a loader, then hands over to a layout that animates in as you scroll: services, demos, articles, blogs, careers and contact, with a Swiper slider and a full-screen sidebar menu instead of a conventional navbar. Open and close are two small functions that set the sidebar width, which is either exactly right or a mess. There was no in-between, and that made it a good place to learn where CSS transitions earn their keep.',
       },
       {
         title: 'Twelve partials, one file to link',
         body:
-          'The styles are SASS partials — navbar, sidebar, services, demos, blogs, articles, careers, contact, footer, loader, about and a video slider — compiled down to compiled-style.css, the only stylesheet the page loads. Splitting source by section and shipping one file is the habit I still use: the browser never waits on twelve requests, and the file you edit is still small.',
+          'The styles are SASS partials (navbar, sidebar, services, demos, blogs, articles, careers, contact, footer, loader, about and a video slider), compiled down to compiled-style.css, the only stylesheet the page loads. Splitting source by section and shipping one file is the habit I still use: the browser never waits on twelve requests, and the file you edit is still small.',
       },
       {
         title: 'The portfolio beside the studio',
         body:
-          'A separate portfolio folder went in alongside the agency site — profile, about and contact pages with their own stylesheet and photography — because a design studio that cannot show work is not convincing. There is also a folder of abandoned pages, kept rather than deleted. The site itself is fictional; the practice of building the thing the page claims to be was not.',
+          'A separate portfolio folder went in alongside the agency site (profile, about and contact pages with their own stylesheet and photography), because a design studio that cannot show work is not convincing. There is also a folder of abandoned pages, kept rather than deleted. The site itself is fictional; the practice of building the thing the page claims to be was not.',
       },
     ],
     shots: [
@@ -585,19 +585,19 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/dotlogix-menu.jpg',
         alt: 'The slide-in proposal panel with its project-type checkboxes',
         caption:
-          'That corner control slides a panel over the page — the enquiry form lives inside the navigation rather than on a separate contact page.',
+          'That corner control slides a panel over the page. The enquiry form lives inside the navigation rather than on a separate contact page.',
       },
     ],
   },
   {
     slug: 'chainlink',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'Chainlink',
     kicker: 'First full-stack build',
     year: '2021',
     role: 'Full-stack',
     summary:
-      'A blockchain forum and social app — my first Laravel and Vue build: questions, replies, categories, likes and notifications in MySQL, with replies updating live over Pusher.',
+      'A blockchain forum and social app, my first Laravel and Vue build: questions, replies, categories, likes and notifications in MySQL, with replies updating live over Pusher.',
     useCases: [
       'Asking a question and getting answers in a category',
       'Liking a reply and watching it land in another browser',
@@ -605,10 +605,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ['Laravel', 'PHP', 'Vue 2', 'Vuetify', 'MySQL', 'JWT', 'Pusher'],
     source: 'https://github.com/mark123jesper/laravel-blog',
-    sourceNote: 'No live link — the original database and API keys are long gone, so the repository is the record.',
+    sourceNote: 'There is no live link. The original database and API keys are long gone, so the repository is the record.',
     cover: { src: '/projects/chainlink.jpg', alt: 'The Chainlink forum interface' },
     outcome:
-      'A working forum — questions, replies, categories, likes and notifications, with replies broadcast over Pusher and a JWT-guarded API. No deployment survived the years, but the migrations and the Vue app are still in the repository and still run locally, which is what this case study is built from.',
+      'A working forum: questions, replies, categories, likes and notifications, with replies broadcast over Pusher and a JWT-guarded API. No deployment survived the years, but the migrations and the Vue app are still in the repository and still run locally, which is what this case study is built from.',
     hindsight:
       'A JWT in localStorage with a refresh endpoint is the first thing I would change: an httpOnly cookie keeps the token out of anything a script can read. I would also write the API tests before the screens, because the reply and like rules were the parts I broke most while building the interface.',
     sections: [
@@ -620,7 +620,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'JWT instead of sessions',
         body:
-          'Because the front end is a Vue app talking to a JSON API, auth runs on tymon/jwt-auth with signup, login, logout, refresh and me under /api/auth, rather than Laravel’s session guard. The Laravel side still serves the app: three catch-all web routes return the same view, so opening /question/some-slug directly or refreshing that page does not 404 — the detail that makes a history-mode router feel like a real site.',
+          'Because the front end is a Vue app talking to a JSON API, auth runs on tymon/jwt-auth with signup, login, logout, refresh and me under /api/auth, rather than Laravel’s session guard. The Laravel side still serves the app: three catch-all web routes return the same view, so opening /question/some-slug directly or refreshing that page does not 404, which is the detail that makes a history-mode router feel like a real site.',
       },
       {
         title: 'Live replies, and the first inbox',
@@ -639,7 +639,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'react-meetups',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'React Meetups',
     kicker: 'Learning build',
     year: '2022',
@@ -659,7 +659,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       'A small, complete CRUD app live at react-meetup-rosy.vercel.app: list, add, favourite, with Firebase called as a plain REST endpoint and CSS modules per component. It is the project where routing and shared state clicked, in the smallest frame that could hold them.',
     hindsight:
-      'Favourites that vanish on refresh were the point of the exercise, and also the first thing a visitor tries to keep — I would persist them in localStorage and leave the context as the API in front. Fetching the list on every mount would become one cached request, invalidated by the POST that adds a meetup.',
+      'Favourites that vanish on refresh were the point of the exercise, and also the first thing a visitor tries to keep. I would persist them in localStorage and leave the context as the API in front. Fetching the list on every mount would become one cached request, invalidated by the POST that adds a meetup.',
     sections: [
       {
         title: 'Three routes, one layout',
@@ -669,12 +669,12 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Firebase as a JSON box',
         body:
-          'Instead of pulling in the Firebase SDK, the app calls the Realtime Database’s REST endpoint for meetups.json — a GET that returns an object keyed by id, and a POST when a meetup is added. Mapping that object into an array with the key folded in as id is done in one place, and the list refetches when it mounts, so a new meetup is on screen without any cache to invalidate.',
+          'Instead of pulling in the Firebase SDK, the app calls the Realtime Database’s REST endpoint for meetups.json: a GET that returns an object keyed by id, and a POST when a meetup is added. Mapping that object into an array with the key folded in as id is done in one place, and the list refetches when it mounts, so a new meetup is on screen without any cache to invalidate.',
       },
       {
         title: 'Favourites without a store',
         body:
-          'Favourites live in a context: add, remove, check and a total, consumed by the nav badge and the cards. No Redux, no persistence, no accounts — refresh the page and the list is empty again. That was the point of the exercise, and the honest limit of it: a context is a fine place for a list you can afford to lose.',
+          'Favourites live in a context: add, remove, check and a total, consumed by the nav badge and the cards. No Redux, no persistence, no accounts. Refresh the page and the list is empty again. That was the point of the exercise, and the honest limit of it: a context is a fine place for a list you can afford to lose.',
       },
     ],
     shots: [
@@ -682,7 +682,7 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/meetups-home.jpg',
         alt: 'The All Meetups listing with an Add to Favorites button on each card',
         caption:
-          'The list is fetched from a single Firebase endpoint when the page mounts — no store to invalidate, and a new meetup is on screen after a refresh.',
+          'The list is fetched from a single Firebase endpoint when the page mounts. There is no store to invalidate, and a new meetup is on screen after a refresh.',
       },
       {
         src: '/case/meetups-new.jpg',
@@ -694,7 +694,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'mark-bit',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     title: 'Mark.bit',
     kicker: 'First portfolio',
     year: '2021',
@@ -714,7 +714,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       'The first portfolio, still live at mark123jesper-beta.vercel.app: a terminal-green single page with a typewriter heading, scrollspy navigation pinned to the bottom edge and the project-card shape this site still uses. It is where the name, the colour discipline and the habit of keeping references started.',
     hindsight:
-      'The loader and the typewriter both stand between a visitor and the work. I would keep the typewriter as a flourish and delete the loader. I would also write the project copy as outcomes rather than feature lists — that difference is most of the distance between this version and the current one.',
+      'The loader and the typewriter both stand between a visitor and the work. I would keep the typewriter as a flourish and delete the loader. I would also write the project copy as outcomes rather than feature lists. That difference is most of the distance between this version and the current one.',
     legacy: {
       title: 'Rebuilt twice: White Cat v2 (2023), then this site (2026)',
       note: 'The terminal-green page became a teal React app, and that app became the portfolio you are reading. The project-card shape and the running list of references survived both rebuilds.',
@@ -724,17 +724,17 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'A portfolio that looked like a terminal',
         body:
-          'Green on near-black, a monospaced face, a prompt line reading `<mark.bit>` across the bottom with the navigation: Top, About Me, Skills, Projects, Contact. Bootstrap’s scrollspy set body data attributes, so the active item followed the page as you read. Choosing a look that was not a template was the first design decision of the site — and the reason it still reads as mine.',
+          'Green on near-black, a monospaced face, a prompt line reading `<mark.bit>` across the bottom with the navigation: Top, About Me, Skills, Projects, Contact. Bootstrap’s scrollspy set body data attributes, so the active item followed the page as you read. Choosing a look that was not a template was the first design decision of the site, and the reason it still reads as mine.',
       },
       {
         title: 'A typewriter and a loader',
         body:
-          'The heading types and deletes a rotating list of phrases one character at a time, with the cursor sitting at the end of the line. A small TxtRotate class does it in about forty lines of JavaScript and a recursive setTimeout. A preloader covers the page until load, which is exactly the kind of flourish I would now cut — it delays the one thing a portfolio should do quickly, which is show the work.',
+          'The heading types and deletes a rotating list of phrases one character at a time, with the cursor sitting at the end of the line. A small TxtRotate class does it in about forty lines of JavaScript and a recursive setTimeout. A preloader covers the page until load, which is exactly the kind of flourish I would now cut. It delays the one thing a portfolio should do quickly, which is show the work.',
       },
       {
         title: 'The folder of references',
         body:
-          'Beside the page sits list-of-website.md: a running list of sites kept as references — a music feed, a shoe shop, a Japanese photography portfolio — screenshots and links, saved because something in each one worked. Building the portfolio was really the excuse to look at a lot of other people’s, and keeping the list is the habit that survived: every version of this site since has started the same way.',
+          'Beside the page sits list-of-website.md: a running list of sites kept as references (a music feed, a shoe shop, a Japanese photography portfolio), screenshots and links, saved because something in each one worked. Building the portfolio was really the excuse to look at a lot of other people’s, and keeping the list is the habit that survived: every version of this site since has started the same way.',
       },
     ],
     shots: [
@@ -748,7 +748,7 @@ export const caseStudies: CaseStudy[] = [
         src: '/case/markbit-projects.jpg',
         alt: 'The projects section listing educational work with live demos',
         caption:
-          'Project cards carried a screenshot, a short note on what was learned and a live demo link — the same shape this portfolio still uses.',
+          'Project cards carried a screenshot, a short note on what was learned and a live demo link, the same shape this portfolio still uses.',
       },
     ],
   },

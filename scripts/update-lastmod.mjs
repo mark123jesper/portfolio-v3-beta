@@ -38,7 +38,6 @@ const SITE_FILES = [
   'lib/view-transition.ts',
   'pages/motion.tsx',
   'components/Horizon.tsx',
-  'components/SectionNumeral.tsx',
   'components/PageTransition.tsx',
   'components/CounterDrift.tsx',
   'components/MediaSettle.tsx',

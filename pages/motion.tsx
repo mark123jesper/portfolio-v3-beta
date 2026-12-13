@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd'
 import Nav from '@/components/Nav'
 import PageHead from '@/components/PageHead'
 import TextReveal from '@/components/TextReveal'
-import { Reveal, SectionLabel, ArrowUpRight } from '@/components/ui'
+import { Reveal } from '@/components/ui'
 import { site } from '@/lib/site'
 
 const numbers = [
@@ -32,7 +32,7 @@ const graph = {
   author: { '@type': 'Person', name: site.name, url: site.url },
   url: `${site.url}/motion`,
   about: ['scroll animation', 'accessible motion', 'web performance'],
-  isPartOf: { '@type': 'WebSite', url: site.url, name: `${site.brand} — ${site.name}` },
+  isPartOf: { '@type': 'WebSite', url: site.url, name: `${site.brand}: ${site.name}` },
 }
 
 export default function Motion() {
@@ -40,7 +40,7 @@ export default function Motion() {
     <>
       <PageHead
         title={`How this site moves — ${site.name}`}
-        description="The scroll and motion system behind this portfolio: one frame loop, a shared motion vocabulary, what happens when a reader asks for less, and the numbers behind the decisions."
+        description="The scroll and motion system behind this portfolio: one frame loop, shared timings, what happens when a reader asks for less, and the measured numbers."
         path="/motion"
       />
       <JsonLd data={graph} />
@@ -59,61 +59,46 @@ export default function Motion() {
           <span aria-hidden>←</span> Home
         </Link>
 
-        <header className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <p className="label text-accent">Site engineering</p>
-            <TextReveal
-              as="h1"
-              className="mt-5 font-display text-[clamp(2.3rem,5.2vw,3.8rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink"
-            >
-              How this site moves.
-            </TextReveal>
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
-              Motion here is part of the interface, not a layer on top of it: one frame loop, one vocabulary, and a
-              page that gives the reader less when they ask for less. This is the working note behind that — what runs,
-              what it costs, and where it deliberately stops.
-            </p>
-          </div>
-          <p className="text-sm leading-relaxed text-muted md:col-span-4 md:justify-self-end">
-            The site is the demo. Everything below is visible on the page you are reading, and the numbers are measured
-            on the production build rather than estimated.
+        <header className="mt-8 max-w-2xl">
+          <TextReveal
+            as="h1"
+            className="font-display text-[clamp(2.3rem,5.2vw,3.8rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink"
+          >
+            How this site moves.
+          </TextReveal>
+          <p className="mt-6 text-[15px] leading-relaxed text-muted">
+            This page describes the scroll and motion system on this site: the frame loop, the timings, what happens
+            when a reader asks for less movement, and the numbers measured on the production build.
           </p>
         </header>
 
         <section className="mt-20 border-t border-line pt-10">
-          <Reveal>
-            <SectionLabel index="01">One frame loop</SectionLabel>
-          </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-12">
+          <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">The scroll owns one clock</h2>
+              <h2 className="font-display text-2xl leading-snug text-ink">One clock for the scroll</h2>
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-muted md:col-span-8">
               <p>
-                Lenis holds the scroll position and GSAP&rsquo;s ticker drives it, so the page advances once per frame
-                instead of once per input event. ScrollTrigger reads the same position on that same tick, which means
-                the hero, the section numerals and the header rule can never disagree about where the page is — the
-                bug that appears when a library and a CSS smooth-scroll both think they are in charge.
+                Lenis holds the scroll position and the GSAP ticker drives it, so the page advances once per frame
+                instead of once per input event. ScrollTrigger reads the same position on that same tick. The hero and
+                the header rule therefore always agree about where the page is, which is where a smooth-scroll library
+                and a CSS scroll behaviour start to disagree.
               </p>
               <p>
-                The header&rsquo;s progress rule is a direct style write from that one measurement rather than its own
-                animation library subscription. On a page like this, the cheapest optimisation is not doing the same
-                work twice.
+                The progress rule under the header is a direct style write from that one measurement. It does not
+                subscribe to an animation of its own, so nothing is measured twice.
               </p>
             </div>
           </div>
         </section>
 
         <section className="mt-16 border-t border-line pt-10">
-          <Reveal>
-            <SectionLabel index="02">The vocabulary</SectionLabel>
-          </Reveal>
-          <div className="mt-8 grid gap-8 md:grid-cols-12">
+          <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">Six numbers, in one place</h2>
+              <h2 className="font-display text-2xl leading-snug text-ink">Easing and duration</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted">
-                Every easing and duration lives in <code className="text-ink">lib/motion.ts</code>. Three animation
-                systems read from it, so the site speeds up or slows down as one object.
+                The six values live in <code className="text-ink">lib/motion.ts</code>. framer-motion, GSAP and CSS all
+                read from it, so the whole site changes speed from one file.
               </p>
             </div>
             <div className="md:col-span-8">
@@ -131,57 +116,48 @@ export default function Motion() {
         </section>
 
         <section className="mt-16 border-t border-line pt-10">
-          <Reveal>
-            <SectionLabel index="03">What moves</SectionLabel>
-          </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-12">
+          <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">Transforms, opacity, and nothing else</h2>
+              <h2 className="font-display text-2xl leading-snug text-ink">What animates</h2>
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-muted md:col-span-8">
               <p>
-                The horizon behind the hero is three SVG arcs drifting and opening at different rates while the glow
-                lifts and the layer recedes. The section numerals drift against the scroll while a bronze rule grows to
-                full height. Both are scrubbed by ScrollTrigger over the element&rsquo;s own travel, and both animate
-                only <code className="text-ink">transform</code> and <code className="text-ink">opacity</code>, so the
+                The arcs behind the hero rise and open at different rates while the layer recedes. ScrollTrigger
+                scrubs them over the hero&rsquo;s own travel, and every property is{' '}
+                <code className="text-ink">transform</code> or <code className="text-ink">opacity</code>, so the
                 browser never re-lays-out the page while it is moving.
               </p>
               <p>
-                Layers are promoted with <code className="text-ink">will-change</code> only while their section is on
-                screen. Four full-size SVG layers kept composited for a whole session is memory a phone does not have
-                to spare once the hero is gone.
+                Layers are promoted with <code className="text-ink">will-change</code> only while the hero is on
+                screen. Three full-size SVG layers kept composited for a whole session is memory a phone does not
+                have to spare once the hero is gone.
               </p>
             </div>
           </div>
         </section>
 
         <section className="mt-16 border-t border-line pt-10">
-          <Reveal>
-            <SectionLabel index="04">Less, when asked</SectionLabel>
-          </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-12">
+          <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">The preference is a subscription, not a flag</h2>
+              <h2 className="font-display text-2xl leading-snug text-ink">Reduced motion and slow devices</h2>
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-muted md:col-span-8">
               <p>
-                Reading <code className="text-ink">prefers-reduced-motion</code> once at mount is the easy version, and
-                it is wrong: a reader who turns it on while the page is open keeps the smooth scroll, the scrubbed
-                backdrops and the hero drift until they reload. Here the preference is watched. Lenis is destroyed,
-                the timelines revert and the plate holds still, without a refresh — and turning it back on rebuilds
-                them.
+                Reading <code className="text-ink">prefers-reduced-motion</code> once at mount leaves a reader who
+                turns it on while the page is open with the smooth scroll and the hero drift until they reload. This
+                site watches the preference instead. Lenis is destroyed and the timelines revert without a refresh,
+                and turning it back on rebuilds them.
               </p>
               <p>
-                The same path serves constrained devices: Data Saver, a very slow connection or a phone reporting
-                little memory gets the still version. The marquee stops answering the scroll, the portrait stops
-                drifting, the hero holds. Nothing is hidden and nothing breaks; the page simply spends less.
+                Data Saver, a very slow connection and a phone reporting little memory get the same still version. The
+                marquee stops answering the scroll, the portrait stops drifting and the hero holds still.
               </p>
               <p>
-                Either version can be forced, so the still one can be looked at on a desktop and the moving one on a
-                phone: <Link href="/?motion=lite" className="link-underline text-ink">?motion=lite</Link> keeps the
-                hero still, <Link href="/?motion=full" className="link-underline text-ink">?motion=full</Link> leaves
-                it turning, unless the system asks for reduced motion, which always wins. The plate is what paints first either way; the scene replaces it only after the page has
-                loaded, when the browser is idle and only where WebGL exists.
+                Either version can be forced with a link, so the still version can be looked at on a desktop and the
+                moving one on a phone: <Link href="/?motion=lite" className="link-underline text-ink">?motion=lite</Link>{' '}
+                keeps the hero still, <Link href="/?motion=full" className="link-underline text-ink">?motion=full</Link>{' '}
+                leaves it turning. Reduced motion wins over both. The plate paints first either way, and the scene
+                replaces it only after the page has loaded, when the browser is idle and only where WebGL exists.
               </p>
               <p>
                 The moving image on each case study is a CSS scroll-driven animation rather than a scroll listener.
@@ -193,15 +169,11 @@ export default function Motion() {
         </section>
 
         <section className="mt-16 border-t border-line pt-10">
-          <Reveal>
-            <SectionLabel index="05">The numbers</SectionLabel>
-          </Reveal>
-          <div className="mt-8 grid gap-8 md:grid-cols-12">
+          <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">What the decisions bought</h2>
+              <h2 className="font-display text-2xl leading-snug text-ink">Measured numbers</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted">
-                First-load JavaScript is gzipped, from the production build. The hero image is the plate that replaced
-                the scene.
+                Gzipped JavaScript at first load, taken from the production build.
               </p>
             </div>
             <div className="md:col-span-8">
@@ -224,58 +196,50 @@ export default function Motion() {
                 </tbody>
               </table>
               <p className="mt-4 text-xs leading-relaxed text-muted">
-                The scene painted about 100 draw calls per 800 ms while the hero was on screen and none once it was
-                scrolled past — which was already the good version of a WebGL hero. Removing it removed the question.
+                The scene painted about 100 draw calls per 800 ms while the hero was on screen, and none after it
+                scrolled past.
               </p>
             </div>
           </div>
         </section>
 
         <section className="mt-16 border-t border-line pt-10">
-          <Reveal>
-            <SectionLabel index="06">Where it degrades</SectionLabel>
-          </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-12">
+          <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">Honest fallbacks, not a polyfill</h2>
+              <h2 className="font-display text-2xl leading-snug text-ink">Fallbacks</h2>
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-muted md:col-span-8">
               <p>
-                Scroll-driven CSS animations are Chromium-only today, so the case-study images simply hold still
-                elsewhere. Shared-element transitions need the View Transitions API, so other browsers get the plain
-                crossfade the site already used. The scroll itself, the hero scrub and the numerals run on GSAP and
-                work everywhere.
+                Scroll-driven CSS animations are Chromium-only today, so the case-study images hold still elsewhere.
+                Shared-element transitions need the View Transitions API, so other browsers get a plain crossfade. The
+                smooth scroll, the hero scrub and the theme change run on GSAP and framer-motion and work everywhere.
               </p>
               <p>
-                The one thing this page does not claim is frame pacing on hardware it has never run on. A sampled field
-                measurement reports when the first scroll is slow, and the next decision waits for that evidence rather
-                than for an opinion.
+                Frame pacing on hardware this site has not run on is not measured. A sampled field measurement reports
+                when the first scroll is slow, and the next change waits for that evidence.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="mt-16 border-t border-line pt-10">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="label text-muted">Next</p>
-              <p className="mt-2 font-display text-xl text-ink">See the work this pays for.</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
-              >
-                Case studies
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href="/#contact"
-                className="label inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-muted hover:text-ink"
-              >
-                Get in touch
-              </Link>
-            </div>
+        <section className="mt-16 flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="label text-muted">Next</p>
+            <p className="mt-2 font-display text-xl text-ink">See the work.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/work"
+              className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
+            >
+              Case studies
+            </Link>
+            <Link
+              href="/#contact"
+              className="label inline-flex items-center rounded-full border border-line px-6 py-3 text-muted hover:text-ink"
+            >
+              Get in touch
+            </Link>
           </div>
         </section>
       </main>

@@ -50,8 +50,7 @@ export default function Resume() {
       <main className="resume shell max-w-4xl pb-24 pt-28 md:pt-36 print:pb-0 print:pt-0">
         <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="label text-accent">Résumé</p>
-            <h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,3.4rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
+            <h1 className="font-display text-[clamp(2.4rem,5vw,3.4rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
               {site.name}
             </h1>
             <p className="mt-3 text-sm text-muted">
@@ -84,8 +83,6 @@ export default function Resume() {
             Kwikpay and ChangeGPS — then on independent builds: a meal planner on Groq, a wedding planner on Gemini, a
             Bible PWA that reads offline, and a booking site a cleaning company runs its week from. Before software, an
             electrical engineering background: commissioning, calibration and field service, including a team lead role.
-            That route is the reason the interfaces here tend to be measured — fewer screens, tested against what
-            actually happens in the room.
           </p>
         </Section>
 

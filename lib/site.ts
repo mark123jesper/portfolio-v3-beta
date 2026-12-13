@@ -6,9 +6,9 @@ export const site = {
   email: 'whitecat123dev@gmail.com',
   url: 'https://whitecatdev.vercel.app',
   /** ISO date of the site's last change — maintained by `npm run lastmod`. */
-  updated: '2026-12-09',
+  updated: '2026-12-13',
   description:
-    'Mark Jesper Pillerva — front-end developer in Ontario, Canada. React, Next.js and Tailwind interfaces built with an engineer’s eye for detail.',
+    'Mark Jesper Pillerva is a front-end developer in Ontario, Canada. He builds React, Next.js and Tailwind interfaces.',
 }
 
 export const socials = [
@@ -118,13 +118,13 @@ export type ClientProject = {
 
 export const featuredProjects: Project[] = [
   {
-    title: 'LIB — Living in Bible',
+    title: 'LIB: Living in Bible',
     year: '2026',
     description:
-      'A daily Bible PWA: all 31,102 verses of the KJV offline, five reading plans, devotionals, prayer and a journal — installable, and usable without an account.',
+      'A daily Bible PWA: all 31,102 verses of the KJV offline, five reading plans, devotionals, prayer and a journal. It is installable and usable without an account.',
     useCases: [
       'A chapter a day with a streak that survives a closed tab',
-      'Studying offline — the whole KJV ships with the app',
+      'Studying offline, since the whole KJV ships with the app',
       'Keeping highlights, notes, prayers and a journal in one library',
     ],
     tags: ['Vite', 'React 19', 'TypeScript', 'Supabase'],
@@ -218,7 +218,7 @@ export const featuredProjects: Project[] = [
     title: 'Mern Memories',
     year: '2022',
     description:
-      'A full-stack social feed — posts, likes and editing — built to learn the MERN stack end to end.',
+      'A full-stack social feed with posts, likes and editing, built to learn the MERN stack end to end.',
     useCases: [
       'Posting a memory with a photo and tags',
       'Liking and editing what is already on the feed',
@@ -236,7 +236,7 @@ export const featuredProjects: Project[] = [
     description:
       'My first KodeGo project: a magazine and digital-services site in plain HTML, CSS and JavaScript.',
     useCases: [
-      'Reading one section — business, lifestyle, sports — on its own page',
+      'Reading one section (business, lifestyle, sports) on its own page',
       'Finding a writer and the pieces they filed',
       'Opening the folder and having the site work, no build step',
     ],
@@ -266,7 +266,7 @@ export const featuredProjects: Project[] = [
     title: 'Chainlink',
     year: '2021',
     description:
-      'A blockchain forum and social app — my first Laravel and Vue full-stack build, backed by MySQL.',
+      'A blockchain forum and social app, my first Laravel and Vue full-stack build, backed by MySQL.',
     useCases: [
       'Asking a question and getting answers in a category',
       'Liking a reply and watching it land in another browser',
@@ -297,7 +297,7 @@ export const featuredProjects: Project[] = [
     title: 'Mark.bit',
     year: '2021',
     description:
-      'My first portfolio — a terminal-green single page with Bootstrap scrollspy and jQuery everywhere else.',
+      'My first portfolio: a terminal-green single page with Bootstrap scrollspy and jQuery everywhere else.',
     useCases: [
       'A first portfolio that showed the work in one scroll',
       'Reaching skills, projects and contact from the prompt line',
@@ -359,7 +359,7 @@ export const clientWork: ClientProject[] = [
   {
     title: 'Finpay',
     description:
-      'A payment aggregator for merchants and consumers — PayPal, debit and credit cards via manual entry or NFC.',
+      'A payment aggregator for merchants and consumers: PayPal, debit and credit cards via manual entry or NFC.',
     useCases: ['Merchants taking cards, PayPal and NFC in one flow', 'Shoppers paying without leaving the merchant site'],
     tags: ['React', 'Laravel', 'GraphQL', 'Tailwind CSS'],
   },
@@ -404,7 +404,7 @@ export const clientWork: ClientProject[] = [
 
 export const experience = [
   {
-    period: 'Oct 2023 — Present',
+    period: 'Oct 2023 – Present',
     company: 'Tim Hortons',
     role: 'Food Counter Attendant',
     location: 'Ontario, Canada',
@@ -414,7 +414,7 @@ export const experience = [
     ],
   },
   {
-    period: 'Oct 2021 — Nov 2023',
+    period: 'Oct 2021 – Nov 2023',
     company: 'Fligno Software Philippines Inc.',
     role: 'Associate Software Engineer',
     location: 'Mandaluyong City · Cagayan de Oro City',
@@ -425,7 +425,7 @@ export const experience = [
     ],
   },
   {
-    period: 'Feb 2021 — Jul 2021',
+    period: 'Feb 2021 – Jul 2021',
     company: 'Kennedy Energy and Development Corp.',
     role: 'Team Leader',
     location: 'Mandaluyong City, Philippines',
@@ -435,7 +435,7 @@ export const experience = [
     ],
   },
   {
-    period: 'Aug 2018 — Aug 2020',
+    period: 'Aug 2018 – Aug 2020',
     company: 'Powercraft Solutions and Data Infrastructure, Inc.',
     role: 'Field Service Engineer',
     location: 'Pasig City, Philippines',
@@ -446,7 +446,7 @@ export const experience = [
     ],
   },
   {
-    period: 'Apr 2021 — Jun 2021',
+    period: 'Apr 2021 – Jun 2021',
     company: 'Mekanismo, Inc.',
     role: 'Engineering Internship',
     location: 'Taguig City, Philippines',
@@ -460,7 +460,7 @@ export const experience = [
 export const education = [
   {
     period: 'Oct 2024',
-    title: 'Bachelor’s Degree — Electrical Engineering',
+    title: 'Bachelor’s Degree in Electrical Engineering',
     school: 'University of Toronto (ECA)',
     location: 'Toronto, ON, Canada',
   },
@@ -471,14 +471,14 @@ export const education = [
     location: 'Remote',
   },
   {
-    period: 'Jul 2021 — Oct 2021',
+    period: 'Jul 2021 – Oct 2021',
     title: 'Software Engineering',
     school: 'KodeGo PH',
     location: 'Taguig City, Philippines',
   },
   {
-    period: 'Mar 2014 — Jul 2018',
-    title: 'Bachelor’s Degree — Electrical Engineering',
+    period: 'Mar 2014 – Jul 2018',
+    title: 'Bachelor’s Degree in Electrical Engineering',
     school: 'Technological University of the Philippines',
     location: 'Taguig City, Philippines',
   },

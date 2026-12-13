@@ -194,15 +194,14 @@ export default function Nav() {
             className="fixed inset-0 z-30 bg-paper pt-16 md:hidden"
           >
             <div className="shell flex flex-col py-8">
-              {sections.map((section, index) => (
+              {sections.map((section) => (
                 <motion.div key={section.id} variants={reduce ? stillItem : item} className="border-b border-line">
                   <a
                     href={`${prefix}#${section.id}`}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline justify-between py-5"
+                    className="block py-5 font-display text-3xl text-ink"
                   >
-                    <span className="font-display text-3xl text-ink">{section.label}</span>
-                    <span className="label text-muted">0{index + 1}</span>
+                    {section.label}
                   </a>
                 </motion.div>
               ))}
@@ -210,10 +209,9 @@ export default function Nav() {
                 <Link
                   href="/resume"
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline justify-between py-5"
+                  className="block py-5 font-display text-3xl text-ink"
                 >
-                  <span className="font-display text-3xl text-ink">Résumé</span>
-                  <span className="label text-muted">06</span>
+                  Résumé
                 </Link>
               </motion.div>
               <motion.div variants={reduce ? stillItem : item}>

@@ -29,14 +29,8 @@ export function Reveal({
   )
 }
 
-export function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
-  return (
-    <p className="label flex items-center gap-3 text-muted">
-      <span className="text-accent">{index}</span>
-      <span className="h-px w-8 bg-line" aria-hidden />
-      {children}
-    </p>
-  )
+export function SectionLabel({ children }: { children: ReactNode }) {
+  return <p className="label text-muted">{children}</p>
 }
 
 export function Tag({ children }: { children: ReactNode }) {

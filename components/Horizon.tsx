@@ -140,11 +140,6 @@ export default function Horizon() {
       aria-hidden
       className="pointer-events-none absolute inset-x-0 top-[46vh] bottom-0 overflow-hidden md:top-auto md:h-[78vh]"
     >
-      <div
-        data-glow
-        className="absolute inset-x-0 bottom-0 h-[78vh] bg-[radial-gradient(ellipse_58%_70%_at_50%_100%,rgb(var(--accent)/0.17),transparent_72%)] dark:bg-[radial-gradient(ellipse_58%_70%_at_50%_100%,rgb(var(--accent)/0.13),transparent_72%)]"
-      />
-
       {ARCS.map((arc) => (
         <svg
           key={arc.r}
