@@ -2,8 +2,8 @@
 
 Personal portfolio for Mark Jesper Pillerva (White Cat Dev), rebuilt from the v3 beta into a single-page,
 editorial-style site: near-black cosmic canvas with a fine starfield, warm gold and electric blue accents, oversized
-uppercase display type (Space Grotesk), a thoughtful light theme, an eclipse ring focal device in the hero and a
-scroll-driven layout. Every featured
+uppercase display type (Space Grotesk), a daylight light theme (ivory sky, bronze sun and cobalt streaks), an
+eclipse ring focal device in the hero and a scroll-driven layout. Every featured
 project has a case study at `/work/<slug>`, indexed at `/work`, and the profile data also renders as a printable
 résumé at `/resume`.
 
@@ -33,7 +33,7 @@ npm run lint         # eslint
 npm run lastmod      # refresh the sitemap dates from git
 npm run check:content # validate the hand-edited content
 npm run images       # AVIF/WebP variants, sizes + colours (after adding a screenshot)
-npm run cards        # rebuild the share cards (needs pip install Pillow)
+npm run cards        # rebuild share cards (needs Pillow; caches Space Grotesk + Rubik fonts)
 npm run indexnow     # ping Bing/Yandex after a deploy (see below)
 ```
 
@@ -49,8 +49,10 @@ npm run indexnow     # ping Bing/Yandex after a deploy (see below)
   the page-progress subscription the nav rule reads
 - `components/SmoothScroll.tsx` — Lenis lifecycle, scroll memory, hashes, history and anchor focus
 - `components/Horizon.tsx` — the eclipse ring: orbital arcs, blue light streaks, rim flares and the hero scroll scrub
-  (GSAP with a CSS scroll-driven path where supported)
-- `components/Starfield.tsx` — the two drifting star layers behind every page (ink dust in the light theme)
+  (GSAP with a CSS scroll-driven path where supported). Its colours come from the `--ring-*` tokens, so the ring
+  relights for each theme
+- `components/Starfield.tsx` — the two drifting star layers behind every page, plus the daylight wash (warm from the
+  upper right, cool from the lower left, transparent in dark); the stars read as ink dust in the light theme
 - `components/Wordmark.tsx` — the thin ring mark and widely spaced studio name used in the header and footer
 - `components/sections/` — hero, about, work, skills, path, contact, and the featured-project switcher (`WorkSpotlight`)
 - `components/` — navigation, footer, cursor, theme toggle, page head, lightbox, JSON-LD
@@ -60,10 +62,13 @@ npm run indexnow     # ping Bing/Yandex after a deploy (see below)
 - `pages/sitemap.xml.tsx` — sitemap with a `lastmod` per URL
 - `public/projects/` — project screenshots (1280×800, Food Trip 1440×900)
 - `public/case/` — case-study section captures
-- `public/og/` — one 1200×630 share card per case study, built by `npm run cards`
-- `public/logo-mark.svg` — White Cat Dev mark, traced once and used as a colour mask in the nav and the hero fallback
-- `public/logo-mark-light.png` / `logo-mark-dark.png` — the same mark as raster, used only by `npm run cards`
-- `public/og.png` / `og-square.png` — home share cards, 1200×630 and 1200×1200
+- `public/og/` — one 1200×630 share card per case study, built by `npm run cards`: near-black canvas, eclipse ring,
+  the cover in a glass panel, gold pill and the site URL
+- `public/logo-mark.svg` — White Cat Dev mark, used as a colour mask in the WebGL fallback
+- `public/logo-mark-light.png` / `logo-mark-dark.png` — older raster exports kept for reference; the site and the
+  cards no longer use them (the cards draw the ring wordmark directly)
+- `public/og.png` / `og-square.png` — home share cards, 1200×630 and 1200×1200, from the same system
+- `public/stars.svg` / `public/stars-ink.svg` — the dark and light star layers
 
 Adding or replacing a screenshot under `public/projects/` or `public/case/` needs `npm run images` afterwards: it writes
 the 720px and full-width files in AVIF and WebP, the matching entries in `lib/image-sizes.ts`, and one average colour per

@@ -107,7 +107,7 @@ export default function WorkIndex({ studies }: Props) {
         <header className="relative overflow-hidden pb-12 pt-28 md:pt-36">
           <div
             aria-hidden
-            className="pointer-events-none absolute right-[-14%] top-[-10rem] hidden w-[min(46vw,560px)] opacity-60 md:block"
+            className="hz-decor pointer-events-none absolute right-[-14%] top-[-10rem] hidden w-[min(46vw,560px)] opacity-60 md:block"
           >
             <Horizon parallax={false} />
           </div>

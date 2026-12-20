@@ -39,7 +39,7 @@ const PageHead = ({
         content="Mark Jesper Pillerva, White Cat Dev, front-end developer, React developer, Next.js, Tailwind CSS, portfolio, Ontario"
       />
       <meta name="creator" content={site.name} />
-      <meta name="theme-color" content="#f4f1eb" media="(prefers-color-scheme: light)" />
+      <meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)" />
       <meta name="theme-color" content="#05070c" media="(prefers-color-scheme: dark)" />
 
       <link rel="icon" href="/favicon.ico" sizes="any" />

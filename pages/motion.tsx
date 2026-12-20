@@ -59,7 +59,7 @@ export default function Motion() {
         <header className="relative">
           <div
             aria-hidden
-            className="pointer-events-none absolute right-[-18%] top-[-9rem] hidden w-[min(48vw,620px)] opacity-50 lg:block"
+            className="hz-decor pointer-events-none absolute right-[-18%] top-[-9rem] hidden w-[min(48vw,620px)] opacity-50 lg:block"
           >
             <Horizon parallax={false} />
           </div>

@@ -11,7 +11,7 @@ export default function ServerError() {
       <main className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute right-[-28%] top-1/2 w-[min(96vw,620px)] -translate-y-1/2 opacity-70 md:right-[-4%] md:w-[min(52vw,720px)]"
+          className="hz-decor pointer-events-none absolute right-[-28%] top-1/2 w-[min(96vw,620px)] -translate-y-1/2 opacity-70 md:right-[-4%] md:w-[min(52vw,720px)]"
         >
           <Horizon parallax={false} />
         </div>

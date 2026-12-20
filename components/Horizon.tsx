@@ -143,32 +143,32 @@ export default function Horizon({
       <svg viewBox="0 0 800 800" className="absolute inset-0 h-full w-full overflow-visible">
         <defs>
           <linearGradient id={id('beam')} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#56a0ff" stopOpacity="0" />
-            <stop offset="0.22" stopColor="#7fbaff" stopOpacity="0.85" />
-            <stop offset="0.6" stopColor="#56a0ff" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#56a0ff" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: 'var(--ring-blue)' }} stopOpacity="0" />
+            <stop offset="0.22" style={{ stopColor: 'var(--ring-sky)' }} stopOpacity="0.85" />
+            <stop offset="0.6" style={{ stopColor: 'var(--ring-blue)' }} stopOpacity="0.45" />
+            <stop offset="1" style={{ stopColor: 'var(--ring-blue)' }} stopOpacity="0" />
           </linearGradient>
           <linearGradient id={id('gold')} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#e8b56a" stopOpacity="0" />
-            <stop offset="0.45" stopColor="#e8b56a" stopOpacity="0.8" />
-            <stop offset="1" stopColor="#fff0d4" stopOpacity="0.9" />
+            <stop offset="0" style={{ stopColor: 'var(--ring-gold)' }} stopOpacity="0" />
+            <stop offset="0.45" style={{ stopColor: 'var(--ring-gold)' }} stopOpacity="0.8" />
+            <stop offset="1" style={{ stopColor: 'var(--ring-gold-soft)' }} stopOpacity="0.9" />
           </linearGradient>
           <linearGradient id={id('rim')} x1="0" y1="0.15" x2="1" y2="0.85">
-            <stop offset="0" stopColor="#d6ebff" />
-            <stop offset="0.2" stopColor="#8fc4ff" />
-            <stop offset="0.48" stopColor="#ffedd0" />
-            <stop offset="0.72" stopColor="#e8b56a" />
-            <stop offset="1" stopColor="#b9782e" />
+            <stop offset="0" style={{ stopColor: 'var(--ring-ice)' }} />
+            <stop offset="0.2" style={{ stopColor: 'var(--ring-sky)' }} />
+            <stop offset="0.48" style={{ stopColor: 'var(--ring-mid)' }} />
+            <stop offset="0.72" style={{ stopColor: 'var(--ring-gold)' }} />
+            <stop offset="1" style={{ stopColor: 'var(--ring-warm)' }} />
           </linearGradient>
           <radialGradient id={id('flare')}>
-            <stop offset="0" stopColor="#fff7e6" stopOpacity="0.95" />
-            <stop offset="0.35" stopColor="#ffd9a0" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#ffd9a0" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: 'var(--ring-flare-core)' }} stopOpacity="0.95" />
+            <stop offset="0.35" style={{ stopColor: 'var(--ring-flare-warm)' }} stopOpacity="0.5" />
+            <stop offset="1" style={{ stopColor: 'var(--ring-flare-warm)' }} stopOpacity="0" />
           </radialGradient>
           <radialGradient id={id('flareBlue')}>
-            <stop offset="0" stopColor="#e6f3ff" stopOpacity="0.95" />
-            <stop offset="0.4" stopColor="#8fc4ff" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#56a0ff" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: 'var(--ring-spark)' }} stopOpacity="0.95" />
+            <stop offset="0.4" style={{ stopColor: 'var(--ring-flare-blue)' }} stopOpacity="0.45" />
+            <stop offset="1" style={{ stopColor: 'var(--ring-blue)' }} stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -178,7 +178,7 @@ export default function Horizon({
             <g transform={`rotate(-16 ${CX} ${CY})`} fill="none">
               <ellipse cx={CX} cy={CY} rx="394" ry="150" stroke={paint('gold')} strokeWidth="1" opacity="0.55" />
               <ellipse cx={CX} cy={CY} rx="360" ry="196" stroke={paint('gold')} strokeWidth="0.8" opacity="0.35" />
-              <ellipse cx={CX} cy={CY} rx="420" ry="112" stroke="#7fbaff" strokeWidth="0.7" opacity="0.22" />
+              <ellipse cx={CX} cy={CY} rx="420" ry="112" stroke="var(--ring-sky)" strokeWidth="0.7" opacity="0.22" />
             </g>
           </g>
           <g className="orbit-a">
@@ -197,7 +197,7 @@ export default function Horizon({
                 cx={CX}
                 cy={CY}
                 r="286"
-                stroke="#8fc4ff"
+                stroke="var(--ring-sky)"
                 strokeWidth="0.9"
                 strokeDasharray="120 1680"
                 strokeLinecap="round"
@@ -207,16 +207,16 @@ export default function Horizon({
                 cx={CX}
                 cy={CY}
                 r="344"
-                stroke="#e8b56a"
+                stroke="var(--ring-gold)"
                 strokeWidth="0.7"
                 strokeDasharray="90 2070"
                 strokeLinecap="round"
                 opacity="0.45"
               />
             </g>
-            <circle cx="748" cy="252" r="1.6" fill="#e8b56a" opacity="0.85" />
-            <circle cx="212" cy="560" r="1.3" fill="#8fc4ff" opacity="0.8" />
-            <circle cx="636" cy="690" r="1.1" fill="#e6f3ff" opacity="0.65" />
+            <circle cx="748" cy="252" r="1.6" fill="var(--ring-gold)" opacity="0.85" />
+            <circle cx="212" cy="560" r="1.3" fill="var(--ring-sky)" opacity="0.8" />
+            <circle cx="636" cy="690" r="1.1" fill="var(--ring-spark)" opacity="0.65" />
           </g>
           <g className="orbit-c">
             <circle
@@ -224,13 +224,13 @@ export default function Horizon({
               cy={CY}
               r="264"
               fill="none"
-              stroke="#e8b56a"
+              stroke="var(--ring-gold)"
               strokeWidth="0.8"
               strokeDasharray="40 1620"
               strokeLinecap="round"
               opacity="0.6"
             />
-            <circle cx="700" cy="178" r="1.2" fill="#e6f3ff" opacity="0.7" />
+            <circle cx="700" cy="178" r="1.2" fill="var(--ring-spark)" opacity="0.7" />
           </g>
         </g>
 
@@ -279,7 +279,7 @@ export default function Horizon({
               strokeWidth="0.9"
               opacity="0.35"
             />
-            <path d="M 70 456 C 190 470 300 504 430 520" stroke="#d6ebff" strokeWidth="1.2" opacity="0.6" />
+            <path d="M 70 456 C 190 470 300 504 430 520" stroke="var(--ring-spark)" strokeWidth="1.2" opacity="0.6" />
             <circle cx="430" cy="486" r="30" fill={paint('flareBlue')} opacity="0.55" />
             <circle cx="392" cy="468" r="18" fill={paint('flareBlue')} opacity="0.45" />
           </g>
@@ -318,11 +318,11 @@ export default function Horizon({
           <circle className="hz-disc" cx={CX} cy={CY} r={R} />
           <circle cx={CX} cy={CY} r={R} fill="none" stroke={paint('rim')} strokeWidth="2.6" />
           <circle cx={CX} cy={CY} r={R + 12} fill="none" stroke={paint('gold')} strokeWidth="1" opacity="0.4" />
-          <circle cx={CX} cy={CY} r={R - 14} fill="none" stroke="#e8b56a" strokeWidth="0.8" opacity="0.22" />
+          <circle cx={CX} cy={CY} r={R - 14} fill="none" stroke="var(--ring-gold)" strokeWidth="0.8" opacity="0.22" />
           <circle cx={CX - R} cy={CY} r="34" fill={paint('flareBlue')} />
           <circle cx={CX + R} cy={CY} r="38" fill={paint('flare')} />
-          <circle cx={CX - R} cy={CY} r="2.4" fill="#f2f8ff" />
-          <circle cx={CX + R} cy={CY} r="2.6" fill="#fff4de" />
+          <circle cx={CX - R} cy={CY} r="2.4" fill="var(--ring-spark)" />
+          <circle cx={CX + R} cy={CY} r="2.6" fill="var(--ring-flare-core)" />
         </g>
       </svg>
 

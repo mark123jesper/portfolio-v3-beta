@@ -4,19 +4,37 @@
 
 @layer base {
   :root {
-    /* Daylight: warm paper, deep gold and electric blue */
-    --paper: 244 241 235;
-    --surface: 233 228 219;
-    --glass: 255 255 255;
-    --glass-alpha: 0.6;
-    --ink: 12 16 26;
-    --muted: 78 86 102;
-    --accent: 150 96 18;
-    --on-accent: 252 249 243;
-    --beam: 28 90 196;
-    --void: 10 12 18;
-    --line: 12 16 26;
-    --line-alpha: 0.14;
+    /* Daylight: ivory sky, warm sand, bronze sun and cobalt streaks */
+    --paper: 247 243 234;
+    --surface: 238 231 218;
+    --glass: 255 252 246;
+    --glass-alpha: 0.72;
+    --ink: 11 17 29;
+    --muted: 76 84 100;
+    --accent: 146 88 10;
+    --on-accent: 255 252 246;
+    --beam: 24 94 208;
+    --void: 11 15 24;
+    --line: 11 17 29;
+    --line-alpha: 0.16;
+    /* Ring art: the same eclipse, lit for daylight */
+    --ring-gold: #b9781f;
+    --ring-gold-soft: #e6bd74;
+    --ring-mid: #dcae5f;
+    --ring-warm: #8a5410;
+    --ring-blue: #1f6fd0;
+    --ring-sky: #5d9ee4;
+    --ring-ice: #9cc8f2;
+    --ring-spark: #eaf4ff;
+    --ring-flare-core: #fff3df;
+    --ring-flare-warm: #c98a2e;
+    --ring-flare-blue: #4f97e6;
+    /* Daylight wash and glass depth */
+    --wash-warm: 201 138 46;
+    --wash-cool: 74 140 226;
+    --wash-alpha: 0.16;
+    --wash-alpha-soft: 0.1;
+    --glass-shadow: 0 28px 60px -40px rgb(14 20 34 / 0.32), inset 0 1px 0 rgb(255 255 255 / 0.9);
     color-scheme: light;
   }
 
@@ -34,6 +52,22 @@
     --void: 0 0 0;
     --line: 242 238 229;
     --line-alpha: 0.14;
+    --ring-gold: #e8b56a;
+    --ring-gold-soft: #fff0d4;
+    --ring-mid: #ffedd0;
+    --ring-warm: #b9782e;
+    --ring-blue: #56a0ff;
+    --ring-sky: #7fbaff;
+    --ring-ice: #d6ebff;
+    --ring-spark: #f2f8ff;
+    --ring-flare-core: #fff7e6;
+    --ring-flare-warm: #ffd9a0;
+    --ring-flare-blue: #8fc4ff;
+    --wash-warm: 232 181 106;
+    --wash-cool: 86 160 255;
+    --wash-alpha: 0;
+    --wash-alpha-soft: 0;
+    --glass-shadow: inset 0 1px 0 rgb(242 238 229 / 0.06);
     color-scheme: dark;
   }
 
@@ -115,6 +149,7 @@
   .glass {
     background-color: rgb(var(--glass) / var(--glass-alpha));
     border: 1px solid rgb(var(--line) / var(--line-alpha));
+    box-shadow: var(--glass-shadow);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
@@ -190,7 +225,18 @@ html.custom-cursor .cursor-ring[data-hover='true'] {
   opacity: 1;
 }
 
-/* Fine starfield: two repeating layers drifting at different speeds */
+/* Daylight wash: in the light theme the canvas is lit warm from the upper
+   right and cool from the lower left, the same two accents as the ring. */
+.daylight-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(56% 52% at 84% 12%, rgb(var(--wash-warm) / var(--wash-alpha)), transparent 72%),
+    radial-gradient(50% 48% at 4% 86%, rgb(var(--wash-cool) / var(--wash-alpha-soft)), transparent 72%);
+}
+
+/* Fine starfield: two repeating layers drifting at different speeds.
+   In the light theme the same layers read as warm ink dust on ivory. */
 .starfield {
   position: absolute;
   inset: -14%;
@@ -215,12 +261,12 @@ html.custom-cursor .cursor-ring[data-hover='true'] {
 
 html:not(.dark) .starfield-a {
   background-image: url('/stars-ink.svg');
-  opacity: 0.16;
+  opacity: 0.26;
 }
 
 html:not(.dark) .starfield-b {
   background-image: url('/stars-ink.svg');
-  opacity: 0.1;
+  opacity: 0.16;
 }
 
 .starfield-host[data-still='true'] .starfield {
@@ -251,6 +297,13 @@ html:not(.dark) .starfield-b {
    and a breathing rim. Transform and opacity only. */
 .horizon .hz-disc {
   fill: rgb(var(--void));
+}
+
+/* Decorative rings on inner pages are drawn at reduced opacity. In daylight
+   the dark disc would read as a grey cut-out, so it becomes a pale sky-blue
+   moon behind the same blue-gold rim. The hero keeps its deep void disc. */
+html:not(.dark) .hz-decor .hz-disc {
+  fill: var(--ring-ice);
 }
 
 .horizon .orbit-a,
@@ -445,6 +498,7 @@ html:not(.dark) .starfield-b {
 @media (prefers-reduced-transparency: reduce) {
   .glass {
     background-color: rgb(var(--surface) / 0.96);
+    box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

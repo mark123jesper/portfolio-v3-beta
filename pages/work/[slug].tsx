@@ -87,7 +87,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
           <header className="relative overflow-hidden pb-10 pt-28 md:pt-36">
             <div
               aria-hidden
-              className="pointer-events-none absolute right-[-14%] top-[-10rem] hidden w-[min(44vw,540px)] opacity-55 md:block"
+              className="hz-decor pointer-events-none absolute right-[-14%] top-[-10rem] hidden w-[min(44vw,540px)] opacity-55 md:block"
             >
               <Horizon parallax={false} />
             </div>
