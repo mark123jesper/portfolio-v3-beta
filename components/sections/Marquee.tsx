@@ -84,8 +84,8 @@ export default function Marquee() {
           <div key={group} className="flex shrink-0 items-center">
             {marqueeWords.map((word) => (
               <span key={word} className="flex items-center">
-                <span className="label px-6 text-muted">{word}</span>
-                <span className="h-1 w-1 rounded-full bg-accent/60" />
+                <span className="display px-6 text-sm font-semibold tracking-[0.16em] text-muted">{word}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-accent/80" />
               </span>
             ))}
           </div>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/router'
+import Wordmark from '@/components/Wordmark'
 import { site } from '@/lib/site'
 
 export default function Footer() {
@@ -10,11 +11,14 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-line">
-      <div className="shell flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted">
-          © {new Date().getFullYear()} {site.name} — {site.brand}
-        </p>
-        <div className="flex flex-wrap items-center gap-5 text-xs text-muted">
+      <div className="shell flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3">
+          <Wordmark />
+          <p className="text-xs uppercase tracking-[0.18em] text-muted">
+            © {new Date().getFullYear()} {site.name} · {site.brand}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-6 text-xs text-muted">
           <Link href="/resume" className="label link-underline hover:text-accent">
             Résumé
           </Link>

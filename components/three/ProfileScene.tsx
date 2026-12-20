@@ -14,9 +14,10 @@ const LOGO_SRC = '/logo-mark.svg'
 const LOGO_UNITS = 1100
 const LOGO_WIDTH = 2.5
 
+// The mark sits in the dark disc in both themes, so it keeps one gold palette.
 const PALETTE = {
-  light: { accent: '#a36e2a', ink: '#181512' },
-  dark: { accent: '#d6a05c', ink: '#f4e9dc' },
+  light: { accent: '#e8b56a', ink: '#f2eee5' },
+  dark: { accent: '#e8b56a', ink: '#f2eee5' },
 }
 
 /** Evenly spaced points on a sphere — a quiet dust shell around the knot. */

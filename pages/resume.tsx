@@ -50,18 +50,12 @@ export default function Resume() {
       <main className="resume shell max-w-4xl pb-24 pt-28 md:pt-36 print:pb-0 print:pt-0">
         <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-[clamp(2.4rem,5vw,3.4rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
-              {site.name}
-            </h1>
-            <p className="mt-3 text-sm text-muted">
+            <h1 className="display text-[clamp(2.4rem,5.4vw,3.8rem)] leading-[0.94]">{site.name}</h1>
+            <p className="label mt-3 text-muted">
               {site.role} · {site.location}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm text-ink transition-colors hover:border-ink/40 hover:text-accent print:hidden"
-          >
+          <button type="button" onClick={() => window.print()} className="btn btn-line w-fit print:hidden">
             Print or save as PDF
           </button>
         </header>
@@ -79,8 +73,8 @@ export default function Resume() {
         <Section id="profile" title="Profile">
           <p className="max-w-2xl text-sm leading-relaxed text-muted print:max-w-none print:text-[12px] print:leading-[1.45]">
             Front-end developer working in React, Next.js and TypeScript, with the back end close behind: Node,
-            Laravel, Supabase and MongoDB. Two years in software, first at Fligno on payment products — Finpay,
-            Kwikpay and ChangeGPS — then on independent builds: a meal planner on Groq, a wedding planner on Gemini, a
+            Laravel, Supabase and MongoDB. Two years in software, first at Fligno on payment products (Finpay,
+            Kwikpay and ChangeGPS), then on independent builds: a meal planner on Groq, a wedding planner on Gemini, a
             Bible PWA that reads offline, and a booking site a cleaning company runs its week from. Before software, an
             electrical engineering background: commissioning, calibration and field service, including a team lead role.
           </p>
@@ -91,7 +85,7 @@ export default function Resume() {
             {experience.map((job) => (
               <article key={`${job.company}-${job.period}`} className="resume-entry">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="text-sm font-medium text-ink">{job.role}</h3>
+                  <h3 className="font-display text-sm font-semibold uppercase tracking-[0.04em] text-ink">{job.role}</h3>
                   <p className="label text-muted">{job.period}</p>
                 </div>
                 <p className="mt-1 text-sm text-accent">
@@ -100,7 +94,7 @@ export default function Resume() {
                 <ul className="mt-3 space-y-1.5 print:mt-2 print:space-y-1">
                   {job.points.map((point) => (
                     <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted">
-                      <span className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent/70" aria-hidden />
+                      <span className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent/80" aria-hidden />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -115,7 +109,7 @@ export default function Resume() {
             {selected.map((project) => (
               <article key={project.title} className="resume-entry">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="text-sm font-medium text-ink">
+                  <h3 className="font-display text-sm font-semibold uppercase tracking-[0.04em] text-ink">
                     {project.caseStudy ? (
                       <a href={project.caseStudy} className="link-underline hover:text-accent">
                         {project.title}
@@ -144,7 +138,7 @@ export default function Resume() {
           <dl className="space-y-4 print:space-y-2">
             {skillGroups.map((group) => (
               <div key={group.title} className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-6">
-                <dt className="text-sm text-ink">{group.title}</dt>
+                <dt className="font-display text-sm font-semibold uppercase tracking-[0.04em] text-ink">{group.title}</dt>
                 <dd className="text-sm leading-relaxed text-muted">{group.items.join(' · ')}</dd>
               </div>
             ))}
@@ -156,7 +150,7 @@ export default function Resume() {
             {education.map((item) => (
               <article key={`${item.title}-${item.period}`} className="resume-entry">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="text-sm font-medium text-ink">{item.title}</h3>
+                  <h3 className="font-display text-sm font-semibold uppercase tracking-[0.04em] text-ink">{item.title}</h3>
                   <p className="label text-muted">{item.period}</p>
                 </div>
                 <p className="mt-1 text-sm text-muted">

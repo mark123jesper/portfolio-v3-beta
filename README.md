@@ -1,7 +1,9 @@
 # Mark Jesper Pillerva — Portfolio
 
 Personal portfolio for Mark Jesper Pillerva (White Cat Dev), rebuilt from the v3 beta into a single-page,
-editorial-style site: warm paper palette, serif display type, dark mode and a scroll-driven layout. Every featured
+editorial-style site: near-black cosmic canvas with a fine starfield, warm gold and electric blue accents, oversized
+uppercase display type (Space Grotesk), a thoughtful light theme, an eclipse ring focal device in the hero and a
+scroll-driven layout. Every featured
 project has a case study at `/work/<slug>`, indexed at `/work`, and the profile data also renders as a printable
 résumé at `/resume`.
 
@@ -9,7 +11,7 @@ résumé at `/resume`.
 
 - Next.js (pages router) + TypeScript
 - Tailwind CSS with CSS-variable colour tokens for light/dark themes
-- next-themes, Framer Motion, GSAP + ScrollTrigger, Lenis, next/font (Fraunces + Rubik)
+- next-themes, Framer Motion, GSAP + ScrollTrigger, Lenis, next/font (Space Grotesk + Rubik)
 - Vercel Analytics
 
 ## Development
@@ -46,7 +48,11 @@ npm run indexnow     # ping Bing/Yandex after a deploy (see below)
 - `lib/gsap.ts` / `lib/lenis.ts` / `lib/scroll-progress.ts` — the single GSAP registration, the Lenis singleton and
   the page-progress subscription the nav rule reads
 - `components/SmoothScroll.tsx` — Lenis lifecycle, scroll memory, hashes, history and anchor focus
-- `components/sections/` — hero, about, work, skills, path, contact
+- `components/Horizon.tsx` — the eclipse ring: orbital arcs, blue light streaks, rim flares and the hero scroll scrub
+  (GSAP with a CSS scroll-driven path where supported)
+- `components/Starfield.tsx` — the two drifting star layers behind every page (ink dust in the light theme)
+- `components/Wordmark.tsx` — the thin ring mark and widely spaced studio name used in the header and footer
+- `components/sections/` — hero, about, work, skills, path, contact, and the featured-project switcher (`WorkSpotlight`)
 - `components/` — navigation, footer, cursor, theme toggle, page head, lightbox, JSON-LD
 - `pages/work/index.tsx` — index of every case study
 - `pages/work/[slug].tsx` — case-study template, generated from `lib/case-studies.ts` at build time

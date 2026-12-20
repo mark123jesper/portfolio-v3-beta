@@ -8,76 +8,83 @@ import { site, stats } from '@/lib/site'
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-gradient-to-b from-surface/70 to-transparent"
-      />
-      <Horizon />
-
-      <div className="shell relative pb-16 pt-28 md:pb-24 md:pt-36">
-        <div className="grid gap-16 md:grid-cols-12 md:items-center md:gap-10">
-          <div className="md:col-span-7">
+    <section id="top" className="relative isolate overflow-hidden">
+      <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-between pb-10 pt-28 md:pb-12 md:pt-32">
+        <div className="grid flex-1 items-center gap-10 md:grid-cols-12 md:gap-6">
+          <div className="relative z-10 md:col-span-7 lg:col-span-6">
             <HeroHeadline />
 
             <Reveal delay={0.16}>
-              <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-muted">
+              <p className="mt-7 max-w-md text-[15px] leading-relaxed text-muted">
                 I build web interfaces with React, Next.js and Tailwind CSS, from first sketch to deployed build.
               </p>
             </Reveal>
 
             <Reveal delay={0.22}>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <a
-                  href="#work"
-                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
-                >
+                <a href="#work" className="btn btn-primary">
                   View selected work
                 </a>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-                >
+                <a href={`mailto:${site.email}`} className="btn btn-line">
                   Get in touch
                 </a>
               </div>
             </Reveal>
-
-            <Reveal delay={0.28}>
-              <SocialLinks className="mt-10" />
-            </Reveal>
           </div>
 
-          <Reveal delay={0.2} className="md:col-span-5">
-            <CounterDrift className="relative mx-auto max-w-[340px] md:ml-auto md:mr-0">
-              <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[170px_170px_24px_24px] border border-line bg-surface">
-                <ProfileStage />
-              </div>
-              <div className="relative -mt-9 mx-4 rounded-2xl border border-line bg-paper px-5 py-4 shadow-[0_24px_50px_-36px_rgba(0,0,0,0.55)] md:mx-6">
-                <p className="font-display text-lg leading-none text-ink">{site.name}</p>
-                <p className="label mt-2 text-muted">{site.role}</p>
-              </div>
-            </CounterDrift>
-          </Reveal>
+          <div className="relative z-0 md:col-span-5 md:col-start-8 lg:col-span-6 lg:col-start-7">
+            <div className="relative mx-auto aspect-square w-[min(92vw,560px)] md:absolute md:right-[-18vw] md:top-1/2 md:w-[min(66vw,900px)] md:max-w-none md:-translate-y-1/2">
+              <Horizon>
+                <CounterDrift className="relative h-full w-full" distance={22}>
+                  <ProfileStage />
+                </CounterDrift>
+              </Horizon>
+            </div>
+          </div>
         </div>
 
-        <Reveal delay={0.12}>
-          <div className="mt-16 flex flex-col gap-8 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between">
-            <dl className="grid max-w-lg grid-cols-3 gap-6">
+        <div className="relative z-10 mt-12 grid gap-8 border-t border-line pt-6 md:grid-cols-12 md:items-end md:gap-6">
+          <Reveal delay={0.1} className="md:col-span-5">
+            <div className="flex flex-wrap items-center gap-6">
+              <SocialLinks />
+              <a href="#about" className="label text-muted transition-colors hover:text-accent">
+                Scroll to explore
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16} className="md:col-span-7">
+            <dl className="grid grid-cols-3 gap-2 sm:gap-3 md:ml-auto md:max-w-xl">
               {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="label text-muted">{stat.label}</dt>
-                  <dd className="mt-2 font-display text-2xl leading-none text-ink">
+                <div key={stat.label} className="glass relative overflow-hidden rounded-2xl px-4 py-4">
+                  <dt className="label text-[10px] text-muted">{stat.label}</dt>
+                  <dd className="mt-2 font-display text-2xl font-semibold leading-none tracking-tight text-ink sm:text-3xl">
                     {stat.value}
                   </dd>
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 20 20"
+                    className="absolute bottom-3 right-3 h-4 w-4 text-accent/70"
+                    fill="none"
+                  >
+                    <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1" opacity="0.25" />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="8"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      strokeDasharray="18 50"
+                      strokeLinecap="round"
+                      transform="rotate(-90 10 10)"
+                    />
+                    <circle cx="10" cy="10" r="1.4" fill="currentColor" />
+                  </svg>
                 </div>
               ))}
             </dl>
-            <a href="#about" className="label text-muted hover:text-accent">
-              Scroll to explore
-            </a>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

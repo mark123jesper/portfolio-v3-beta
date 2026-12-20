@@ -1,7 +1,7 @@
 'use client'
 
 import { useReducedMotion } from 'framer-motion'
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef } from 'react'
 
 import { gsap } from '@/lib/gsap'
 
@@ -36,14 +36,16 @@ export default function HeroHeadline() {
   return (
     <h1
       ref={root}
-      className="mt-6 font-display text-[clamp(2.7rem,7vw,5rem)] font-light leading-[0.94] tracking-[-0.025em] text-ink"
+      className="font-display text-[clamp(2.55rem,7.2vw,6.8rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em] text-ink"
     >
       {words.map((word) => (
-        <span key={word.text} className="mr-[0.24em] inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-          <span data-word className={`inline-block ${word.accent ? 'italic text-accent' : ''}`}>
-            {word.text}
-          </span>
-        </span>
+        <Fragment key={word.text}>
+          <span className="inline-block overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom">
+            <span data-word className={`inline-block ${word.accent ? 'text-accent' : ''}`}>
+              {word.text}
+            </span>
+          </span>{' '}
+        </Fragment>
       ))}
     </h1>
   )

@@ -42,9 +42,10 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       whileTap={reduce ? undefined : { scale: 0.94 }}
       transition={{ duration: DURATION.fast, ease: EASE }}
-      className="group inline-flex h-9 items-center gap-2 rounded-full border border-line px-3 text-muted transition-colors hover:border-accent hover:text-accent"
+      className="group grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
     >
       <span className="relative h-4 w-4" aria-hidden>
         <AnimatePresence initial={false}>
@@ -81,7 +82,6 @@ export default function ThemeToggle() {
           )}
         </AnimatePresence>
       </span>
-      <span className="hidden text-[11px] uppercase tracking-label sm:inline">{isDark ? 'Light' : 'Dark'}</span>
     </motion.button>
   )
 }

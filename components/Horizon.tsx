@@ -1,62 +1,56 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 
 import { useLiteMotion } from '@/lib/capability'
 import { gsap } from '@/lib/gsap'
 import { SCROLL } from '@/lib/motion'
 
 /**
- * Concentric arcs rising out of the bottom of the hero, with a warm glow
- * behind them — the moon-gate curve from the portrait frame, enlarged until it
- * reads as a horizon.
+ * The eclipse ring: the focal device of the site.
  *
- * The scroll work is one scrubbed timeline: the three arcs rise at different
- * rates and open outwards while the glow lifts and the whole layer recedes, so
- * the horizon behaves like a backdrop moving past a camera rather than a
- * picture sliding up. Transform and opacity only, so the browser never
- * re-lays-out the hero while you scroll.
+ * One giant off-centre circle sits to the right of its square, a dark disc
+ * with a warm gold rim on one side and a cool blue edge on the other. Thin
+ * orbital arcs turn slowly around it, a band of blue light streaks sweeps in
+ * from the left, and two soft flares sit where the rim faces the streaks.
+ * Children render inside the disc, so the hero can frame the cat mark in it.
  *
- * Where the browser can drive the same thing from the scroll position itself,
- * the animation runs on the compositor instead and this file hands it the range;
- * the GSAP timeline is the fallback for everything else.
+ * The scroll work is one scrubbed timeline: the three layers drift at
+ * different rates and open outwards while the whole piece recedes, so the hero
+ * behaves like a backdrop moving past a camera. Transform and opacity only,
+ * so the browser never re-lays-out while scrolling. Where the browser can
+ * drive the same motion from the scroll position itself, the animation runs on
+ * the compositor and this file hands it the range; the GSAP timeline is the
+ * fallback. Decorative uses pass `parallax={false}`.
  */
-const ARCS = [
-  { r: 1000, drift: -60, scale: 1.05, className: 'opacity-[0.5] dark:opacity-[0.34]' },
-  { r: 780, drift: -120, scale: 1.08, className: 'opacity-[0.42] dark:opacity-[0.28]' },
-  { r: 560, drift: -190, scale: 1.12, className: 'opacity-[0.34] dark:opacity-[0.22]' },
+const CX = 470
+const CY = 400
+const R = 228
+
+const LAYERS = [
+  { key: 'orbits', drift: -70, scale: 1.1 },
+  { key: 'streaks', drift: 26, scale: 1.03 },
+  { key: 'disc', drift: -36, scale: 1.07 },
 ]
 
-const CY = 1250
-const CX = 500
-
-/**
- * Hands the backdrop to CSS scroll-driven animations, measured over the hero's
- * own travel so it starts and ends exactly where the trigger did. Returns a
- * cleanup when it takes over, or null where the browser cannot do it.
- */
-function nativeScrub(host: HTMLElement, hero: Element, glow: HTMLElement | null, arcs: SVGSVGElement[]) {
+function nativeScrub(host: HTMLElement, hero: Element, layers: SVGElement[]) {
   if (typeof document === 'undefined' || !('animationTimeline' in document.documentElement.style)) return null
 
-  const animated = [...(glow ? [glow] : []), ...arcs, host]
+  const animated = [...layers, host]
   const setRange = () => {
     const range = `0 ${Math.max(1, Math.round(hero.getBoundingClientRect().height))}px`
     animated.forEach((element) => element.style.setProperty('animation-range', range))
   }
 
-  if (glow) {
-    glow.style.setProperty('animation', 'hero-glow linear both')
-    glow.style.setProperty('animation-timeline', 'scroll(root)')
-  }
-
-  arcs.forEach((arc, index) => {
-    arc.style.setProperty('--drift', `${ARCS[index].drift}px`)
-    arc.style.setProperty('--scale', String(ARCS[index].scale))
-    arc.style.setProperty('animation', 'hero-arc linear both')
-    arc.style.setProperty('animation-timeline', 'scroll(root)')
+  layers.forEach((layer, index) => {
+    const { style } = layer
+    style.setProperty('--drift', `${LAYERS[index].drift}px`)
+    style.setProperty('--scale', String(LAYERS[index].scale))
+    style.setProperty('animation', 'layer-drift linear both')
+    style.setProperty('animation-timeline', 'scroll(root)')
   })
 
-  host.style.setProperty('animation', 'hero-fade linear both')
+  host.style.setProperty('animation', 'layer-fade linear both')
   host.style.setProperty('animation-timeline', 'scroll(root)')
   host.setAttribute('data-scrub', 'native')
 
@@ -79,22 +73,30 @@ function nativeScrub(host: HTMLElement, hero: Element, glow: HTMLElement | null,
   }
 }
 
-export default function Horizon() {
+export default function Horizon({
+  children,
+  parallax = true,
+}: {
+  children?: ReactNode
+  parallax?: boolean
+}) {
   const root = useRef<HTMLDivElement>(null)
   const still = useLiteMotion()
+  const rawId = useId()
+  const uid = rawId.replace(/[^a-zA-Z0-9]/g, '')
+  const id = (name: string) => `${name}-${uid}`
+  const paint = (name: string) => `url(#${id(name)})`
 
   useEffect(() => {
     const host = root.current
-    if (!host || still) return
+    if (!host || still || !parallax) return
 
     const hero = host.closest('section') ?? host
-    const arcs = gsap.utils.toArray<SVGSVGElement>('[data-arc]', host)
-    const glow = host.querySelector<HTMLElement>('[data-glow]')
+    const layers = gsap.utils.toArray<SVGGElement>('[data-layer]', host)
 
-    const native = nativeScrub(host, hero, glow, arcs)
+    const native = nativeScrub(host, hero, layers)
     if (native) return native
 
-    const layers = [glow, ...arcs].filter((layer): layer is HTMLElement | SVGSVGElement => layer !== null)
     const promote = (isActive: boolean) => gsap.set(layers, { willChange: isActive ? 'transform' : 'auto' })
 
     const context = gsap.context(() => {
@@ -109,56 +111,224 @@ export default function Horizon() {
           end: 'bottom top',
           scrub: SCROLL.scrub,
           invalidateOnRefresh: true,
-          // Promote the layers only while the hero is the thing on screen;
-          // keeping four full-size SVG layers composited for the whole session
-          // costs memory on a phone long after the hero is gone. onRefresh
-          // covers the initial state, onToggle every crossing after it.
+          // Promote the layers only while the hero is on screen. Keeping the
+          // full-size SVG groups composited for a whole session costs memory on
+          // a phone long after the hero is gone.
           onToggle: (self) => promote(self.isActive),
           onRefresh: (self) => promote(self.isActive),
         },
       })
 
-      if (glow) timeline.to(glow, { y: -30, opacity: 0.7 }, 0)
-
-      arcs.forEach((arc, index) => {
-        const { drift, scale } = ARCS[index]
-        timeline.to(arc, { y: drift, scale, transformOrigin: '50% 100%' }, 0)
+      layers.forEach((layer, index) => {
+        const { drift, scale } = LAYERS[index]
+        timeline.to(layer, { y: drift, scale, svgOrigin: `${CX} ${CY}` }, 0)
       })
 
-      // Let the horizon fall back as the hero's copy takes over the screen,
+      // Let the ring fall back as the hero's copy takes over the screen,
       // starting after the first half of the travel so it is still legible
       // while the headline is on screen.
-      timeline.to(host, { opacity: 0.35, duration: 0.45 }, 0.55)
+      timeline.to(host, { opacity: 0.4, duration: 0.45 }, 0.55)
     }, host)
 
     return () => context.revert()
-  }, [still])
+  }, [still, parallax])
 
   return (
     <div
       ref={root}
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-[46vh] bottom-0 overflow-hidden md:top-auto md:h-[78vh]"
+      data-still={still ? 'true' : undefined}
+      className="horizon relative aspect-square w-full"
     >
-      {ARCS.map((arc) => (
-        <svg
-          key={arc.r}
-          data-arc
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
-          className={`absolute inset-0 h-full w-full text-accent ${arc.className}`}
-        >
-          <circle
-            cx={CX}
-            cy={CY}
-            r={arc.r}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1}
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
-      ))}
+      <svg viewBox="0 0 800 800" className="absolute inset-0 h-full w-full overflow-visible">
+        <defs>
+          <linearGradient id={id('beam')} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#56a0ff" stopOpacity="0" />
+            <stop offset="0.22" stopColor="#7fbaff" stopOpacity="0.85" />
+            <stop offset="0.6" stopColor="#56a0ff" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#56a0ff" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={id('gold')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#e8b56a" stopOpacity="0" />
+            <stop offset="0.45" stopColor="#e8b56a" stopOpacity="0.8" />
+            <stop offset="1" stopColor="#fff0d4" stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id={id('rim')} x1="0" y1="0.15" x2="1" y2="0.85">
+            <stop offset="0" stopColor="#d6ebff" />
+            <stop offset="0.2" stopColor="#8fc4ff" />
+            <stop offset="0.48" stopColor="#ffedd0" />
+            <stop offset="0.72" stopColor="#e8b56a" />
+            <stop offset="1" stopColor="#b9782e" />
+          </linearGradient>
+          <radialGradient id={id('flare')}>
+            <stop offset="0" stopColor="#fff7e6" stopOpacity="0.95" />
+            <stop offset="0.35" stopColor="#ffd9a0" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#ffd9a0" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={id('flareBlue')}>
+            <stop offset="0" stopColor="#e6f3ff" stopOpacity="0.95" />
+            <stop offset="0.4" stopColor="#8fc4ff" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#56a0ff" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Orbital arcs behind the disc */}
+        <g data-layer="orbits">
+          <g className="orbit-b">
+            <g transform={`rotate(-16 ${CX} ${CY})`} fill="none">
+              <ellipse cx={CX} cy={CY} rx="394" ry="150" stroke={paint('gold')} strokeWidth="1" opacity="0.55" />
+              <ellipse cx={CX} cy={CY} rx="360" ry="196" stroke={paint('gold')} strokeWidth="0.8" opacity="0.35" />
+              <ellipse cx={CX} cy={CY} rx="420" ry="112" stroke="#7fbaff" strokeWidth="0.7" opacity="0.22" />
+            </g>
+          </g>
+          <g className="orbit-a">
+            <g transform={`rotate(8 ${CX} ${CY})`} fill="none">
+              <circle
+                cx={CX}
+                cy={CY}
+                r="312"
+                stroke={paint('gold')}
+                strokeWidth="0.9"
+                strokeDasharray="180 1780"
+                strokeLinecap="round"
+                opacity="0.8"
+              />
+              <circle
+                cx={CX}
+                cy={CY}
+                r="286"
+                stroke="#8fc4ff"
+                strokeWidth="0.9"
+                strokeDasharray="120 1680"
+                strokeLinecap="round"
+                opacity="0.7"
+              />
+              <circle
+                cx={CX}
+                cy={CY}
+                r="344"
+                stroke="#e8b56a"
+                strokeWidth="0.7"
+                strokeDasharray="90 2070"
+                strokeLinecap="round"
+                opacity="0.45"
+              />
+            </g>
+            <circle cx="748" cy="252" r="1.6" fill="#e8b56a" opacity="0.85" />
+            <circle cx="212" cy="560" r="1.3" fill="#8fc4ff" opacity="0.8" />
+            <circle cx="636" cy="690" r="1.1" fill="#e6f3ff" opacity="0.65" />
+          </g>
+          <g className="orbit-c">
+            <circle
+              cx={CX}
+              cy={CY}
+              r="264"
+              fill="none"
+              stroke="#e8b56a"
+              strokeWidth="0.8"
+              strokeDasharray="40 1620"
+              strokeLinecap="round"
+              opacity="0.6"
+            />
+            <circle cx="700" cy="178" r="1.2" fill="#e6f3ff" opacity="0.7" />
+          </g>
+        </g>
+
+        {/* Cool light streaks sweeping in from the left */}
+        <g data-layer="streaks">
+          <g className="streak-drift" fill="none" strokeLinecap="round">
+            <path
+              d="M -40 420 C 130 418 250 452 420 486 C 570 516 710 538 850 556"
+              stroke={paint('beam')}
+              strokeWidth="18"
+              opacity="0.1"
+            />
+            <path
+              d="M -40 434 C 140 432 264 474 462 502 C 610 522 740 544 850 560"
+              stroke={paint('beam')}
+              strokeWidth="5"
+              opacity="0.34"
+            />
+            <path
+              d="M -40 444 C 150 442 272 486 470 510 C 620 528 742 550 850 568"
+              stroke={paint('beam')}
+              strokeWidth="1.6"
+              opacity="0.85"
+            />
+            <path
+              d="M -30 408 C 120 404 240 438 392 468 C 520 494 660 518 810 540"
+              stroke={paint('beam')}
+              strokeWidth="1.1"
+              opacity="0.65"
+            />
+            <path
+              d="M -20 462 C 160 462 300 508 500 526 C 640 538 760 560 850 580"
+              stroke={paint('beam')}
+              strokeWidth="2.4"
+              opacity="0.5"
+            />
+            <path
+              d="M 10 384 C 150 380 260 410 386 442"
+              stroke={paint('beam')}
+              strokeWidth="0.9"
+              opacity="0.45"
+            />
+            <path
+              d="M -30 486 C 150 492 320 536 520 548 C 660 556 770 578 850 596"
+              stroke={paint('beam')}
+              strokeWidth="0.9"
+              opacity="0.35"
+            />
+            <path d="M 70 456 C 190 470 300 504 430 520" stroke="#d6ebff" strokeWidth="1.2" opacity="0.6" />
+            <circle cx="430" cy="486" r="30" fill={paint('flareBlue')} opacity="0.55" />
+            <circle cx="392" cy="468" r="18" fill={paint('flareBlue')} opacity="0.45" />
+          </g>
+          <g className="orbit-a">
+            <g transform={`rotate(140 ${CX} ${CY})`} fill="none">
+              <circle
+                cx={CX}
+                cy={CY}
+                r="244"
+                stroke={paint('beam')}
+                strokeWidth="1.6"
+                strokeDasharray="230 1300"
+                strokeLinecap="round"
+                opacity="0.75"
+              />
+              <circle
+                cx={CX}
+                cy={CY}
+                r="252"
+                stroke={paint('beam')}
+                strokeWidth="6"
+                strokeDasharray="150 1380"
+                strokeLinecap="round"
+                opacity="0.22"
+              />
+            </g>
+          </g>
+        </g>
+
+        {/* The dark disc and its rim */}
+        <g data-layer="disc">
+          <g className="ring-breathe" fill="none">
+            <circle cx={CX} cy={CY} r="254" stroke={paint('rim')} strokeWidth="14" opacity="0.12" />
+            <circle cx={CX} cy={CY} r="238" stroke={paint('rim')} strokeWidth="5" opacity="0.35" />
+          </g>
+          <circle className="hz-disc" cx={CX} cy={CY} r={R} />
+          <circle cx={CX} cy={CY} r={R} fill="none" stroke={paint('rim')} strokeWidth="2.6" />
+          <circle cx={CX} cy={CY} r={R + 12} fill="none" stroke={paint('gold')} strokeWidth="1" opacity="0.4" />
+          <circle cx={CX} cy={CY} r={R - 14} fill="none" stroke="#e8b56a" strokeWidth="0.8" opacity="0.22" />
+          <circle cx={CX - R} cy={CY} r="34" fill={paint('flareBlue')} />
+          <circle cx={CX + R} cy={CY} r="38" fill={paint('flare')} />
+          <circle cx={CX - R} cy={CY} r="2.4" fill="#f2f8ff" />
+          <circle cx={CX + R} cy={CY} r="2.6" fill="#fff4de" />
+        </g>
+      </svg>
+
+      {children ? (
+        <div className="absolute left-[38.75%] top-[30%] grid h-[40%] w-[40%] place-items-center">{children}</div>
+      ) : null}
     </div>
   )
 }

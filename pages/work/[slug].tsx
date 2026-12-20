@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import Horizon from '@/components/Horizon'
 import JsonLd from '@/components/JsonLd'
 import Lightbox from '@/components/Lightbox'
 import MediaSettle from '@/components/MediaSettle'
@@ -83,82 +84,91 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
 
       <main id="case-body">
         <article>
-          <header className="shell pb-10 pt-28 md:pt-36">
-            <Link
-              href="/work"
-              className="label link-underline inline-flex items-center gap-2 text-muted hover:text-accent"
+          <header className="relative overflow-hidden pb-10 pt-28 md:pt-36">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute right-[-14%] top-[-10rem] hidden w-[min(44vw,540px)] opacity-55 md:block"
             >
-              <span aria-hidden>←</span> All work
-            </Link>
+              <Horizon parallax={false} />
+            </div>
 
-            <div className="mt-8 grid gap-10 md:grid-cols-12">
-              <div className="md:col-span-7">
-                <p className="label text-accent">
-                  {study.kicker} · {study.year}
-                </p>
-                <TextReveal
-                  as="h1"
-                  className="mt-5 font-display text-[clamp(2.4rem,5.4vw,4rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink"
-                >
-                  {study.title}
-                </TextReveal>
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">{study.summary}</p>
-              </div>
+            <div className="shell relative z-10">
+              <Link
+                href="/work"
+                className="label link-underline inline-flex items-center gap-2 text-muted hover:text-accent"
+              >
+                <span aria-hidden>←</span> All work
+              </Link>
 
-              <dl className="self-end text-sm md:col-span-5 md:justify-self-end">
-                <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
-                  <dt className="label text-muted">Role</dt>
-                  <dd className="text-ink">{study.role}</dd>
-                  <dt className="label text-muted">Stack</dt>
-                  <dd className="flex flex-wrap gap-1.5">
-                    {study.stack.map((item) => (
-                      <Tag key={item}>{item}</Tag>
-                    ))}
-                  </dd>
-                  <dt className="label text-muted">Used for</dt>
-                  <dd className="text-ink">{study.useCases.join(' · ')}</dd>
-                  {study.live && study.liveLabel && (
-                    <>
-                      <dt className="label text-muted">Live</dt>
-                      <dd>
-                        <a
-                          href={study.live}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="link-underline inline-flex items-center gap-1.5 text-accent"
-                        >
-                          {study.liveLabel}
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
-                      </dd>
-                    </>
-                  )}
-                  {study.source && (
-                    <>
-                      <dt className="label text-muted">Source</dt>
-                      <dd>
-                        <a
-                          href={study.source}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="link-underline inline-flex items-center gap-1.5 text-muted hover:text-ink"
-                        >
-                          GitHub
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
-                      </dd>
-                    </>
-                  )}
+              <div className="mt-8 grid gap-10 md:grid-cols-12">
+                <div className="md:col-span-7">
+                  <p className="label text-accent">
+                    {study.kicker} · {study.year}
+                  </p>
+                  <TextReveal
+                    as="h1"
+                    className="display mt-5 text-[clamp(2.3rem,5.4vw,4.2rem)] leading-[0.94]"
+                  >
+                    {study.title}
+                  </TextReveal>
+                  <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">{study.summary}</p>
                 </div>
-                {study.sourceNote && <p className="mt-4 max-w-xs text-xs leading-relaxed text-muted">{study.sourceNote}</p>}
-              </dl>
+
+                <dl className="glass self-end rounded-3xl p-6 text-sm md:col-span-5 md:justify-self-end">
+                  <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+                    <dt className="label text-muted">Role</dt>
+                    <dd className="text-ink">{study.role}</dd>
+                    <dt className="label text-muted">Stack</dt>
+                    <dd className="flex flex-wrap gap-1.5">
+                      {study.stack.map((item) => (
+                        <Tag key={item}>{item}</Tag>
+                      ))}
+                    </dd>
+                    <dt className="label text-muted">Used for</dt>
+                    <dd className="text-ink">{study.useCases.join(' · ')}</dd>
+                    {study.live && study.liveLabel && (
+                      <>
+                        <dt className="label text-muted">Live</dt>
+                        <dd>
+                          <a
+                            href={study.live}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="link-underline inline-flex items-center gap-1.5 text-beam"
+                          >
+                            {study.liveLabel}
+                            <ArrowUpRight className="h-3 w-3" />
+                          </a>
+                        </dd>
+                      </>
+                    )}
+                    {study.source && (
+                      <>
+                        <dt className="label text-muted">Source</dt>
+                        <dd>
+                          <a
+                            href={study.source}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="link-underline inline-flex items-center gap-1.5 text-muted hover:text-ink"
+                          >
+                            GitHub
+                            <ArrowUpRight className="h-3 w-3" />
+                          </a>
+                        </dd>
+                      </>
+                    )}
+                  </div>
+                  {study.sourceNote && <p className="mt-4 max-w-xs text-xs leading-relaxed text-muted">{study.sourceNote}</p>}
+                </dl>
+              </div>
             </div>
           </header>
 
           <Reveal>
             <div className="shell">
               <MediaSettle
-                className="rounded-2xl border border-line"
+                className="rounded-3xl border border-line"
                 // Paired with the card that opened this page: the browser morphs
                 // one into the other where view transitions are supported.
                 style={{ viewTransitionName: `cover-${study.slug}` } as CSSProperties}
@@ -193,12 +203,12 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
               <SectionLabel>What the build involved</SectionLabel>
             </Reveal>
 
-            <div className="mt-12 divide-y divide-line border-t border-line">
+            <div className="mt-10 divide-y divide-line border-t border-line">
               {study.sections.map((section) => (
                 <Reveal key={section.title}>
                   <div className="grid gap-5 py-9 md:grid-cols-12 md:gap-8">
                     <div className="md:col-span-4">
-                      <h2 className="font-display text-xl leading-snug text-ink">{section.title}</h2>
+                      <h2 className="display text-lg leading-tight md:text-xl">{section.title}</h2>
                     </div>
                     <p className="text-sm leading-relaxed text-muted md:col-span-8">{section.body}</p>
                   </div>
@@ -207,7 +217,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
             </div>
           </section>
 
-          <section className="border-y border-line bg-surface/50">
+          <section className="border-y border-line bg-surface/40">
             <div className="shell py-20 md:py-24">
               <Reveal>
                 <SectionLabel>What it left behind</SectionLabel>
@@ -215,11 +225,11 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
 
               <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-12">
                 <Reveal>
-                  <h2 className="font-display text-2xl leading-snug text-ink">Outcome</h2>
+                  <h2 className="display text-2xl">Outcome</h2>
                   <p className="mt-4 text-sm leading-relaxed text-muted">{study.outcome}</p>
                 </Reveal>
                 <Reveal delay={0.08}>
-                  <h2 className="font-display text-2xl leading-snug text-ink">Another pass</h2>
+                  <h2 className="display text-2xl">Another pass</h2>
                   <p className="mt-4 text-sm leading-relaxed text-muted">{study.hindsight}</p>
                 </Reveal>
               </div>
@@ -229,12 +239,12 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
                   <div className="mt-12 grid gap-4 border-t border-line pt-8 md:grid-cols-12 md:gap-8">
                     <p className="label text-accent md:col-span-3">Earlier versions</p>
                     <div className="md:col-span-9">
-                      <p className="font-display text-xl leading-snug text-ink">{study.legacy.title}</p>
+                      <p className="display text-xl leading-snug">{study.legacy.title}</p>
                       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{study.legacy.note}</p>
                       {study.legacy.href && (
                         <Link
                           href={study.legacy.href}
-                          className="label link-underline mt-4 inline-block text-ink hover:text-accent"
+                          className="label link-underline mt-4 inline-block text-accent hover:text-ink"
                         >
                           The next version
                         </Link>
@@ -316,24 +326,18 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
             </Link>
           </nav>
 
-          <section className="border-y border-line bg-surface/50">
+          <section className="border-y border-line bg-surface/40">
             <div className="shell grid gap-6 py-14 md:grid-cols-12 md:items-center">
               <div className="md:col-span-7">
                 <p className="label text-muted">Next case study</p>
-                <p className="mt-3 font-display text-2xl leading-snug text-ink">{next.title}</p>
+                <p className="display mt-3 text-2xl leading-snug">{next.title}</p>
                 <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">{next.summary}</p>
               </div>
-              <div className="flex flex-wrap gap-4 md:col-span-5 md:justify-end">
-                <Link
-                  href={`/work/${next.slug}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
-                >
+              <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+                <Link href={`/work/${next.slug}`} className="btn btn-primary">
                   Read the next case study
                 </Link>
-                <Link
-                  href="/#work"
-                  className="label inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-muted hover:text-ink"
-                >
+                <Link href="/#work" className="btn btn-line">
                   All work
                 </Link>
               </div>

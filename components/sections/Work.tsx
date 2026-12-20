@@ -2,8 +2,13 @@ import Link from 'next/link'
 
 import TextReveal from '@/components/TextReveal'
 import { Reveal, Tag, ArrowUpRight } from '@/components/ui'
+import WorkSpotlight from '@/components/sections/WorkSpotlight'
 import { clientWork, featuredProjects, moreProjects, type ProjectLegacy } from '@/lib/site'
 import { avifSrcSet, colorOf, sizeOf, webpSrcSet } from '@/lib/images'
+
+const spotlight = featuredProjects.filter((project) => project.caseStudy).slice(0, 3)
+const spotlightTitles = new Set(spotlight.map((project) => project.title))
+const gridProjects = featuredProjects.filter((project) => !spotlightTitles.has(project.title))
 
 function UseCases({ items }: { items: string[] }) {
   return (
@@ -16,7 +21,7 @@ function UseCases({ items }: { items: string[] }) {
 
 function Legacy({ entry, boxed }: { entry: ProjectLegacy; boxed?: boolean }) {
   return (
-    <div className={boxed ? 'mt-5 rounded-xl border border-line bg-surface/60 p-4' : 'mt-3 rounded-lg border border-line p-3'}>
+    <div className={boxed ? 'mt-5 rounded-2xl border border-line bg-surface/60 p-4' : 'mt-3 rounded-xl border border-line p-3'}>
       <p className="label text-accent">Legacy</p>
       <p className="mt-1.5 text-sm font-medium text-ink">{entry.title}</p>
       <p className="mt-1 text-sm leading-relaxed text-muted">{entry.note}</p>
@@ -31,33 +36,39 @@ function Legacy({ entry, boxed }: { entry: ProjectLegacy; boxed?: boolean }) {
 
 export default function Work() {
   return (
-    <section id="work" className="relative isolate scroll-mt-24 overflow-hidden border-b border-line">
+    <section id="work" className="relative isolate scroll-mt-24 overflow-hidden border-t border-line">
       <div className="shell py-24 md:py-32">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <TextReveal
-              as="h2"
-              className="max-w-2xl font-display text-[clamp(2rem,3.6vw,2.9rem)] font-light leading-[1.05] tracking-[-0.02em] text-ink"
-            >
-              Things I’ve built, from bootcamp to production.
-            </TextReveal>
-          </div>
+          <TextReveal
+            as="h2"
+            accent={['production.']}
+            className="display max-w-3xl text-[clamp(2.1rem,4.4vw,3.8rem)] leading-[0.95]"
+          >
+            Things I’ve built, from bootcamp to production.
+          </TextReveal>
           <Reveal delay={0.08}>
             <div className="md:text-right">
-              <p className="max-w-xs text-sm leading-relaxed text-muted">
+              <p className="max-w-xs text-sm leading-relaxed text-muted md:ml-auto">
                 Personal and client projects, from plain HTML through to React, Next.js and Laravel.
               </p>
-              <Link href="/work" className="label link-underline mt-4 inline-block text-ink hover:text-accent">
+              <Link
+                href="/work"
+                className="label link-underline mt-4 inline-block text-accent hover:text-ink"
+              >
                 All case studies
               </Link>
             </div>
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
-          {featuredProjects.map((project, index) => (
-            <Reveal key={project.title} delay={index % 2 === 0 ? 0 : 0.08}>
-              <article className="group">
+        <Reveal>
+          <WorkSpotlight projects={spotlight} />
+        </Reveal>
+
+        <div className="mt-16 grid gap-6 md:grid-cols-2 md:gap-8">
+          {gridProjects.map((project, index) => (
+            <Reveal key={project.title} delay={index % 2 === 0 ? 0 : 0.08} className="h-full">
+              <article className="glass group flex h-full flex-col rounded-3xl p-5 md:p-6">
                 <a
                   href={project.live ?? project.source}
                   target="_blank"
@@ -89,9 +100,9 @@ export default function Work() {
                 </a>
 
                 <div className="mt-5 flex items-start justify-between gap-6">
-                  <h3 className="font-display text-2xl leading-tight text-ink">
+                  <h3 className="display text-xl leading-tight md:text-2xl">
                     {project.caseStudy ? (
-                      <Link href={project.caseStudy} className="link-underline hover:text-accent">
+                      <Link href={project.caseStudy} className="transition-colors hover:text-accent">
                         {project.title}
                       </Link>
                     ) : (
@@ -109,11 +120,11 @@ export default function Work() {
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center gap-5">
+                <div className="mt-auto flex items-center gap-5 pt-5">
                   {project.caseStudy && (
                     <Link
                       href={project.caseStudy}
-                      className="label link-underline inline-block text-ink hover:text-accent"
+                      className="label link-underline inline-block text-accent hover:text-ink"
                     >
                       Case study
                     </Link>
@@ -123,7 +134,7 @@ export default function Work() {
                       href={project.live}
                       target="_blank"
                       rel="noreferrer"
-                      className="label link-underline inline-flex items-center gap-1.5 text-accent"
+                      className="label link-underline inline-flex items-center gap-1.5 text-beam"
                     >
                       Live site
                       <ArrowUpRight className="h-3 w-3" />
@@ -149,7 +160,7 @@ export default function Work() {
 
         <Reveal>
           <div className="mt-24">
-            <h3 className="label text-muted">More experiments</h3>
+            <h3 className="display text-2xl">More experiments</h3>
             <ul className="mt-6 divide-y divide-line border-y border-line">
               {moreProjects.map((project) => (
                 <li key={project.title}>
@@ -158,7 +169,7 @@ export default function Work() {
                       href={project.live ?? project.source}
                       target="_blank"
                       rel="noreferrer"
-                      className="block overflow-hidden rounded-lg border border-line bg-surface md:col-span-2"
+                      className="block overflow-hidden rounded-xl border border-line bg-surface md:col-span-2"
                     >
                       <picture>
                         <source
@@ -188,7 +199,7 @@ export default function Work() {
                         href={project.live ?? project.source}
                         target="_blank"
                         rel="noreferrer"
-                        className="link-underline font-display text-xl text-ink hover:text-accent"
+                        className="display link-underline text-lg leading-tight hover:text-accent"
                       >
                         {project.title}
                       </a>
@@ -219,15 +230,17 @@ export default function Work() {
         </Reveal>
 
         <Reveal>
-          <div className="mt-20 rounded-3xl border border-line bg-surface/60 p-8 md:p-10">
+          <div className="glass mt-20 rounded-[2rem] p-6 md:p-10">
             <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
-              <h3 className="font-display text-2xl text-ink">Client work at Fligno</h3>
+              <h3 className="display text-2xl">Client work at Fligno</h3>
               <p className="label text-muted">No public links</p>
             </div>
             <ul className="mt-7 grid gap-x-10 gap-y-7 md:grid-cols-2">
               {clientWork.map((project) => (
                 <li key={project.title} className="border-t border-line pt-5">
-                  <h4 className="text-sm font-medium text-ink">{project.title}</h4>
+                  <h4 className="font-display text-sm font-semibold uppercase tracking-[0.06em] text-ink">
+                    {project.title}
+                  </h4>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.description}</p>
                   <UseCases items={project.useCases} />
                   <div className="mt-3 flex flex-wrap gap-1.5">

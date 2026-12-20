@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import Horizon from '@/components/Horizon'
 import PageHead from '@/components/PageHead'
 import { site } from '@/lib/site'
 
@@ -7,20 +8,23 @@ export default function NotFound() {
   return (
     <>
       <PageHead title={`Page not found — ${site.name}`} path="/404" />
-      <main className="shell flex min-h-screen flex-col justify-center py-24">
-        <h1 className="max-w-xl font-display text-[clamp(2.4rem,6vw,4rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
-          Page not found.
-        </h1>
-        <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
-          The link may be out of date, or the page has moved.
-        </p>
-        <div className="mt-9">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
-          >
-            Back home
-          </Link>
+      <main className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-[-28%] top-1/2 w-[min(96vw,620px)] -translate-y-1/2 opacity-70 md:right-[-4%] md:w-[min(52vw,720px)]"
+        >
+          <Horizon parallax={false} />
+        </div>
+        <div className="shell relative z-10 py-24">
+          <h1 className="display max-w-2xl text-[clamp(2.8rem,8vw,6rem)] leading-[0.9]">Page not found.</h1>
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
+            The link may be out of date, or the page has moved.
+          </p>
+          <div className="mt-9">
+            <Link href="/" className="btn btn-primary">
+              Back home
+            </Link>
+          </div>
         </div>
       </main>
     </>

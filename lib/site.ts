@@ -6,7 +6,7 @@ export const site = {
   email: 'whitecat123dev@gmail.com',
   url: 'https://whitecatdev.vercel.app',
   /** ISO date of the site's last change — maintained by `npm run lastmod`. */
-  updated: '2026-12-13',
+  updated: '2026-12-20',
   description:
     'Mark Jesper Pillerva is a front-end developer in Ontario, Canada. He builds React, Next.js and Tailwind interfaces.',
 }

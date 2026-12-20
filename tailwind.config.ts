@@ -12,17 +12,20 @@ const config: Config = {
       colors: {
         paper: 'rgb(var(--paper) / <alpha-value>)',
         surface: 'rgb(var(--surface) / <alpha-value>)',
+        glass: 'rgb(var(--glass) / <alpha-value>)',
         ink: 'rgb(var(--ink) / <alpha-value>)',
         muted: 'rgb(var(--muted) / <alpha-value>)',
         accent: 'rgb(var(--accent) / <alpha-value>)',
+        onaccent: 'rgb(var(--on-accent) / <alpha-value>)',
+        beam: 'rgb(var(--beam) / <alpha-value>)',
         line: 'rgb(var(--line) / var(--line-alpha))',
       },
       fontFamily: {
         sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'Georgia', 'Cambria', 'serif'],
+        display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
-        label: '0.24em',
+        label: '0.22em',
       },
       animation: {
         marquee: 'marquee 42s linear infinite',

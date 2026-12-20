@@ -39,9 +39,9 @@ export default function TextReveal({
       >
         {words.map((word, index) => (
           <span key={`${word}-${index}`}>
-            <span className="inline-block overflow-hidden pb-[0.16em] -mb-[0.16em] pr-[0.06em] -mr-[0.06em] align-bottom">
+            <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] pr-[0.04em] -mr-[0.04em] align-bottom">
               <motion.span
-                className={`inline-block ${accented.has(normalise(word)) ? 'italic text-accent' : ''}`}
+                className={`inline-block ${accented.has(normalise(word)) ? 'text-accent' : ''}`}
                 variants={{
                   hidden: { y: reduce ? 0 : '112%' },
                   visible: { y: 0, transition: { duration: DURATION.word, ease: EASE } },

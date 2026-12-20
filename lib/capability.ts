@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 import { useMotionPreference } from '@/lib/motion'
 
 type NavigatorWithHints = Navigator & {
@@ -59,7 +61,12 @@ export const supportsWebGL = () => {
 /** Reduced motion or a constrained device: the same "no decorative motion" path. */
 export const useLiteMotion = () => {
   const reduced = useMotionPreference()
+  // One render after mount reads the query override again. The server cannot
+  // see `?motion=`, and hydration alone does not re-run the component, so
+  // without this the lite link had no effect until something else re-rendered.
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
   // Read on every render rather than once: a client-side navigation changes the
   // query string, and the override has to follow it.
-  return prefersLiteMotion() || reduced
+  return (ready && prefersLiteMotion()) || reduced
 }

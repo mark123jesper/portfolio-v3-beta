@@ -21,7 +21,7 @@ export function Reveal({
       className={className}
       initial={reduce ? false : { opacity: 0, y: DISTANCE.reveal }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-70px' }}
+      viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: DURATION.reveal, delay, ease: EASE }}
     >
       {children}

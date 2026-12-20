@@ -38,12 +38,18 @@ const SITE_FILES = [
   'lib/view-transition.ts',
   'pages/motion.tsx',
   'components/Horizon.tsx',
+  'components/Starfield.tsx',
+  'components/Wordmark.tsx',
   'components/PageTransition.tsx',
   'components/CounterDrift.tsx',
   'components/MediaSettle.tsx',
+  'components/ThemeToggle.tsx',
+  'components/TextReveal.tsx',
+  'components/ui.tsx',
   'lib/motion.ts',
   'pages/_app.tsx',
   'styles/globals.css',
+  'tailwind.config.ts',
 ]
 
 const git = (...args) =>

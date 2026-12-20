@@ -4,6 +4,7 @@ import type { GetStaticProps } from 'next'
 import Link from 'next/link'
 
 import CaseLink from '@/components/CaseLink'
+import Horizon from '@/components/Horizon'
 import { useLiteMotion } from '@/lib/capability'
 import { startViewTransition, supportsViewTransition } from '@/lib/view-transition'
 
@@ -103,51 +104,61 @@ export default function WorkIndex({ studies }: Props) {
       <Nav />
 
       <main id="case-index">
-        <header className="shell pb-12 pt-28 md:pt-36">
-          <Link
-            href="/#work"
-            className="label link-underline inline-flex items-center gap-2 text-muted hover:text-accent"
+        <header className="relative overflow-hidden pb-12 pt-28 md:pt-36">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute right-[-14%] top-[-10rem] hidden w-[min(46vw,560px)] opacity-60 md:block"
           >
-            <span aria-hidden>←</span> Home
-          </Link>
-
-          <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-7">
-              <TextReveal
-                as="h1"
-                className="font-display text-[clamp(2.2rem,5vw,3.6rem)] font-light leading-[1.04] tracking-[-0.03em] text-ink"
-              >
-                Case studies.
-              </TextReveal>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted md:col-span-5 md:justify-self-end">
-              {studies.length} builds, newest first, from a Bible PWA that reads offline to a bootcamp magazine in
-              plain HTML.
-            </p>
+            <Horizon parallax={false} />
           </div>
 
-          <div role="group" aria-label="Filter case studies by stack" className="mt-10 flex flex-wrap items-center gap-2">
-            {['All', ...filters].map((name) => {
-              const active = filter === name
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => select(name)}
-                  aria-pressed={active}
-                  className={`rounded-full border px-3.5 py-1.5 text-[11px] leading-none transition-colors ${
-                    active
-                      ? 'border-ink bg-ink text-paper'
-                      : 'border-line text-muted hover:border-ink/40 hover:text-ink'
-                  }`}
+          <div className="shell relative z-10">
+            <Link
+              href="/#work"
+              className="label link-underline inline-flex items-center gap-2 text-muted hover:text-accent"
+            >
+              <span aria-hidden>←</span> Home
+            </Link>
+
+            <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
+              <div className="md:col-span-7">
+                <TextReveal
+                  as="h1"
+                  accent={['studies.']}
+                  className="display text-[clamp(2.6rem,6vw,4.6rem)] leading-[0.92]"
                 >
-                  {name}
-                </button>
-              )
-            })}
-            <p aria-live="polite" className="label ml-auto text-muted">
-              {visible.length} of {studies.length}
-            </p>
+                  Case studies.
+                </TextReveal>
+              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-muted md:col-span-5 md:justify-self-end">
+                {studies.length} builds, newest first, from a Bible PWA that reads offline to a bootcamp magazine in
+                plain HTML.
+              </p>
+            </div>
+
+            <div role="group" aria-label="Filter case studies by stack" className="mt-10 flex flex-wrap items-center gap-2">
+              {['All', ...filters].map((name) => {
+                const active = filter === name
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    onClick={() => select(name)}
+                    aria-pressed={active}
+                    className={`rounded-full border px-4 py-2 text-[11px] font-medium uppercase leading-none tracking-[0.16em] transition-colors ${
+                      active
+                        ? 'border-accent bg-accent text-onaccent'
+                        : 'border-line text-muted hover:border-accent/60 hover:text-ink'
+                    }`}
+                  >
+                    {name}
+                  </button>
+                )
+              })}
+              <p aria-live="polite" className="label ml-auto text-muted">
+                {visible.length} of {studies.length}
+              </p>
+            </div>
           </div>
         </header>
 
@@ -179,18 +190,18 @@ export default function WorkIndex({ studies }: Props) {
                             loading={index === 0 ? 'eager' : 'lazy'}
                             decoding="async"
                             style={{ backgroundColor: colorOf(study.cover.src) }}
-                            className="w-full rounded-xl border border-line transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                            className="w-full rounded-2xl border border-line transition-transform duration-500 ease-out group-hover:scale-[1.01]"
                           />
                         </picture>
                       </CaseLink>
                     </div>
 
                     <div className="md:col-span-7">
-                      <p className="label text-muted">
+                      <p className="label text-accent">
                         {study.kicker} · {study.year}
                       </p>
-                      <h2 className="mt-3 font-display text-2xl leading-tight text-ink md:text-3xl">
-                        <Link href={`/work/${study.slug}`} className="link-underline hover:text-accent">
+                      <h2 className="display mt-3 text-2xl leading-tight md:text-3xl">
+                        <Link href={`/work/${study.slug}`} className="transition-colors hover:text-accent">
                           {study.title}
                         </Link>
                       </h2>
@@ -202,7 +213,7 @@ export default function WorkIndex({ studies }: Props) {
                       </div>
                       <Link
                         href={`/work/${study.slug}`}
-                        className="label link-underline mt-5 inline-block text-ink hover:text-accent"
+                        className="label link-underline mt-5 inline-block text-accent hover:text-ink"
                       >
                         Read the case study
                       </Link>
@@ -214,7 +225,7 @@ export default function WorkIndex({ studies }: Props) {
           </div>
         </section>
 
-        <section className="border-y border-line bg-surface/50">
+        <section className="border-y border-line bg-surface/40">
           <div className="shell flex flex-col gap-4 py-14 md:flex-row md:items-center md:justify-between">
             <div>
               <SectionLabel>Last updated</SectionLabel>
@@ -222,10 +233,7 @@ export default function WorkIndex({ studies }: Props) {
                 Most recent change: <time dateTime={newest}>{newest}</time>.
               </p>
             </div>
-            <Link
-              href="/#work"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
-            >
+            <Link href="/#work" className="btn btn-primary">
               See all projects
             </Link>
           </div>

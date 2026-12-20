@@ -11,7 +11,7 @@ export default function Contact() {
             <TextReveal
               as="h2"
               accent={['email']}
-              className="font-display text-[clamp(2.3rem,5.2vw,3.9rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink"
+              className="display text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[0.92]"
             >
               Open to work. Email is fastest.
             </TextReveal>
@@ -19,7 +19,7 @@ export default function Contact() {
             <Reveal delay={0.08}>
               <a
                 href={`mailto:${site.email}`}
-                className="mt-9 inline-flex items-center gap-3 border-b border-ink/25 pb-2 font-display text-2xl text-ink transition-colors hover:border-accent hover:text-accent md:text-3xl"
+                className="mt-9 inline-flex items-center gap-3 border-b border-line pb-2 font-display text-xl font-medium text-ink transition-colors hover:border-accent hover:text-accent md:text-3xl"
               >
                 {site.email}
               </a>
@@ -28,26 +28,28 @@ export default function Contact() {
 
           <div className="md:col-span-5 md:pl-8">
             <Reveal delay={0.1}>
-              <p className="label text-muted">Elsewhere</p>
-              <ul className="mt-5 divide-y divide-line border-y border-line">
-                {socials.map((social) => (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center justify-between gap-4 py-4"
-                    >
-                      <span className="flex items-center gap-3 text-sm text-ink">
-                        <SocialIcon name={social.label} className="h-4 w-4 text-muted transition-colors group-hover:text-accent" />
-                        {social.label}
-                      </span>
-                      <span className="text-xs text-muted">{social.handle}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-xs text-muted">Based in {site.location}</p>
+              <div className="glass rounded-3xl p-6 md:p-8">
+                <p className="label text-muted">Elsewhere</p>
+                <ul className="mt-4 divide-y divide-line border-y border-line">
+                  {socials.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group flex items-center justify-between gap-4 py-4"
+                      >
+                        <span className="flex items-center gap-3 text-sm text-ink transition-colors group-hover:text-accent">
+                          <SocialIcon name={social.label} className="h-4 w-4 text-muted transition-colors group-hover:text-accent" />
+                          {social.label}
+                        </span>
+                        <span className="text-xs text-muted">{social.handle}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-xs text-muted">Based in {site.location}</p>
+              </div>
             </Reveal>
           </div>
         </div>

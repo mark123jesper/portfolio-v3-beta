@@ -21,9 +21,11 @@ the production bundles all differ.
 Do each on iOS Safari and Firefox, with the desktop or device setting for
 reduced motion turned on for the second pass.
 
-1. **Hero.** Scroll past the hero. The arcs drift and open, and the whole
-   backdrop recedes and fades. In browsers without scroll-driven CSS this must
-   be GSAP, and it must not run twice.
+1. **Hero.** Scroll past the hero. The eclipse ring, its orbital arcs and the
+   blue streaks drift at different rates, and the whole layer sinks, opens and
+   fades. The two starfield layers keep drifting behind the page. In browsers
+   without scroll-driven CSS the hero scrub must be GSAP, and it must not run
+   twice.
 2. **Header.** Nothing jumps when the header shows its background.
 3. **Anchors.** From mid-page, activate "About" in the nav with the keyboard.
    The page eases there, the section top sits below the fixed header, focus
@@ -39,16 +41,22 @@ reduced motion turned on for the second pass.
    navigates.
 7. **Filtering.** Change the stack filter on `/work`. The list changes legibly
    and does not leave ghost cards behind.
-8. **Theme.** Flip the toggle. The palette changes in one step or with a
-   crossfade, never a white flash mid-animation.
-9. **Reduced motion, at load.** With the setting on: no smooth scroll, no
-   scrubbed backdrops, no drifting portrait, no marquee loop. Scrolling still
-   works and every section is reachable.
-10. **Reduced motion, mid-session.** Turn the setting on while the page is open.
-    Lenis and the scrubbed layers must stop without a reload; turning it back on
-    must rebuild them.
-11. **Data Saver.** With Data Saver on, the marquee, portrait and hero scrub are
-    still, and the page is otherwise complete.
+8. **Featured switcher.** On the home page, press 01, 02 and 03 under the
+   featured build. The large project changes, the pressed state follows, and
+   keyboard focus stays on the button. With reduced motion the content swaps
+   without rising, and the numbered circles stay usable at 48 px.
+9. **Theme.** Flip the toggle. The palette changes in one step or with a
+   crossfade, never a white flash mid-animation. Check both themes: the ring,
+   the glass panels and the gold primary button must all keep readable contrast.
+10. **Reduced motion, at load.** With the setting on: no smooth scroll, no
+    scrubbed backdrop, no orbital drift, no drifting starfield, no drifting
+    portrait, no marquee loop, no rising switcher content. Scrolling still
+    works and every section is reachable.
+11. **Reduced motion, mid-session.** Turn the setting on while the page is open.
+    Lenis, the starfield, the orbital drift and the scrubbed layers must stop
+    without a reload; turning it back on must rebuild them.
+12. **Data Saver.** With Data Saver on, the marquee, portrait, starfield, ring
+    drift and hero scrub are still, and the page is otherwise complete.
 
 ## Known gaps
 

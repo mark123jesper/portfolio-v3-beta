@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import Footer from '@/components/Footer'
+import Horizon from '@/components/Horizon'
 import JsonLd from '@/components/JsonLd'
 import Nav from '@/components/Nav'
 import PageHead from '@/components/PageHead'
@@ -9,10 +10,10 @@ import { Reveal } from '@/components/ui'
 import { site } from '@/lib/site'
 
 const numbers = [
-  ['Home first load, Next report', '204 kB', '186 kB'],
+  ['Home first load, Next report', '204 kB', '188 kB'],
   ['Scripts fetched for /', '650 kB', '654 kB'],
   ['Hero scene chunk', '669 kB', '669 kB, capable devices only'],
-  ['Hero still', '—', '72 kB WebP, every device'],
+  ['Hero still', 'none', '72 kB WebP, every device'],
   ['WebGL work with the hero off screen', '0 draw calls', '0, scene paused'],
 ]
 
@@ -55,27 +56,35 @@ export default function Motion() {
       <Nav />
 
       <main id="motion-body" className="shell pb-24 pt-28 md:pt-36">
-        <Link href="/" className="label link-underline inline-flex items-center gap-2 text-muted hover:text-accent">
-          <span aria-hidden>←</span> Home
-        </Link>
-
-        <header className="mt-8 max-w-2xl">
-          <TextReveal
-            as="h1"
-            className="font-display text-[clamp(2.3rem,5.2vw,3.8rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink"
+        <header className="relative">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute right-[-18%] top-[-9rem] hidden w-[min(48vw,620px)] opacity-50 lg:block"
           >
-            How this site moves.
-          </TextReveal>
-          <p className="mt-6 text-[15px] leading-relaxed text-muted">
-            This page describes the scroll and motion system on this site: the frame loop, the timings, what happens
-            when a reader asks for less movement, and the numbers measured on the production build.
-          </p>
+            <Horizon parallax={false} />
+          </div>
+
+          <div className="relative z-10">
+            <Link href="/" className="label link-underline inline-flex items-center gap-2 text-muted hover:text-accent">
+              <span aria-hidden>←</span> Home
+            </Link>
+
+            <div className="mt-8 max-w-2xl">
+              <TextReveal as="h1" className="display text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[0.92]">
+                How this site moves.
+              </TextReveal>
+              <p className="mt-6 text-[15px] leading-relaxed text-muted">
+                This page describes the scroll and motion system on this site: the frame loop, the timings, what happens
+                when a reader asks for less movement, and the numbers measured on the production build.
+              </p>
+            </div>
+          </div>
         </header>
 
         <section className="mt-20 border-t border-line pt-10">
           <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">One clock for the scroll</h2>
+              <h2 className="display text-xl leading-tight md:text-2xl">One clock for the scroll</h2>
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-muted md:col-span-8">
               <p>
@@ -95,7 +104,7 @@ export default function Motion() {
         <section className="mt-16 border-t border-line pt-10">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">Easing and duration</h2>
+              <h2 className="display text-xl leading-tight md:text-2xl">Easing and duration</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 The six values live in <code className="text-ink">lib/motion.ts</code>. framer-motion, GSAP and CSS all
                 read from it, so the whole site changes speed from one file.
@@ -106,7 +115,7 @@ export default function Motion() {
                 {grammar.map(([label, value, note]) => (
                   <div key={label} className="grid gap-2 py-4 sm:grid-cols-[7rem_10rem_1fr] sm:items-baseline sm:gap-6">
                     <dt className="label text-muted">{label}</dt>
-                    <dd className="font-mono text-xs text-ink">{value}</dd>
+                    <dd className="font-mono text-xs text-beam">{value}</dd>
                     <dd className="text-sm leading-relaxed text-muted">{note}</dd>
                   </div>
                 ))}
@@ -118,19 +127,21 @@ export default function Motion() {
         <section className="mt-16 border-t border-line pt-10">
           <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">What animates</h2>
+              <h2 className="display text-xl leading-tight md:text-2xl">What animates</h2>
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-muted md:col-span-8">
               <p>
-                The arcs behind the hero rise and open at different rates while the layer recedes. ScrollTrigger
-                scrubs them over the hero&rsquo;s own travel, and every property is{' '}
+                The eclipse ring behind the hero turns on a slow orbit, the blue streaks drift toward it, and the whole
+                layer sinks and recedes as the hero leaves the screen. Two starfield layers move behind every page at
+                different speeds. ScrollTrigger scrubs the hero over its own travel, and every property is{' '}
                 <code className="text-ink">transform</code> or <code className="text-ink">opacity</code>, so the
                 browser never re-lays-out the page while it is moving.
               </p>
               <p>
-                Layers are promoted with <code className="text-ink">will-change</code> only while the hero is on
-                screen. Three full-size SVG layers kept composited for a whole session is memory a phone does not
-                have to spare once the hero is gone.
+                The full-size SVG layers are promoted with <code className="text-ink">will-change</code> only while the
+                hero is on screen. Kept composited for a whole session, they are memory a phone does not have to spare
+                once the hero is gone. The featured switcher in the work section fades and rises the next project, and
+                swaps it without motion when a reader asks for less.
               </p>
             </div>
           </div>
@@ -139,7 +150,7 @@ export default function Motion() {
         <section className="mt-16 border-t border-line pt-10">
           <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">Reduced motion and slow devices</h2>
+              <h2 className="display text-xl leading-tight md:text-2xl">Reduced motion and slow devices</h2>
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-muted md:col-span-8">
               <p>
@@ -150,13 +161,20 @@ export default function Motion() {
               </p>
               <p>
                 Data Saver, a very slow connection and a phone reporting little memory get the same still version. The
-                marquee stops answering the scroll, the portrait stops drifting and the hero holds still.
+                marquee stops answering the scroll, the portrait stops drifting, and the starfield and the ring hold
+                still.
               </p>
               <p>
                 Either version can be forced with a link, so the still version can be looked at on a desktop and the
-                moving one on a phone: <Link href="/?motion=lite" className="link-underline text-ink">?motion=lite</Link>{' '}
-                keeps the hero still, <Link href="/?motion=full" className="link-underline text-ink">?motion=full</Link>{' '}
-                leaves it turning. Reduced motion wins over both. The plate paints first either way, and the scene
+                moving one on a phone:{' '}
+                <Link href="/?motion=lite" className="link-underline text-ink">
+                  ?motion=lite
+                </Link>{' '}
+                keeps the hero and the starfield still,{' '}
+                <Link href="/?motion=full" className="link-underline text-ink">
+                  ?motion=full
+                </Link>{' '}
+                leaves them moving. Reduced motion wins over both. The plate paints first either way, and the scene
                 replaces it only after the page has loaded, when the browser is idle and only where WebGL exists.
               </p>
               <p>
@@ -171,30 +189,32 @@ export default function Motion() {
         <section className="mt-16 border-t border-line pt-10">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">Measured numbers</h2>
+              <h2 className="display text-xl leading-tight md:text-2xl">Measured numbers</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 Gzipped JavaScript at first load, taken from the production build.
               </p>
             </div>
             <div className="md:col-span-8">
-              <table className="w-full border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-line text-left">
-                    <th className="label py-3 pr-4 text-muted">Measure</th>
-                    <th className="label py-3 pr-4 text-muted">Before</th>
-                    <th className="label py-3 text-muted">Now</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {numbers.map(([label, before, now]) => (
-                    <tr key={label} className="border-b border-line/60">
-                      <td className="py-3 pr-4 text-ink">{label}</td>
-                      <td className="py-3 pr-4 font-mono text-xs text-muted">{before}</td>
-                      <td className="py-3 font-mono text-xs text-ink">{now}</td>
+              <div className="glass overflow-x-auto rounded-2xl px-5 md:px-6">
+                <table className="w-full border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-left">
+                      <th className="label py-4 pr-4 text-muted">Measure</th>
+                      <th className="label py-4 pr-4 text-muted">Before</th>
+                      <th className="label py-4 text-muted">Now</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {numbers.map(([label, before, now]) => (
+                      <tr key={label} className="border-b border-line/60">
+                        <td className="py-3 pr-4 text-ink">{label}</td>
+                        <td className="py-3 pr-4 font-mono text-xs text-muted">{before}</td>
+                        <td className="py-3 font-mono text-xs text-beam">{now}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <p className="mt-4 text-xs leading-relaxed text-muted">
                 The scene painted about 100 draw calls per 800 ms while the hero was on screen, and none after it
                 scrolled past.
@@ -206,7 +226,7 @@ export default function Motion() {
         <section className="mt-16 border-t border-line pt-10">
           <div className="grid gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h2 className="font-display text-2xl leading-snug text-ink">Fallbacks</h2>
+              <h2 className="display text-xl leading-tight md:text-2xl">Fallbacks</h2>
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-muted md:col-span-8">
               <p>
@@ -225,19 +245,13 @@ export default function Motion() {
         <section className="mt-16 flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="label text-muted">Next</p>
-            <p className="mt-2 font-display text-xl text-ink">See the work.</p>
+            <p className="display mt-2 text-xl">See the work.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link
-              href="/work"
-              className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-white"
-            >
+            <Link href="/work" className="btn btn-primary">
               Case studies
             </Link>
-            <Link
-              href="/#contact"
-              className="label inline-flex items-center rounded-full border border-line px-6 py-3 text-muted hover:text-ink"
-            >
+            <Link href="/#contact" className="btn btn-line">
               Get in touch
             </Link>
           </div>
