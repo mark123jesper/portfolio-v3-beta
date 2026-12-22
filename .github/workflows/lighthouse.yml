@@ -14,8 +14,8 @@ jobs:
         uses: treosh/lighthouse-ci-action@v11
         with:
           urls: |
-            https://whitecatdev.vercel.app/
-            https://whitecatdev.vercel.app/work
-            https://whitecatdev.vercel.app/work/food-trip
+            https://www.whitecatdev.ca/
+            https://www.whitecatdev.ca/work
+            https://www.whitecatdev.ca/work/food-trip
           configPath: ./.github/lighthouse-config.json
           temporaryPublicStorage: true

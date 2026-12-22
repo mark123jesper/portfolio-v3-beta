@@ -134,7 +134,7 @@ names are not content-hashed, so a replaced screenshot must be able to reach vis
    the HTML verification file it gives you into `public/` (it is served from the site root).
 2. Verify the site in [Bing Webmaster Tools](https://www.bing.com/webmasters), which can import the Search Console
    property.
-3. Submit `https://whitecatdev.vercel.app/sitemap.xml` in both. `public/robots.txt` already points at it.
+3. Submit `https://www.whitecatdev.ca/sitemap.xml` in both. `public/robots.txt` already points at it.
 
 After a deploy, `npm run indexnow` reads the live sitemap and submits every URL to IndexNow (Bing, Yandex, Seznam)
 using the key file in `public/`. `npm run indexnow -- --dry` prints the list without sending.
