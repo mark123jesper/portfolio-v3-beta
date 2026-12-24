@@ -40,6 +40,124 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'inkroll',
+    updated: '2026-12-24',
+    title: 'Inkroll',
+    kicker: 'Product build',
+    year: '2026',
+    role: 'Design, front-end and source pipeline',
+    summary:
+      'A mobile-first manhwa, manga and manhua reader that treats three sources as one library: MangaDex for the catalogue and chapters, MangaRead for backup chapters and series copies, and Mangapill to fill the English chapter numbers still missing. The reader is a long strip that remembers your display and quality choices, and every image is proxied so source URLs never reach the browser.',
+    useCases: [
+      'Reading a series in one vertical strip without missing chapters',
+      'Opening a title whose MangaDex chapters are external or missing',
+      'Switching between data saver and high quality on a phone',
+    ],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'MangaDex API', 'MangaRead', 'Mangapill'],
+    live: 'https://inkroll.whitecatdev.ca',
+    liveLabel: 'inkroll.whitecatdev.ca',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
+    cover: { src: '/projects/inkroll.jpg', alt: 'The Inkroll home page with the search box and the most-followed pick' },
+    outcome:
+      'Live at inkroll.whitecatdev.ca, with three source shelves, 416 pages of MangaDex browse and merged chapter lists that survive a missing backup source. A title whose MangaDex entries are external or absent, like Solo Leveling or Tower of God, still opens with readable chapters in the same reader, and the old inkroll-reader hostnames redirect here.',
+    hindsight:
+      'I would make the chapter-merge rules a single typed module before wiring the reader. Which source wins, how 10.1 and 10.2 cover chapter 10, and when Mangapill may touch a range are the questions every bug came back to, and they currently sit across three parsers. I would also give the three sources one shared client shape for timeouts, rate limits and failure states, so a slow backup is visibly skipped instead of quietly stretching a title page.',
+    sections: [
+      {
+        title: 'Three sources, one chapter list',
+        body:
+          'MangaDex is the primary source for catalogue data and chapter images, and its readable chapters always win. MangaRead is searched by the MangaDex title, localized titles and alt titles, but a match must be exact after normalizing the title, slug or alt title, and adult genres are rejected. Its chapters are added only where MangaDex has no readable chapter for that number; external-only entries are replaced when a backup exists. Mangapill is used last, only for whole English chapter numbers still missing inside a range where MangaRead already supplied a fallback. Backup and gap chapters keep their source labels and open in the same reader.',
+      },
+      {
+        title: 'A safety gate before any list',
+        body:
+          'Every browse query, home feed, title page and at-home request sends one rating allowlist: safe, suggestive and erotica. Parsed titles outside that set are dropped rather than filtered at render time, so they cannot leak in through a search result or a stale page. MangaRead and Mangapill chapters are only attached to a title that has already passed the gate. It is the kind of rule that is easy to state and hard to keep honest everywhere, so it lives in the client layer instead of in each screen.',
+      },
+      {
+        title: 'Images stay behind the proxy',
+        body:
+          'Covers and chapter pages are served through Inkroll’s own image routes, never hotlinked. MangaDex covers go through `/api/cover/[id]`, MangaRead series covers through `/api/mangaread-cover/[slug]`, and pages through `/api/image/[chapterId]/[page]`, which chooses between the MangaDex at-home flow, the MangaRead backup and Mangapill gap pages. Source image URLs stay on the server, and the MangaRead and Mangapill parsers restrict pages to their own hosts. Image routes are cached at the CDN for a week and in the browser for a day, and Inkroll rehosts nothing.',
+      },
+      {
+        title: 'A reader built for a phone',
+        body:
+          'The reader opens as a vertical long strip, with a page-by-page option that fits each page to the screen width so tall webtoon pages stay readable. Arrow keys turn pages and move to the previous or next chapter at the ends, while Up, Down, PageUp, PageDown and Space scroll a tall page. A chapter drawer lists every readable chapter in the current language, grouped by scanlation group, and the header rule tracks progress through the chapter. Display mode and Data saver or High quality are saved in localStorage, and a failed page shows a retry instead of a blank gap.',
+      },
+      {
+        title: 'Staying inside the source limits',
+        body:
+          'MangaDex requests pass through a shared limiter at about 4.5 requests per second with a descriptive User-Agent; MangaRead and Mangapill get their own slower limiters and long caches. At-home URLs are cached for four minutes with in-flight request deduplication, so a page turn does not ask twice. A MangaRead or Mangapill outage only removes the backup chapters; the MangaDex page and reader keep working. Browse stops at 416 pages because MangaDex caps offset plus limit at 10,000 results, and a title page shows the newest 200 MangaDex entries behind a Show more control.',
+      },
+    ],
+    shots: [
+      {
+        src: '/case/inkroll-title.jpg',
+        alt: 'The Inkroll title page for Solo Leveling with cover, metadata, Start reading and synopsis',
+        caption:
+          'A title page merges what MangaDex knows with readable backup chapters. Solo Leveling lists external releases on MangaDex, so Inkroll draws its readable chapters from MangaRead and keeps the same layout as a fully hosted title.',
+      },
+    ],
+  },
+  {
+    slug: 'looking-glass',
+    updated: '2026-12-24',
+    title: 'Looking Glass',
+    kicker: 'Product build',
+    year: '2026',
+    role: 'Design, front-end and data pipeline',
+    summary:
+      'A streaming catalogue for films, series and anime built around three stores: a baked catalogue for instant starts, a Turso/libSQL cache for title detail and search, and TMDB for anything new. The watch page puts ten sources behind one player, keeps your place in localStorage and resumes where you stopped, with no account to make.',
+    useCases: [
+      'Browsing new films, series and anime from one catalogue',
+      'Picking up a film or episode where you left off',
+      'Trying another player source when one is slow or blocked',
+    ],
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'Turso (libSQL)', 'TMDB', 'AniList'],
+    live: 'https://lookingglass.whitecatdev.ca',
+    liveLabel: 'lookingglass.whitecatdev.ca',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
+    cover: { src: '/projects/looking-glass.jpg', alt: 'The Looking Glass home page with the featured hero carousel' },
+    outcome:
+      'Live at lookingglass.whitecatdev.ca, with the home hero, shelves, search and title pages rendering from the baked catalogue even when TMDB is slow or the Turso credentials are absent. The player falls back to the next source once if Anthra stays silent for fourteen seconds, and progress carries across visits without an account. The old looking-glass-stream hostnames redirect here.',
+    hindsight:
+      'The provider table is the part I would split first. Each source has its own event shape, resume parameter and sandbox tolerance, and keeping those in one place is what makes a new source safe, but it also makes that file where every playback bug lands. I would write a small adapter contract and test each provider’s messages separately. I would also bake original names into the local catalogue from the start, so a title page does not need one TMDB round-trip to fill in a field the cache should already have.',
+    sections: [
+      {
+        title: 'A baked catalogue with a live fallback',
+        body:
+          '`data/catalog.json` is built ahead of time from TMDB and AniList, so the home page, shelves and search have something real to show before any network call. A title is read local first, then from the Turso cache, then live from TMDB. Baked titles with a TMDB id still get the live detail so cast and country can link out, an anime that turns out to be a film tries the other TMDB route before giving up, and a missing database never breaks a page: cache reads and writes simply fail soft.',
+      },
+      {
+        title: 'Search that survives original titles',
+        body:
+          'Search runs two queries in parallel: a Turso full-text search over prefix-matched tokens, and a live TMDB search. Results are merged by kind and TMDB id, and when the index row has no artwork or year, the TMDB copy fills it in. The index stores original-language names, so a search for a title like Solo Leveling can match under its Japanese name, and the merged list brings the English title back. Without Turso the page still answers from TMDB and the baked catalogue, with fewer results.',
+      },
+      {
+        title: 'Ten sources behind one player',
+        body:
+          '`lib/embed.ts` is a provider table, not a pile of if-statements. Anthra is the default, with VidLink, VidFast, Vidy, VidRift, VidSrc, Flicky, VidRock, Vidly and VidBolt as alternatives. Each entry owns its URL shape, which resume parameter it accepts (`t`, `startAt` or `progress`), whether it reports progress, and whether it tolerates a sandbox. The player uses the site’s glass-blue accent across sources that accept a colour, and every film and series route is built from TMDB ids while anime falls back to AniList ids when needed.',
+      },
+      {
+        title: 'Progress that resumes without an account',
+        body:
+          'The watch page listens for player messages, but only from a known provider origin and only after matching the event shape that provider uses: Anthra has its own versioned protocol, while VidLink, VidFast, Vidy and Vidly send wrapped or bare player events. Player-supplied resume values are ignored in favour of Looking Glass’s own saved position. Progress is written to localStorage after five seconds of movement, capped at forty entries, cleared when an episode ends, and resumed only when it is past fifteen seconds and before ninety-eight percent. Lights out dims the page around the player and Escape brings it back.',
+      },
+      {
+        title: 'A fallback, and a home that gets out of the way',
+        body:
+          'If Anthra stays silent for fourteen seconds, the page moves to the next source once, recording the attempt in sessionStorage so it cannot loop. Chrome that refuses a sandbox runs without one; sources that accept it get a frame without allow-popups or top navigation, so an ad script cannot open a tab or move the page. Upstairs, the hero holds each slide for nine seconds, stops entirely when off screen or when reduced motion is requested, pauses on hover or focus, and preloads the next backdrop at 1280px. A service worker registers after first paint for the offline page and install prompt.',
+      },
+    ],
+    shots: [
+      {
+        src: '/case/looking-glass-title.jpg',
+        alt: 'The Looking Glass title page for Avengers: Doomsday with backdrop, poster, metadata, cast and Play film',
+        caption:
+          'A title page puts the backdrop, logo, match score, cast and country in one column over the artwork, and gives the player the same TMDB id it already has.',
+      },
+    ],
+  },
+  {
     slug: 'living-in-bible',
     updated: '2026-12-13',
     title: 'LIB: Living in Bible',

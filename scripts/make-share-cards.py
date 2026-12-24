@@ -51,7 +51,7 @@ HEADLINE_LINES = [
     [('CANADA.', INK)],
 ]
 
-STATS = [('IN SOFTWARE', '2 YRS'), ('PROJECTS SHIPPED', '21')]
+STATS = [('IN SOFTWARE', '2 YRS'), ('PROJECTS SHIPPED', '23')]
 
 RIM_STOPS = [
     (0.0, (111, 180, 255)),

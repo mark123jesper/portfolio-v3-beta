@@ -6,7 +6,7 @@ export const site = {
   email: 'whitecat123dev@gmail.com',
   url: 'https://www.whitecatdev.ca',
   /** ISO date of the site's last change — maintained by `npm run lastmod`. */
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   description:
     'Mark Jesper Pillerva is a front-end developer in Ontario, Canada. He builds React, Next.js and Tailwind interfaces.',
 }
@@ -20,7 +20,7 @@ export const socials = [
 
 export const stats = [
   { value: '2 yrs', label: 'in software' },
-  { value: '21', label: 'projects shipped' },
+  { value: '23', label: 'projects shipped' },
   { value: '5', label: 'roles so far' },
 ]
 
@@ -117,6 +117,36 @@ export type ClientProject = {
 }
 
 export const featuredProjects: Project[] = [
+  {
+    title: 'Inkroll',
+    year: '2026',
+    description:
+      'A mobile-first manhwa, manga and manhua reader: MangaDex as the primary source, MangaRead and Mangapill filling the chapter gaps, and a long-strip reader that remembers how you read.',
+    useCases: [
+      'Reading a series in one vertical strip without missing chapters',
+      'Opening a title whose MangaDex chapters are external or missing',
+      'Switching between data saver and high quality on a phone',
+    ],
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    image: '/projects/inkroll.jpg',
+    live: 'https://inkroll.whitecatdev.ca',
+    caseStudy: '/work/inkroll',
+  },
+  {
+    title: 'Looking Glass',
+    year: '2026',
+    description:
+      'A streaming catalogue for films, series and anime: a cinematic home, a Turso-backed search index, and a player that switches sources, remembers your place and needs no account.',
+    useCases: [
+      'Browsing new films, series and anime from one catalogue',
+      'Picking up a film or episode where you left off',
+      'Trying another player source when one is slow or blocked',
+    ],
+    tags: ['Next.js', 'React', 'TypeScript', 'Turso'],
+    image: '/projects/looking-glass.jpg',
+    live: 'https://lookingglass.whitecatdev.ca',
+    caseStudy: '/work/looking-glass',
+  },
   {
     title: 'LIB: Living in Bible',
     year: '2026',
