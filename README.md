@@ -107,7 +107,8 @@ plus `check:content`, so a date or a missing image cannot reach a commit.
 `.github/workflows/checks.yml` runs on every push to `main` and every pull request: install, `lint`, `check:content`,
 `lastmod:check` and `next build`. The git hook catches mistakes locally; this is the copy that catches them on a machine
 where the hook was never installed or was skipped with `--no-verify`. It checks out the full history because the sitemap
-dates are blamed out of git.
+dates are blamed out of git. `.github/workflows/deploy-cloudflare.yml` deploys the built `out/` folder to Cloudflare
+Pages after a push to `main` when the Cloudflare secrets are set.
 
 ## Résumé
 
@@ -159,7 +160,18 @@ Cloudflare Pages project settings:
 - Environment variables: none are required. Cloudflare's build image defaults to Node.js 22; set `NODE_VERSION=22`
 only if that default changes. Do not set `NODE_VERSION` to 26.x: Next.js 13.4 is not supported on it.
 
-There is no server at runtime: `/sitemap.xml` is a static file generated at build time, and the security headers move
-from `next.config.js` to `public/_headers`. Redirects, if ever needed, go in `public/_redirects`.
+There is no server at runtime: `/sitemap.xml` is a static file generated at build time, and the security headers live
+in `public/_headers`. Redirects, if ever needed, go in `public/_redirects`. `_headers` and `_redirects` are excluded
+from the service worker precache in `next.config.js` because Cloudflare consumes them instead of serving them.
 
-After the first deploy, `npm run indexnow` reads the live sitemap and submits the URLs.
+The live project is `whitecat-portfolio` on Cloudflare Pages (direct upload), served at `www.whitecatdev.ca`. The apex
+`whitecatdev.ca` redirects to `www` with a Cloudflare Redirect Rule. `.github/workflows/deploy-cloudflare.yml` builds
+and deploys on every push to `main` once `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are added to the GitHub
+repository secrets; without them the deploy job skips. To deploy from a local build instead:
+
+```bash
+npm run build
+npx wrangler pages deploy out --project-name=whitecat-portfolio --branch=main
+```
+
+After a deploy, `npm run indexnow` reads the live sitemap and submits the URLs.

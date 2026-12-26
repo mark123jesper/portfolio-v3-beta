@@ -1,0 +1,48 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Runs only after the two repository secrets are added in
+      # Settings -> Secrets and variables -> Actions.
+      - name: Check secrets
+        id: secrets
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ok == 'true'
+        with:
+          node-version: 22
+
+      # package-lock.json is gitignored, so install resolves the ranges.
+      - name: Install
+        if: steps.secrets.outputs.ok == 'true'
+        run: npm install --no-audit --no-fund
+
+      - name: Build
+        if: steps.secrets.outputs.ok == 'true'
+        run: npm run build
+
+      - name: Deploy
+        if: steps.secrets.outputs.ok == 'true'
+        run: npx --yes wrangler@latest pages deploy out --project-name=whitecat-portfolio --branch=main
+
+      - name: Missing secrets
+        if: steps.secrets.outputs.ok != 'true'
+        run: echo "::notice::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the repository secrets to enable deploys."
