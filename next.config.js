@@ -6,7 +6,17 @@ const withPWA = require('next-pwa')({
   // The service worker precached every screenshot in public/ (129 files, most
   // of the site's bytes) on the first visit. Hashed assets still get precached;
   // pictures load from the HTTP cache, where they belong.
-  publicExcludes: ['!**/*.jpg', '!**/*.jpeg', '!**/*.png', '!**/*.webp', '!**/*.avif'],
+  // _headers and _redirects are Cloudflare Pages config, not served assets; precaching
+  // them makes the service worker install fail with a 404.
+  publicExcludes: [
+    '!**/*.jpg',
+    '!**/*.jpeg',
+    '!**/*.png',
+    '!**/*.webp',
+    '!**/*.avif',
+    '!_headers',
+    '!_redirects',
+  ],
   cleanupOutdatedCaches: true,
 })
 
