@@ -33,7 +33,6 @@ const SITE_FILES = [
   'components/SmoothScroll.tsx',
   'components/ProfilePlate.tsx',
   'components/CaseLink.tsx',
-  'components/FieldMotion.tsx',
   'lib/capability.ts',
   'lib/view-transition.ts',
   'pages/motion.tsx',

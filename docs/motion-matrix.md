@@ -63,6 +63,5 @@ reduced motion turned on for the second pass.
 - The case-study image settle and the shared-element transition are
   Chromium/Safari-only today. That is deliberate: both are decoration, and both
   have a working fallback.
-- Frame pacing has not been measured on real mid-range hardware. The sampled
-  `motion-slow` event in Vercel Web Analytics is how that evidence is meant to
-  arrive; check it before tuning durations again.
+- Frame pacing has not been measured on real mid-range hardware. Measure it on
+  a real device before tuning durations again.

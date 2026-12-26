@@ -2,11 +2,9 @@ import type { AppProps } from 'next/app'
 import dynamic from 'next/dynamic'
 import { Rubik, Space_Grotesk } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
-import { Analytics } from '@vercel/analytics/react'
 
 import '@/styles/globals.css'
 import DevFrameProbe from '@/components/DevFrameProbe'
-import FieldMotion from '@/components/FieldMotion'
 import PageTransition from '@/components/PageTransition'
 import Starfield from '@/components/Starfield'
 
@@ -31,8 +29,6 @@ export default function App({ Component, pageProps }: AppProps) {
           <PageTransition>
             <Component {...pageProps} />
           </PageTransition>
-          <Analytics />
-          <FieldMotion />
           {process.env.NODE_ENV === 'development' && <DevFrameProbe />}
         </div>
       </div>

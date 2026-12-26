@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.whitecatdev.ca/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.whitecatdev.ca/resume</loc><lastmod>2026-12-26</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.whitecatdev.ca/motion</loc><lastmod>2026-12-26</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/inkroll</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/looking-glass</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/living-in-bible</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/food-trip</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/everly-wedding-planner</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/safety-sparkle</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/white-cat-v2</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/escuela-de-sto-rosario</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/mern-memories</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/digilife-magazine</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/dot-logix</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/chainlink</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/react-meetups</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.whitecatdev.ca/work/mark-bit</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+</urlset>

@@ -1,0 +1,18 @@
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self' data:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; manifest-src 'self'
+
+# Variant filenames are not content-hashed, so a day of caching is the honest
+# maximum: replacing a screenshot must not stick for a year.
+/case/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/projects/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The service worker must be checked again on each visit so a new build is seen.
+/sw.js
+  Cache-Control: no-cache

@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "sitemap": "node scripts/make-sitemap.mjs",
+    "prebuild": "node scripts/make-sitemap.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -22,7 +24,6 @@
     "@types/react": "18.2.20",
     "@types/react-dom": "18.2.7",
     "@types/three": "0.160.0",
-    "@vercel/analytics": "^2.0.1",
     "autoprefixer": "10.4.15",
     "eslint": "8.47.0",
     "eslint-config-next": "13.4.19",
@@ -40,6 +41,6 @@
     "typescript": "5.1.6"
   },
   "engines": {
-    "node": "26.x"
+    "node": ">=20"
   }
 }

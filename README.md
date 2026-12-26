@@ -12,7 +12,7 @@ résumé at `/resume`.
 - Next.js (pages router) + TypeScript
 - Tailwind CSS with CSS-variable colour tokens for light/dark themes
 - next-themes, Framer Motion, GSAP + ScrollTrigger, Lenis, next/font (Space Grotesk + Rubik)
-- Vercel Analytics
+- Cloudflare Pages (static export to `out/`)
 
 ## Development
 
@@ -59,7 +59,8 @@ npm run indexnow     # ping Bing/Yandex after a deploy (see below)
 - `pages/work/index.tsx` — index of every case study
 - `pages/work/[slug].tsx` — case-study template, generated from `lib/case-studies.ts` at build time
 - `pages/resume.tsx` — printable résumé built from the same `lib/site.ts` profile data
-- `pages/sitemap.xml.tsx` — sitemap with a `lastmod` per URL
+- `public/sitemap.xml` — sitemap with a `lastmod` per URL, written by `scripts/make-sitemap.mjs` before every build
+- `public/_headers` — Cloudflare Pages response headers: security headers, CSP and image cache rules
 - `public/projects/` — project screenshots (1280×800, Food Trip 1440×900)
 - `public/case/` — case-study section captures
 - `public/og/` — one 1200×630 share card per case study, built by `npm run cards`: near-black canvas, eclipse ring,
@@ -122,10 +123,12 @@ screenshots are most of the site's bytes, and a first visit should not download 
 network-first, so a returning visitor sees the current build; the cache is only a fallback when the network fails.
 `cleanupOutdatedCaches` drops the previous build's assets, and the worker is disabled in `next dev`.
 
-`next.config.js` also sends `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`,
-`Permissions-Policy` and a Content Security Policy (allowing the Vercel Analytics script and Next's inline bootstrap).
+`public/_headers` also sends `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`,
+`Permissions-Policy` and a Content Security Policy (allowing Next's inline bootstrap and styles, and the Cloudflare Web
+Analytics beacon if it is turned on in the Pages project).
 Images under `public/case` and `public/projects` are cached for a day with a week of `stale-while-revalidate`: their
-names are not content-hashed, so a replaced screenshot must be able to reach visitors. There is deliberately no
+names are not content-hashed, so a replaced screenshot must be able to reach visitors. `/sw.js` is served with
+`no-cache`, so a returning visitor picks up the new service worker. There is deliberately no
 `frame-ancestors`/`X-Frame-Options`, because the design is previewed in an iframe on another origin.
 
 ## Search engines
@@ -140,4 +143,23 @@ After a deploy, `npm run indexnow` reads the live sitemap and submits every URL 
 using the key file in `public/`. `npm run indexnow -- --dry` prints the list without sending.
 
 Lighthouse runs weekly against production from `.github/workflows/lighthouse.yml`; accessibility and SEO below 0.9 fail
-the run. Vercel Analytics is mounted in `pages/_app.tsx` and reports once the project has it enabled in the dashboard.
+the run.
+
+## Deploy (Cloudflare Pages)
+
+The site is a static export (`output: 'export'` in `next.config.js`): `npm run build` writes the whole site to `out/`,
+including `public/_headers` and the generated `public/sitemap.xml`.
+
+Cloudflare Pages project settings:
+
+- Framework preset: Next.js (Static HTML Export), or none
+- Build command: `npm run build`
+- Build output directory: `out`
+- Production branch: `main`
+- Environment variables: none are required. Cloudflare's build image defaults to Node.js 22; set `NODE_VERSION=22`
+only if that default changes. Do not set `NODE_VERSION` to 26.x: Next.js 13.4 is not supported on it.
+
+There is no server at runtime: `/sitemap.xml` is a static file generated at build time, and the security headers move
+from `next.config.js` to `public/_headers`. Redirects, if ever needed, go in `public/_redirects`.
+
+After the first deploy, `npm run indexnow` reads the live sitemap and submits the URLs.
