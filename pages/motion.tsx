@@ -33,7 +33,7 @@ const graph = {
   author: { '@type': 'Person', name: site.name, url: site.url },
   url: `${site.url}/motion`,
   about: ['scroll animation', 'accessible motion', 'web performance'],
-  isPartOf: { '@type': 'WebSite', url: site.url, name: `${site.brand}: ${site.name}` },
+  isPartOf: { '@type': 'WebSite', url: site.url, name: site.siteName },
 }
 
 export default function Motion() {

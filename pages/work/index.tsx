@@ -33,7 +33,7 @@ const graph = {
       name: `Case studies — ${site.name}`,
       url: `${site.url}/work`,
       description: 'Long-form write-ups of the projects Mark Jesper Pillerva has designed and built.',
-      isPartOf: { '@type': 'WebSite', url: site.url, name: `${site.brand} — ${site.name}` },
+      isPartOf: { '@type': 'WebSite', url: site.url, name: site.siteName },
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: caseStudies.length,

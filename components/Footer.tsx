@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="flex flex-col gap-3">
           <Wordmark />
           <p className="text-xs uppercase tracking-[0.18em] text-muted">
-            © {new Date().getFullYear()} {site.name} · {site.brand}
+            © {new Date().getFullYear()} {site.name} · {site.siteName}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-6 text-xs text-muted">

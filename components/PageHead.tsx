@@ -39,18 +39,23 @@ const PageHead = ({
         content="Mark Jesper Pillerva, White Cat Dev, front-end developer, React developer, Next.js, Tailwind CSS, portfolio, Ontario"
       />
       <meta name="creator" content={site.name} />
+      <meta name="application-name" content={site.siteName} />
       <meta key="theme-color-light" name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)" />
       <meta key="theme-color-dark" name="theme-color" content="#05070c" media="(prefers-color-scheme: dark)" />
 
-      <link rel="icon" href="/favicon.ico" sizes="any" />
+      {/* Google Search looks for a square icon larger than 48px; the PNGs cover 48, 96 and 192. */}
+      <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+      <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+      <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
       <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+      <link rel="icon" href="/favicon.ico" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
       <link rel="manifest" href="/manifest.json" />
       <link rel="canonical" href={pageUrl} />
 
       <meta property="og:type" content={type} />
-      <meta property="og:site_name" content={`${site.name} — ${site.brand}`} />
+      <meta property="og:site_name" content={site.siteName} />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={pageDescription} />
       <meta property="og:url" content={pageUrl} />

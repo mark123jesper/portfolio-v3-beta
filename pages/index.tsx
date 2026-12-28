@@ -35,8 +35,9 @@ const graph = {
     {
       '@type': 'WebSite',
       '@id': `${site.url}/#website`,
-      url: site.url,
-      name: `${site.brand} — ${site.name}`,
+      url: `${site.url}/`,
+      name: site.siteName,
+      alternateName: [site.brand, site.url.replace(/^https?:\/\/(?:www\.)?/, '')],
       description: site.description,
       inLanguage: 'en-CA',
       publisher: { '@id': `${site.url}/#person` },

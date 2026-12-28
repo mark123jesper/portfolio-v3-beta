@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.whitecatdev.ca/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.whitecatdev.ca/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.whitecatdev.ca/work</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.whitecatdev.ca/resume</loc><lastmod>2026-12-26</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.whitecatdev.ca/motion</loc><lastmod>2026-12-26</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.whitecatdev.ca/resume</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.whitecatdev.ca/motion</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.whitecatdev.ca/work/inkroll</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.whitecatdev.ca/work/looking-glass</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.whitecatdev.ca/work/living-in-bible</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>

@@ -47,7 +47,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
         genre: study.kicker,
         keywords: study.stack.join(', '),
         author: { '@id': personId, '@type': 'Person', name: site.name, url: site.url },
-        isPartOf: { '@type': 'WebSite', url: site.url, name: `${site.brand} — ${site.name}` },
+        isPartOf: { '@type': 'WebSite', url: site.url, name: site.siteName },
         ...(study.live ? { sameAs: [study.live] } : {}),
       },
       {

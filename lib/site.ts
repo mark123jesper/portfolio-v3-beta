@@ -1,12 +1,14 @@
 export const site = {
   name: 'Mark Jesper Pillerva',
   brand: 'White Cat Dev',
+  /** The name Google Search shows for the whole site. */
+  siteName: 'White Cat Developer',
   role: 'Front-end developer',
   location: 'Ontario, Canada',
   email: 'whitecat123dev@gmail.com',
   url: 'https://www.whitecatdev.ca',
   /** ISO date of the site's last change — maintained by `npm run lastmod`. */
-  updated: '2026-12-26',
+  updated: '2026-12-28',
   description:
     'Mark Jesper Pillerva is a front-end developer in Ontario, Canada. He builds React, Next.js and Tailwind interfaces.',
 }
@@ -40,7 +42,7 @@ export const facts = [
   { label: 'Focus', value: 'Front-end, design systems, motion' },
   { label: 'Education', value: 'B.S. Electrical Engineering, TUP' },
   { label: 'Training', value: 'Software Engineering, KodeGo PH' },
-  { label: 'Studio', value: 'White Cat Dev' },
+  { label: 'Studio', value: site.siteName },
 ]
 
 export const skillGroups = [

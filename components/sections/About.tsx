@@ -27,7 +27,7 @@ export default function About() {
                 Since then I have built web applications with React. Two years at{' '}
                 <span className="text-ink">Fligno Software Philippines</span> took me through fintech products used by
                 merchants, alongside personal and bootcamp projects. I live in {site.location} and work under the{' '}
-                {site.brand} name.
+                {site.siteName} name.
               </p>
             </div>
           </Reveal>
