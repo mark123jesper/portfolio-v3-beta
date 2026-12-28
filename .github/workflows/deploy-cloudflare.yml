@@ -43,6 +43,12 @@ jobs:
         if: steps.secrets.outputs.ok == 'true'
         run: npx --yes wrangler@latest pages deploy out --project-name=whitecat-portfolio --branch=main
 
+      # Runs only when the deploy step succeeded. Tells Bing, Yandex and
+      # Seznam about every URL in the live sitemap.
+      - name: IndexNow
+        if: steps.secrets.outputs.ok == 'true'
+        run: npm run indexnow
+
       - name: Missing secrets
         if: steps.secrets.outputs.ok != 'true'
         run: echo "::notice::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the repository secrets to enable deploys."
