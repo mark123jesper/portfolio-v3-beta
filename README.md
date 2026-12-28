@@ -143,6 +143,9 @@ names are not content-hashed, so a replaced screenshot must be able to reach vis
 After a deploy, `npm run indexnow` reads the live sitemap and submits every URL to IndexNow (Bing, Yandex, Seznam)
 using the key file in `public/`. `npm run indexnow -- --dry` prints the list without sending.
 
+Keep Cloudflare Bot Fight Mode off for the `whitecatdev.ca` zone. When it is on, Cloudflare answers Googlebot and
+Bingbot with a 403 challenge, so they cannot read the pages, `robots.txt` or `sitemap.xml`.
+
 Lighthouse runs weekly against production from `.github/workflows/lighthouse.yml`; accessibility and SEO below 0.9 fail
 the run.
 
