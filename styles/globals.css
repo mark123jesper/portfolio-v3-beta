@@ -14,7 +14,8 @@
     --accent: 146 88 10;
     --on-accent: 255 252 246;
     --beam: 24 94 208;
-    --void: 11 15 24;
+    /* Daylight disc: deep navy instead of near-black, so it sits on ivory without cutting through it */
+    --void: 30 42 60;
     --line: 11 17 29;
     --line-alpha: 0.16;
     /* Ring art: the same eclipse, lit for daylight */
@@ -301,16 +302,81 @@ html:not(.dark) .starfield-b {
 
 /* Decorative rings on inner pages are drawn at reduced opacity. In daylight
    the dark disc would read as a grey cut-out, so it becomes a pale sky-blue
-   moon behind the same blue-gold rim. The hero keeps its deep void disc. */
+   moon behind the same blue-gold rim. The hero keeps its deep navy disc. */
 html:not(.dark) .hz-decor .hz-disc {
   fill: var(--ring-ice);
 }
 
+/* Daylight hero: on ivory the ring art needs more weight than it does on
+   near-black. The gold and blue are deepened and the arcs, streaks and rim
+   circles are drawn at higher opacity so none of them disappear. */
+html:not(.dark) #top .horizon {
+  --ring-gold: #8f5509;
+  --ring-gold-soft: #c98a2e;
+  --ring-mid: #b57c26;
+  --ring-warm: #6f4208;
+  --ring-blue: #1559b8;
+  --ring-sky: #2a73cc;
+  --ring-ice: #5c99de;
+  --ring-flare-warm: #b3701a;
+  --ring-flare-blue: #2f7bd0;
+}
+
+html:not(.dark) #top .horizon .orbit-b ellipse:nth-child(1) {
+  opacity: 0.75;
+}
+
+html:not(.dark) #top .horizon .orbit-b ellipse:nth-child(2) {
+  opacity: 0.55;
+}
+
+html:not(.dark) #top .horizon .orbit-b ellipse:nth-child(3) {
+  opacity: 0.42;
+}
+
+html:not(.dark) #top .horizon [data-layer='orbits'] .orbit-a g circle:nth-child(1) {
+  opacity: 0.9;
+}
+
+html:not(.dark) #top .horizon [data-layer='orbits'] .orbit-a g circle:nth-child(2) {
+  opacity: 0.85;
+}
+
+html:not(.dark) #top .horizon [data-layer='orbits'] .orbit-a g circle:nth-child(3) {
+  opacity: 0.65;
+}
+
+html:not(.dark) #top .horizon .orbit-c circle[stroke] {
+  opacity: 0.8;
+}
+
+html:not(.dark) #top .horizon .ring-breathe circle:nth-child(1) {
+  opacity: 0.22;
+}
+
+html:not(.dark) #top .horizon .ring-breathe circle:nth-child(2) {
+  opacity: 0.55;
+}
+
+html:not(.dark) #top .horizon .hz-disc + circle + circle {
+  opacity: 0.6;
+}
+
+html:not(.dark) #top .horizon .hz-disc + circle + circle + circle {
+  opacity: 0.4;
+}
+
+html:not(.dark) #top .horizon [data-layer='streaks'] .orbit-a g circle:nth-child(2) {
+  opacity: 0.34;
+}
+
+/* Percentages resolve against the view-box, so the arcs turn around the disc
+   centre (470, 400 in the 800-unit viewBox) at every rendered size. */
 .horizon .orbit-a,
 .horizon .orbit-b,
 .horizon .orbit-c {
   transform-box: view-box;
-  transform-origin: 470px 400px;
+  transform-origin: 58.75% 50%;
 }
 
 .horizon .orbit-a {

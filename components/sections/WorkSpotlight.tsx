@@ -109,7 +109,7 @@ export default function WorkSpotlight({ projects }: { projects: Project[] }) {
   )
 
   return (
-    <div className="glass mt-14 rounded-[2rem] p-5 md:p-8">
+    <>
       {reduce ? (
         body
       ) : (
@@ -158,6 +158,6 @@ export default function WorkSpotlight({ projects }: { projects: Project[] }) {
         </div>
         <p className="label text-muted">Featured work</p>
       </div>
-    </div>
+    </>
   )
 }

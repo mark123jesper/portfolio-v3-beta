@@ -861,14 +861,13 @@ const studies: CaseStudy[] = [
 ]
 
 // Client and commercial work leads every list; the two source-aggregating
-// products sit below it. The next/previous links follow this order.
+// products sit at the very end, below every other study. The next/previous
+// links follow this order.
 const order = [
   'living-in-bible',
   'food-trip',
   'everly-wedding-planner',
   'safety-sparkle',
-  'inkroll',
-  'looking-glass',
   'white-cat-v2',
   'escuela-de-sto-rosario',
   'mern-memories',
@@ -877,6 +876,8 @@ const order = [
   'chainlink',
   'react-meetups',
   'mark-bit',
+  'inkroll',
+  'looking-glass',
 ]
 
 export const caseStudies = [...studies].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))

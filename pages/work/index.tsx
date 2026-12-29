@@ -131,8 +131,8 @@ export default function WorkIndex({ studies }: Props) {
                 </TextReveal>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-muted md:col-span-5 md:justify-self-end">
-                {studies.length} case studies, from a Bible PWA that reads offline to a bootcamp magazine in plain
-                HTML.
+                {studies.length} case studies: product and client builds, school, bootcamp and portfolio projects,
+                from React and Next.js to plain HTML.
               </p>
             </div>
 

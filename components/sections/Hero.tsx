@@ -9,19 +9,19 @@ import { site, stats } from '@/lib/site'
 export default function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden">
-      <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-between pb-10 pt-28 md:pb-12 md:pt-32">
-        <div className="grid flex-1 items-center gap-10 md:grid-cols-12 md:gap-6">
+      <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-between pb-8 pt-24 md:pb-12 md:pt-32">
+        <div className="grid flex-1 items-center gap-4 md:grid-cols-12 md:gap-6">
           <div className="relative z-10 md:col-span-7 lg:col-span-6">
             <HeroHeadline />
 
             <Reveal delay={0.16}>
-              <p className="mt-7 max-w-md text-[15px] leading-relaxed text-muted">
+              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted md:mt-7">
                 I build web interfaces with React, Next.js and Tailwind CSS, from first sketch to deployed build.
               </p>
             </Reveal>
 
             <Reveal delay={0.22}>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-9">
                 <a href="#work" className="btn btn-primary">
                   View selected work
                 </a>
@@ -32,8 +32,8 @@ export default function Hero() {
             </Reveal>
           </div>
 
-          <div className="relative z-0 md:col-span-5 md:col-start-8 lg:col-span-6 lg:col-start-7">
-            <div className="relative mx-auto aspect-square w-[min(92vw,560px)] md:absolute md:right-[-18vw] md:top-1/2 md:w-[min(66vw,900px)] md:max-w-none md:-translate-y-1/2">
+          <div className="relative z-0 -mt-10 md:col-span-5 md:col-start-8 md:mt-0 lg:col-span-6 lg:col-start-7">
+            <div className="relative mx-auto aspect-square w-[min(80vw,560px)] md:absolute md:right-[-18vw] md:top-1/2 md:w-[min(66vw,900px)] md:max-w-none md:-translate-y-1/2">
               <Horizon>
                 <CounterDrift className="relative h-full w-full" distance={22}>
                   <ProfileStage />
@@ -43,7 +43,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative z-10 mt-12 grid gap-8 border-t border-line pt-6 md:grid-cols-12 md:items-end md:gap-6">
+        <div className="relative z-10 mt-6 grid gap-5 border-t border-line pt-5 md:mt-12 md:gap-6 md:items-end md:pt-6">
           <Reveal delay={0.1} className="md:col-span-5">
             <div className="flex flex-wrap items-center gap-6">
               <SocialLinks />
@@ -56,7 +56,7 @@ export default function Hero() {
           <Reveal delay={0.16} className="md:col-span-7">
             <dl className="grid grid-cols-3 gap-2 sm:gap-3 md:ml-auto md:max-w-xl">
               {stats.map((stat) => (
-                <div key={stat.label} className="glass relative overflow-hidden rounded-2xl px-4 py-4">
+                <div key={stat.label} className="glass relative overflow-hidden rounded-2xl px-4 py-3 md:py-4">
                   <dt className="label text-[10px] text-muted">{stat.label}</dt>
                   <dd className="mt-2 font-display text-2xl font-semibold leading-none tracking-tight text-ink sm:text-3xl">
                     {stat.value}

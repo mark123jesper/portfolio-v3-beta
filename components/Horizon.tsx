@@ -3,7 +3,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 
 import { useLiteMotion } from '@/lib/capability'
-import { gsap } from '@/lib/gsap'
 import { SCROLL } from '@/lib/motion'
 
 /**
@@ -92,45 +91,58 @@ export default function Horizon({
     if (!host || still || !parallax) return
 
     const hero = host.closest('section') ?? host
-    const layers = gsap.utils.toArray<SVGGElement>('[data-layer]', host)
+    const layers = Array.from(host.querySelectorAll<SVGGElement>('[data-layer]'))
 
     const native = nativeScrub(host, hero, layers)
     if (native) return native
 
-    const promote = (isActive: boolean) => gsap.set(layers, { willChange: isActive ? 'transform' : 'auto' })
+    // GSAP is fetched only where the browser cannot drive the scrub from the
+    // scroll position itself. Decorative horizons never get here, so inner
+    // pages no longer pay for GSAP in their first load.
+    let cancelled = false
+    let context: { revert: () => void } | null = null
 
-    const context = gsap.context(() => {
-      const timeline = gsap.timeline({
-        // GSAP's own default is half a second; every tween here is one whole
-        // unit of the timeline, so the drift runs the full height of the hero
-        // instead of finishing at its halfway mark.
-        defaults: { ease: 'none', duration: 1 },
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: SCROLL.scrub,
-          invalidateOnRefresh: true,
-          // Promote the layers only while the hero is on screen. Keeping the
-          // full-size SVG groups composited for a whole session costs memory on
-          // a phone long after the hero is gone.
-          onToggle: (self) => promote(self.isActive),
-          onRefresh: (self) => promote(self.isActive),
-        },
-      })
+    void import('@/lib/gsap').then(({ gsap }) => {
+      if (cancelled) return
 
-      layers.forEach((layer, index) => {
-        const { drift, scale } = LAYERS[index]
-        timeline.to(layer, { y: drift, scale, svgOrigin: `${CX} ${CY}` }, 0)
-      })
+      const promote = (isActive: boolean) => gsap.set(layers, { willChange: isActive ? 'transform' : 'auto' })
 
-      // Let the ring fall back as the hero's copy takes over the screen,
-      // starting after the first half of the travel so it is still legible
-      // while the headline is on screen.
-      timeline.to(host, { opacity: 0.4, duration: 0.45 }, 0.55)
-    }, host)
+      context = gsap.context(() => {
+        const timeline = gsap.timeline({
+          // GSAP's own default is half a second; every tween here is one whole
+          // unit of the timeline, so the drift runs the full height of the hero
+          // instead of finishing at its halfway mark.
+          defaults: { ease: 'none', duration: 1 },
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: SCROLL.scrub,
+            invalidateOnRefresh: true,
+            // Promote the layers only while the hero is on screen. Keeping the
+            // full-size SVG groups composited for a whole session costs memory on
+            // a phone long after the hero is gone.
+            onToggle: (self) => promote(self.isActive),
+            onRefresh: (self) => promote(self.isActive),
+          },
+        })
 
-    return () => context.revert()
+        layers.forEach((layer, index) => {
+          const { drift, scale } = LAYERS[index]
+          timeline.to(layer, { y: drift, scale, svgOrigin: `${CX} ${CY}` }, 0)
+        })
+
+        // Let the ring fall back as the hero's copy takes over the screen,
+        // starting after the first half of the travel so it is still legible
+        // while the headline is on screen.
+        timeline.to(host, { opacity: 0.4, duration: 0.45 }, 0.55)
+      }, host)
+    })
+
+    return () => {
+      cancelled = true
+      context?.revert()
+    }
   }, [still, parallax])
 
   return (

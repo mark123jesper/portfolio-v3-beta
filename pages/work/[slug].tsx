@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import dynamic from 'next/dynamic'
 import type { GetStaticPaths, GetStaticProps } from 'next'
 import Link from 'next/link'
 
@@ -6,7 +7,6 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Horizon from '@/components/Horizon'
 import JsonLd from '@/components/JsonLd'
-import Lightbox from '@/components/Lightbox'
 import MediaSettle from '@/components/MediaSettle'
 import PageHead from '@/components/PageHead'
 import TextReveal from '@/components/TextReveal'
@@ -26,6 +26,10 @@ type Props = {
   next: { slug: string; title: string; summary: string }
   previous: { slug: string; title: string }
 }
+
+// The lightbox only exists after a screenshot is opened, so it loads then
+// instead of shipping with the page.
+const Lightbox = dynamic(() => import('@/components/Lightbox'), { ssr: false })
 
 const personId = `${site.url}/#person`
 
