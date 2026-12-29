@@ -107,8 +107,8 @@ plus `check:content`, so a date or a missing image cannot reach a commit.
 `.github/workflows/checks.yml` runs on every push to `main` and every pull request: install, `lint`, `check:content`,
 `lastmod:check` and `next build`. The git hook catches mistakes locally; this is the copy that catches them on a machine
 where the hook was never installed or was skipped with `--no-verify`. It checks out the full history because the sitemap
-dates are blamed out of git. `.github/workflows/deploy-cloudflare.yml` deploys the built `out/` folder to Cloudflare
-Pages after a push to `main` when the Cloudflare secrets are set.
+dates are blamed out of git. Cloudflare Pages builds and deploys every push to `main` through its GitHub connection;
+`.github/workflows/indexnow.yml` waits for that deploy's `Cloudflare Pages` check on the commit and then runs IndexNow.
 
 ## Résumé
 
@@ -141,7 +141,8 @@ names are not content-hashed, so a replaced screenshot must be able to reach vis
 3. Submit `https://www.whitecatdev.ca/sitemap.xml` in both. `public/robots.txt` already points at it.
 
 After a deploy, `npm run indexnow` reads the live sitemap and submits every URL to IndexNow (Bing, Yandex, Seznam)
-using the key file in `public/`. `npm run indexnow -- --dry` prints the list without sending.
+using the key file in `public/`. `.github/workflows/indexnow.yml` runs it after each Cloudflare Pages deploy to `main`.
+`npm run indexnow -- --dry` prints the list without sending.
 
 Google shows the site name from the `WebSite` structured data on the home page (`site.siteName` in `lib/site.ts`) and
 the icon from the largest `rel="icon"` link in `components/PageHead.tsx` (192 px). Both are preferences: Google picks
@@ -171,10 +172,11 @@ There is no server at runtime: `/sitemap.xml` is a static file generated at buil
 in `public/_headers`. Redirects, if ever needed, go in `public/_redirects`. `_headers` and `_redirects` are excluded
 from the service worker precache in `next.config.js` because Cloudflare consumes them instead of serving them.
 
-The live project is `whitecat-portfolio` on Cloudflare Pages (direct upload), served at `www.whitecatdev.ca`. The apex
-`whitecatdev.ca` redirects to `www` with a Cloudflare Redirect Rule. `.github/workflows/deploy-cloudflare.yml` builds
-and deploys on every push to `main` once `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are added to the GitHub
-repository secrets; without them the deploy job skips. To deploy from a local build instead:
+The live project is `whitecat-portfolio` on Cloudflare Pages, connected to this GitHub repository, served at
+`www.whitecatdev.ca`. The apex `whitecatdev.ca` redirects to `www` with a Cloudflare Redirect Rule. Cloudflare builds
+and deploys every push to `main`, and that is the only deploy; GitHub Actions does not run wrangler. No GitHub
+secrets are needed. `.github/workflows/indexnow.yml` runs after the deploy: it waits for the commit's `Cloudflare
+Pages` check to pass, then runs `npm run indexnow`. To deploy from a local build instead:
 
 ```bash
 npm run build

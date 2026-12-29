@@ -1,0 +1,54 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  checks: read
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # Cloudflare Pages builds and deploys every push to main through its
+      # GitHub connection. Wait for that deploy's check on this commit, so
+      # IndexNow runs only once the new build is live.
+      - name: Wait for the Cloudflare Pages deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          deadline=$((SECONDS + 900))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            run=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?check_name=Cloudflare%20Pages&filter=latest&per_page=1" 2>/dev/null || true)
+            status=$(printf '%s' "$run" | jq -r '.check_runs[0].status // "missing"' 2>/dev/null || echo missing)
+            conclusion=$(printf '%s' "$run" | jq -r '.check_runs[0].conclusion // "none"' 2>/dev/null || echo none)
+            echo "Cloudflare Pages: status=$status conclusion=$conclusion"
+            if [ "$status" = "completed" ]; then
+              if [ "$conclusion" = "success" ]; then
+                exit 0
+              fi
+              echo "::error::Cloudflare Pages deploy ended with '$conclusion'."
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "::error::Timed out waiting for the Cloudflare Pages deploy."
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: IndexNow
+        run: npm run indexnow
