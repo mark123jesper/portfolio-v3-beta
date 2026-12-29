@@ -20,9 +20,15 @@ export default function NotFound() {
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
             The link may be out of date, or the page has moved.
           </p>
-          <div className="mt-9">
+          <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/" className="btn btn-primary">
               Back home
+            </Link>
+            <Link href="/#work" className="btn btn-line">
+              Work
+            </Link>
+            <Link href="/#contact" className="btn btn-line">
+              Contact
             </Link>
           </div>
         </div>

@@ -75,7 +75,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
 
       <a
         href="#case-body"
-        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-4 focus:z-50"
+        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-20 focus:z-50"
       >
         Skip to content
       </a>
@@ -198,7 +198,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
             </div>
           </Reveal>
 
-          <section className="shell py-20 md:py-28">
+          <section className="shell py-14 md:py-28">
             <Reveal>
               <SectionLabel>What the build involved</SectionLabel>
             </Reveal>
@@ -206,7 +206,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
             <div className="mt-10 divide-y divide-line border-t border-line">
               {study.sections.map((section) => (
                 <Reveal key={section.title}>
-                  <div className="grid gap-5 py-9 md:grid-cols-12 md:gap-8">
+                  <div className="grid gap-4 py-7 md:grid-cols-12 md:gap-8 md:py-9">
                     <div className="md:col-span-4">
                       <h2 className="display text-lg leading-tight md:text-xl">{section.title}</h2>
                     </div>
@@ -218,7 +218,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
           </section>
 
           <section className="border-y border-line bg-surface/40">
-            <div className="shell py-20 md:py-24">
+            <div className="shell py-14 md:py-24">
               <Reveal>
                 <SectionLabel>What it left behind</SectionLabel>
               </Reveal>
@@ -257,7 +257,7 @@ export default function CaseStudyPage({ study, next, previous }: Props) {
           </section>
 
           {study.shots && study.shots.length > 0 && (
-            <section className="shell pb-20 md:pb-28">
+            <section className="shell pb-14 md:pb-28">
               <Reveal>
                 <SectionLabel>Inside the product</SectionLabel>
               </Reveal>

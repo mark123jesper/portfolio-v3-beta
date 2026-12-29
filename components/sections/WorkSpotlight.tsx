@@ -137,7 +137,7 @@ export default function WorkSpotlight({ projects }: { projects: Project[] }) {
                 onClick={() => setIndex(position)}
                 aria-pressed={active}
                 aria-label={`Show ${item.title}`}
-                className={`relative grid h-12 w-12 place-items-center overflow-hidden rounded-full border transition-all duration-300 ${
+                className={`relative flex h-12 min-w-12 items-center justify-center overflow-hidden rounded-full border px-4 transition-all duration-300 ${
                   active
                     ? 'border-accent text-ink shadow-[0_0_0_4px_rgb(var(--accent)/0.16)]'
                     : 'border-line text-muted hover:border-accent/60 hover:text-ink'
@@ -148,9 +148,9 @@ export default function WorkSpotlight({ projects }: { projects: Project[] }) {
                   className="absolute inset-0 bg-cover bg-center transition-opacity duration-300"
                   style={{ backgroundImage: `url(${item.image})`, opacity: active ? 0.85 : 0.4 }}
                 />
-                <span aria-hidden className="absolute inset-0 bg-paper/55" />
-                <span className="relative font-display text-[11px] font-semibold tracking-[0.12em]">
-                  {String(position + 1).padStart(2, '0')}
+                <span aria-hidden className="absolute inset-0 bg-paper/80" />
+                <span className="relative font-display text-[11px] font-semibold uppercase tracking-[0.12em]">
+                  {item.title}
                 </span>
               </button>
             )

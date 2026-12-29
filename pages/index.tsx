@@ -51,13 +51,13 @@ export default function Home() {
       <PageHead />
       <JsonLd data={graph} />
       <a
-        href="#about"
-        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-4 focus:z-50"
+        href="#main"
+        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-20 focus:z-50"
       >
         Skip to content
       </a>
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <Marquee />
         <About />

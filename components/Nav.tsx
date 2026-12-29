@@ -158,7 +158,7 @@ export default function Nav() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
-          scrolled ? 'border-b border-line bg-paper/70 backdrop-blur-xl' : 'border-b border-transparent'
+          scrolled ? 'border-b border-line bg-paper/90 backdrop-blur-xl' : 'border-b border-transparent'
         }`}
       >
         <nav className="shell flex h-16 items-center justify-between gap-4" aria-label="Main">

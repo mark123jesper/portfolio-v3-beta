@@ -27,6 +27,7 @@ export default function Path() {
                       <h3 className="display text-xl leading-tight md:text-2xl">{job.role}</h3>
                       <p className="mt-1 text-sm text-accent">{job.company}</p>
                       <p className="mt-1 text-xs text-muted">{job.location}</p>
+                      {job.note && <p className="mt-1 text-xs text-muted">{job.note}</p>}
                       <ul className="mt-4 space-y-2">
                         {job.points.map((point) => (
                           <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted">
@@ -50,6 +51,7 @@ export default function Path() {
                     <h4 className="mt-3 text-sm font-medium leading-snug text-ink">{item.title}</h4>
                     <p className="mt-1.5 text-sm text-muted">{item.school}</p>
                     <p className="mt-1 text-xs text-muted">{item.location}</p>
+                    {item.note && <p className="mt-2 text-xs text-muted">{item.note}</p>}
                   </div>
                 ))}
               </div>

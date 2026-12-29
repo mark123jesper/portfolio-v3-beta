@@ -6,7 +6,10 @@ import Nav from '@/components/Nav'
 import PageHead from '@/components/PageHead'
 import { education, experience, featuredProjects, site, skillGroups, socials } from '@/lib/site'
 
-const selected = featuredProjects.slice(0, 4)
+const selectedTitles = ['Everly Wedding Planner', 'Safety, Sparkle & Green', 'LIB: Living in Bible', 'Food Trip']
+const selected = selectedTitles
+  .map((title) => featuredProjects.find((project) => project.title === title))
+  .filter((project): project is (typeof featuredProjects)[number] => Boolean(project))
 
 const contact = [
   { label: site.email, href: `mailto:${site.email}` },
@@ -45,7 +48,7 @@ export default function Resume() {
 
       <a
         href="#resume-body"
-        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-4 focus:z-50 print:hidden"
+        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-20 focus:z-50 print:hidden"
       >
         Skip to content
       </a>
@@ -98,6 +101,7 @@ export default function Resume() {
                 <p className="mt-1 text-sm text-accent">
                   {job.company} <span className="text-muted">· {job.location}</span>
                 </p>
+                {job.note && <p className="mt-1 text-xs text-muted">{job.note}</p>}
                 <ul className="mt-3 space-y-1.5 print:mt-2 print:space-y-1">
                   {job.points.map((point) => (
                     <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted">
@@ -163,6 +167,7 @@ export default function Resume() {
                 <p className="mt-1 text-sm text-muted">
                   {item.school} · {item.location}
                 </p>
+                {item.note && <p className="mt-1 text-xs text-muted">{item.note}</p>}
               </article>
             ))}
           </div>

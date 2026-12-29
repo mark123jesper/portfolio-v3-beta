@@ -21,7 +21,7 @@ export const socials = [
 ]
 
 export const stats = [
-  { value: '2 yrs', label: 'in software' },
+  { value: '2 yrs', label: 'at Fligno' },
   { value: '23', label: 'projects shipped' },
   { value: '5', label: 'roles so far' },
 ]
@@ -55,17 +55,30 @@ export const skillGroups = [
       'TypeScript',
       'React.js',
       'Next.js',
+      'React Router',
       'Vue.js',
-      'Gatsby',
       'Tailwind CSS',
       'SASS',
       'Bootstrap',
-      'jQuery',
+      'Material UI',
     ],
   },
   {
-    title: 'Back-end & data',
-    items: ['Node.js', 'Express.js', 'PHP', 'Laravel', 'GraphQL', 'MySQL', 'MongoDB', 'Python'],
+    title: 'Back-end, data & AI',
+    items: [
+      'Node.js',
+      'Express.js',
+      'PHP',
+      'Laravel',
+      'GraphQL',
+      'Supabase',
+      'Turso',
+      'MongoDB',
+      'MySQL',
+      'Firebase',
+      'Gemini',
+      'Groq',
+    ],
   },
   {
     title: 'Design',
@@ -73,7 +86,7 @@ export const skillGroups = [
   },
   {
     title: 'Workflow',
-    items: ['VS Code', 'WebStorm', 'PhpStorm', 'Git', 'GitHub', 'GitLab', 'Postman', 'Vercel', 'Netlify', 'Heroku'],
+    items: ['VS Code', 'WebStorm', 'PhpStorm', 'Git', 'GitHub', 'GitLab', 'Postman', 'Vercel', 'Netlify', 'Cloudflare'],
   },
 ]
 
@@ -107,6 +120,8 @@ export type Experiment = {
   live?: string
   source?: string
   useCases: string[]
+  /** Short status line, shown when there is nothing to open. */
+  note?: string
   legacy?: ProjectLegacy
 }
 
@@ -118,36 +133,38 @@ export type ClientProject = {
   legacy?: ProjectLegacy
 }
 
+// Client and commercial work leads the list, so the featured switcher and the
+// résumé open with it. The two source-aggregating products sit below it.
 export const featuredProjects: Project[] = [
   {
-    title: 'Inkroll',
+    title: 'Safety, Sparkle & Green',
     year: '2026',
     description:
-      'A mobile-first manhwa, manga and manhua reader: MangaDex as the primary source, MangaRead and Mangapill filling the chapter gaps, and a long-strip reader that remembers how you read.',
+      'A booking site for a Toronto-area home cleaning service: service pages, a two-minute booking flow and email confirmations.',
     useCases: [
-      'Reading a series in one vertical strip without missing chapters',
-      'Opening a title whose MangaDex chapters are external or missing',
-      'Switching between data saver and high quality on a phone',
+      'Pricing a clean from the catalogue before booking',
+      'The office moving a job from request to completed',
+      'A customer keeping the arrival window in their inbox',
     ],
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-    image: '/projects/inkroll.jpg',
-    live: 'https://inkroll.whitecatdev.ca',
-    caseStudy: '/work/inkroll',
+    tags: ['Next.js', 'TypeScript', 'MongoDB', 'Tailwind CSS'],
+    image: '/projects/safety-sparkle.jpg',
+    live: 'https://www.ssghouseservices.ca',
+    caseStudy: '/work/safety-sparkle',
   },
   {
-    title: 'Looking Glass',
+    title: 'Everly Wedding Planner',
     year: '2026',
     description:
-      'A streaming catalogue for films, series and anime: a cinematic home, a Turso-backed search index, and a player that switches sources, remembers your place and needs no account.',
+      'A private-beta wedding planner: budget, guest replies, seating, suppliers, checklist, wedding-day run sheet and an assistant that reads the numbers. Free while the 50 beta accounts last, then CA$10 once; guests reply without an account.',
     useCases: [
-      'Browsing new films, series and anime from one catalogue',
-      'Picking up a film or episode where you left off',
-      'Trying another player source when one is slow or blocked',
+      'Budget, guest replies, seating and suppliers on one plan',
+      'Guests answering for their party without an account',
+      'Printing the run sheet and invitations from the same data',
     ],
-    tags: ['Next.js', 'React', 'TypeScript', 'Turso'],
-    image: '/projects/looking-glass.jpg',
-    live: 'https://lookingglass.whitecatdev.ca',
-    caseStudy: '/work/looking-glass',
+    tags: ['Next.js', 'TypeScript', 'MongoDB', 'Gemini'],
+    image: '/projects/everly.jpg',
+    live: 'https://everly.whitecatdev.ca',
+    caseStudy: '/work/everly-wedding-planner',
   },
   {
     title: 'LIB: Living in Bible',
@@ -180,34 +197,34 @@ export const featuredProjects: Project[] = [
     caseStudy: '/work/food-trip',
   },
   {
-    title: 'Everly Wedding Planner',
+    title: 'Inkroll',
     year: '2026',
     description:
-      'A free, no-signup wedding dashboard: budget, guest replies, seating, suppliers, checklist, wedding-day run sheet and an assistant that reads the numbers.',
+      'A mobile-first manhwa, manga and manhua reader: MangaDex as the primary source, MangaRead and Mangapill filling the chapter gaps, and a long-strip reader that remembers how you read.',
     useCases: [
-      'Budget, guest replies, seating and suppliers on one plan',
-      'Guests answering for their party without an account',
-      'Printing the run sheet and invitations from the same data',
+      'Reading a series in one vertical strip without missing chapters',
+      'Opening a title whose MangaDex chapters are external or missing',
+      'Switching between data saver and high quality on a phone',
     ],
-    tags: ['Next.js', 'TypeScript', 'MongoDB', 'Gemini'],
-    image: '/projects/everly.jpg',
-    live: 'https://everly.whitecatdev.ca',
-    caseStudy: '/work/everly-wedding-planner',
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    image: '/projects/inkroll.jpg',
+    live: 'https://inkroll.whitecatdev.ca',
+    caseStudy: '/work/inkroll',
   },
   {
-    title: 'Safety, Sparkle & Green',
+    title: 'Looking Glass',
     year: '2026',
     description:
-      'A booking site for a Toronto-area home cleaning service: service pages, a two-minute booking flow and email confirmations.',
+      'A streaming catalogue for films, series and anime: a cinematic home, a Turso-backed search index, and a player that switches sources, remembers your place and needs no account.',
     useCases: [
-      'Pricing a clean from the catalogue before booking',
-      'The office moving a job from request to completed',
-      'A customer keeping the arrival window in their inbox',
+      'Browsing new films, series and anime from one catalogue',
+      'Picking up a film or episode where you left off',
+      'Trying another player source when one is slow or blocked',
     ],
-    tags: ['Next.js', 'TypeScript', 'MongoDB', 'Tailwind CSS'],
-    image: '/projects/safety-sparkle.jpg',
-    live: 'https://www.ssghouseservices.ca',
-    caseStudy: '/work/safety-sparkle',
+    tags: ['Next.js', 'React', 'TypeScript', 'Turso'],
+    image: '/projects/looking-glass.jpg',
+    live: 'https://lookingglass.whitecatdev.ca',
+    caseStudy: '/work/looking-glass',
   },
   {
     title: 'White Cat Developer v2',
@@ -348,6 +365,7 @@ export const moreProjects: Experiment[] = [
     useCases: ['A games landing page as a design exercise', 'Testing a dark palette before using it on a real build'],
     tags: ['React', 'Material UI'],
     image: '/projects/gaming.jpg',
+    note: 'Concept only. No public demo.',
   },
   {
     title: 'Healthcare Login Form',
@@ -365,6 +383,7 @@ export const moreProjects: Experiment[] = [
     tags: ['React', 'Bootstrap'],
     image: '/projects/journal.jpg',
     source: 'https://github.com/mark123jesper/react-journals',
+    note: 'Demo retired. Source only.',
   },
   {
     title: 'Task and Thoughts',
@@ -373,6 +392,7 @@ export const moreProjects: Experiment[] = [
     tags: ['React', 'localStorage'],
     image: '/projects/tasks.jpg',
     source: 'https://github.com/mark123jesper/react-todos',
+    note: 'Demo retired. Source only.',
   },
 ]
 
@@ -423,7 +443,16 @@ export const clientWork: ClientProject[] = [
   },
 ]
 
-export const experience = [
+export type Experience = {
+  period: string
+  company: string
+  role: string
+  location: string
+  points: string[]
+  note?: string
+}
+
+export const experience: Experience[] = [
   {
     period: 'Oct 2023 – Present',
     company: 'Tim Hortons',
@@ -456,6 +485,17 @@ export const experience = [
     ],
   },
   {
+    period: 'Apr 2021 – Jun 2021',
+    company: 'Mekanismo, Inc.',
+    role: 'Engineering Internship',
+    location: 'Taguig City, Philippines',
+    note: 'Held alongside the Team Leader role at Kennedy Energy (Feb – Jul 2021).',
+    points: [
+      'Supported the technical team through the commissioning phase of a project.',
+      'Assisted with project research, field work and preliminary design calculations.',
+    ],
+  },
+  {
     period: 'Aug 2018 – Aug 2020',
     company: 'Powercraft Solutions and Data Infrastructure, Inc.',
     role: 'Field Service Engineer',
@@ -466,30 +506,23 @@ export const experience = [
       'Recommended design changes and upgrades to improve system performance.',
     ],
   },
-  {
-    period: 'Apr 2021 – Jun 2021',
-    company: 'Mekanismo, Inc.',
-    role: 'Engineering Internship',
-    location: 'Taguig City, Philippines',
-    points: [
-      'Supported the technical team through the commissioning phase of a project.',
-      'Assisted with project research, field work and preliminary design calculations.',
-    ],
-  },
 ]
 
-export const education = [
+export type Education = {
+  period: string
+  title: string
+  school: string
+  location: string
+  note?: string
+}
+
+export const education: Education[] = [
   {
-    period: 'Oct 2024',
+    period: 'Mar 2014 – Jul 2018',
     title: 'Bachelor’s Degree in Electrical Engineering',
-    school: 'University of Toronto (ECA)',
-    location: 'Toronto, ON, Canada',
-  },
-  {
-    period: 'Jan 2023',
-    title: 'TESOL Certification',
-    school: 'International Open Academy',
-    location: 'Remote',
+    school: 'Technological University of the Philippines',
+    location: 'Taguig City, Philippines',
+    note: 'Canadian equivalency assessed (ECA), Oct 2024',
   },
   {
     period: 'Jul 2021 – Oct 2021',
@@ -498,9 +531,9 @@ export const education = [
     location: 'Taguig City, Philippines',
   },
   {
-    period: 'Mar 2014 – Jul 2018',
-    title: 'Bachelor’s Degree in Electrical Engineering',
-    school: 'Technological University of the Philippines',
-    location: 'Taguig City, Philippines',
+    period: 'Jan 2023',
+    title: 'TESOL Certification',
+    school: 'International Open Academy',
+    location: 'Remote',
   },
 ]

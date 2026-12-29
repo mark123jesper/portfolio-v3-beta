@@ -38,7 +38,7 @@ export type CaseStudy = {
   legacy?: CaseLegacy
 }
 
-export const caseStudies: CaseStudy[] = [
+const studies: CaseStudy[] = [
   {
     slug: 'inkroll',
     updated: '2026-12-24',
@@ -306,7 +306,7 @@ export const caseStudies: CaseStudy[] = [
     year: '2026',
     role: 'Design, front-end and back-end',
     summary:
-      'A wedding planner that keeps the whole wedding in one place: budget, guest replies, seating, suppliers, checklist and the wedding-day run sheet. An assistant reads the plan before it answers.',
+      'A wedding planner that keeps the whole wedding in one place: budget, guest replies, seating, suppliers, checklist and the wedding-day run sheet. Free in the private beta (50 accounts), CA$10 once after the beta; guests reply without an account, and an assistant reads the plan before it answers.',
     useCases: [
       'Budget, guest replies, seating and suppliers on one plan',
       'Guests answering for their party without an account',
@@ -318,7 +318,7 @@ export const caseStudies: CaseStudy[] = [
     sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
     cover: { src: '/projects/everly.jpg', alt: 'The Everly landing page' },
     outcome:
-      'A capped beta of fifty accounts with a waitlist that takes over when the last one is taken, live at everly.whitecatdev.ca. Budget, replies, seating and the run sheet all resolve against one plan, and a guest can answer for their party without an account.',
+      'A capped private beta: free while the fifty places last, then CA$10 once, with a waitlist that takes over when the last place is taken. Live at everly.whitecatdev.ca. Budget, replies, seating and the run sheet all resolve against one plan, and a guest can answer for their party without an account.',
     hindsight:
       'The eleven tabs each grew their own fields, so the plan document now carries data that only one view reads. A second pass would group the fields by the question they answer and delete the ones nothing reads. I would also cache the assistant brief: assembling it on every message is the expensive part, and it changes far less often than the questions do.',
     sections: [
@@ -340,7 +340,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'A beta with a queue',
         body:
-          'The plan is capped at fifty accounts. When the last one is taken the site switches to a waitlist rather than quietly degrading, paid access and donations run through Stripe checkout, and Turnstile guards the public forms. Accounts keep login, recovery codes and a guarded plan route so a returning couple lands back where they left off.',
+          'The plan is capped at fifty free accounts, and the site shows how many places remain. When the last one is taken it switches to a waitlist rather than quietly degrading. After the beta, access is CA$10 once through Stripe checkout; donations also run through Stripe checkout, and Turnstile guards the public forms. Accounts keep login, recovery codes and a guarded plan route so a returning couple lands back where they left off.',
       },
       {
         title: 'Printed matter from the same data',
@@ -859,6 +859,27 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
 ]
+
+// Client and commercial work leads every list; the two source-aggregating
+// products sit below it. The next/previous links follow this order.
+const order = [
+  'living-in-bible',
+  'food-trip',
+  'everly-wedding-planner',
+  'safety-sparkle',
+  'inkroll',
+  'looking-glass',
+  'white-cat-v2',
+  'escuela-de-sto-rosario',
+  'mern-memories',
+  'digilife-magazine',
+  'dot-logix',
+  'chainlink',
+  'react-meetups',
+  'mark-bit',
+]
+
+export const caseStudies = [...studies].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
 
 export const getCaseStudy = (slug: string) => caseStudies.find((study) => study.slug === slug)
 

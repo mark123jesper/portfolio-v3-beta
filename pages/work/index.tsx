@@ -96,7 +96,7 @@ export default function WorkIndex({ studies }: Props) {
 
       <a
         href="#case-index"
-        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-4 focus:z-50"
+        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-20 focus:z-50"
       >
         Skip to content
       </a>
@@ -131,8 +131,8 @@ export default function WorkIndex({ studies }: Props) {
                 </TextReveal>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-muted md:col-span-5 md:justify-self-end">
-                {studies.length} builds, newest first, from a Bible PWA that reads offline to a bootcamp magazine in
-                plain HTML.
+                {studies.length} case studies, from a Bible PWA that reads offline to a bootcamp magazine in plain
+                HTML.
               </p>
             </div>
 
@@ -155,7 +155,7 @@ export default function WorkIndex({ studies }: Props) {
                   </button>
                 )
               })}
-              <p aria-live="polite" className="label ml-auto text-muted">
+              <p role="status" aria-live="polite" className="label ml-auto text-muted">
                 {visible.length} of {studies.length}
               </p>
             </div>
@@ -166,6 +166,9 @@ export default function WorkIndex({ studies }: Props) {
           <div key={filter} className="divide-y divide-line border-t border-line">
             {visible.map((study, index) => {
               const [width, height] = sizeOf(study.cover.src)
+              // Keep the selected stack tag first so a filtered card shows why it matched.
+              const tags =
+                filter === 'All' ? study.stack : [filter, ...study.stack.filter((item) => item !== filter)]
               return (
                 <Reveal key={study.slug}>
                   <article className="grid gap-8 py-12 md:grid-cols-12 md:items-start">
@@ -207,7 +210,7 @@ export default function WorkIndex({ studies }: Props) {
                       </h2>
                       <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{study.summary}</p>
                       <div className="mt-4 flex flex-wrap gap-1.5">
-                        {study.stack.map((item) => (
+                        {tags.map((item) => (
                           <Tag key={item}>{item}</Tag>
                         ))}
                       </div>

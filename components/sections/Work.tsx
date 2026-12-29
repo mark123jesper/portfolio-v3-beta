@@ -231,6 +231,7 @@ export default function Work() {
                           <span className="display text-lg leading-tight">{project.title}</span>
                         )}
                         <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
+                        {project.note && <p className="mt-1 text-xs text-muted">{project.note}</p>}
                         <UseCases items={project.useCases} />
                         {project.legacy && <Legacy entry={project.legacy} />}
                       </div>
