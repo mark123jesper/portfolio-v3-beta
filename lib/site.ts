@@ -8,7 +8,7 @@ export const site = {
   email: 'whitecat123dev@gmail.com',
   url: 'https://www.whitecatdev.ca',
   /** ISO date of the site's last change — maintained by `npm run lastmod`. */
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   description:
     'Mark Jesper Pillerva is a front-end developer in Ontario, Canada. He builds React, Next.js and Tailwind interfaces.',
 }
@@ -105,7 +105,7 @@ export type Experiment = {
   tags: string[]
   image: string
   live?: string
-  source: string
+  source?: string
   useCases: string[]
   legacy?: ProjectLegacy
 }
@@ -161,7 +161,7 @@ export const featuredProjects: Project[] = [
     ],
     tags: ['Vite', 'React 19', 'TypeScript', 'Supabase'],
     image: '/projects/lib.jpg',
-    live: 'https://living-in-bible.vercel.app',
+    live: 'https://lib.whitecatdev.ca',
     caseStudy: '/work/living-in-bible',
   },
   {
@@ -191,8 +191,7 @@ export const featuredProjects: Project[] = [
     ],
     tags: ['Next.js', 'TypeScript', 'MongoDB', 'Gemini'],
     image: '/projects/everly.jpg',
-    live: 'https://everly-wedding-planner.vercel.app',
-    source: 'https://github.com/mark123jesper/everly-wedding-planner',
+    live: 'https://everly.whitecatdev.ca',
     caseStudy: '/work/everly-wedding-planner',
   },
   {
@@ -222,7 +221,6 @@ export const featuredProjects: Project[] = [
     ],
     tags: ['React', 'JavaScript', 'CSS'],
     image: '/projects/v2.jpg',
-    live: 'https://mark123jesper-v2.vercel.app',
     caseStudy: '/work/white-cat-v2',
     legacy: {
       title: 'Redesigned as the site you are reading (2026)',
@@ -242,7 +240,6 @@ export const featuredProjects: Project[] = [
     ],
     tags: ['React', 'Material UI', 'Firebase', 'Auth0'],
     image: '/projects/escuela.jpg',
-    live: 'https://react-school-web-app.vercel.app/',
     source: 'https://github.com/mark123jesper/react-school-web-app',
     caseStudy: '/work/escuela-de-sto-rosario',
   },
@@ -258,7 +255,6 @@ export const featuredProjects: Project[] = [
     ],
     tags: ['MongoDB', 'Express', 'React', 'Node.js'],
     image: '/projects/memories.jpg',
-    live: 'https://mern-mermories.vercel.app/',
     source: 'https://github.com/mark123jesper/mern_mermories',
     caseStudy: '/work/mern-memories',
   },
@@ -290,7 +286,6 @@ export const featuredProjects: Project[] = [
     ],
     tags: ['Bootstrap', 'jQuery', 'JavaScript'],
     image: '/projects/dotlogix.jpg',
-    live: 'https://dot-logix.vercel.app/',
     source: 'https://github.com/mark123jesper/dot-logix',
     caseStudy: '/work/dot-logix',
   },
@@ -321,7 +316,6 @@ export const featuredProjects: Project[] = [
     ],
     tags: ['React', 'React-Bootstrap', 'Firebase'],
     image: '/projects/meetups.jpg',
-    live: 'https://react-meetup-rosy.vercel.app/',
     source: 'https://github.com/mark123jesper/react-meetup',
     caseStudy: '/work/react-meetups',
   },
@@ -337,7 +331,6 @@ export const featuredProjects: Project[] = [
     ],
     tags: ['HTML', 'CSS', 'jQuery'],
     image: '/projects/markbit.jpg',
-    live: 'https://mark123jesper-beta.vercel.app/',
     source: 'https://github.com/mark123jesper/mark123jesper-v1',
     caseStudy: '/work/mark-bit',
     legacy: {
@@ -355,8 +348,6 @@ export const moreProjects: Experiment[] = [
     useCases: ['A games landing page as a design exercise', 'Testing a dark palette before using it on a real build'],
     tags: ['React', 'Material UI'],
     image: '/projects/gaming.jpg',
-    live: 'https://whitecatgaming.vercel.app/',
-    source: 'https://github.com/mark123jesper/gaming-site',
   },
   {
     title: 'Healthcare Login Form',
@@ -373,7 +364,6 @@ export const moreProjects: Experiment[] = [
     useCases: ['Writing a to-do and a thought for the day in one screen', 'A first pass at React list state'],
     tags: ['React', 'Bootstrap'],
     image: '/projects/journal.jpg',
-    live: 'https://react-journals.vercel.app/',
     source: 'https://github.com/mark123jesper/react-journals',
   },
   {
@@ -382,7 +372,6 @@ export const moreProjects: Experiment[] = [
     useCases: ['A to-do list that survives a refresh', 'localStorage standing in for a database'],
     tags: ['React', 'localStorage'],
     image: '/projects/tasks.jpg',
-    live: 'https://react-tasks-thoughts.vercel.app/',
     source: 'https://github.com/mark123jesper/react-todos',
   },
 ]

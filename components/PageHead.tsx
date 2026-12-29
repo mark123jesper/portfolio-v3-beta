@@ -60,25 +60,10 @@ const PageHead = ({
       <meta property="og:description" content={pageDescription} />
       <meta property="og:url" content={pageUrl} />
       <meta property="og:image" content={wideImage} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content={String(imageWidth)} />
+      <meta property="og:image:height" content={String(imageHeight)} />
       <meta property="og:image:alt" content={wideAlt} />
-      {image ? (
-        <>
-          <meta property="og:image:type" content="image/png" />
-          <meta property="og:image:width" content={String(imageWidth)} />
-          <meta property="og:image:height" content={String(imageHeight)} />
-        </>
-      ) : (
-        <>
-          <meta property="og:image:type" content="image/png" />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta property="og:image" content={`${site.url}/og-square.png`} />
-          <meta property="og:image:type" content="image/png" />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="1200" />
-          <meta property="og:image:alt" content={wideAlt} />
-        </>
-      )}
       <meta property="og:locale" content="en_CA" />
 
       <meta name="twitter:card" content="summary_large_image" />

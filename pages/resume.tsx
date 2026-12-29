@@ -43,11 +43,18 @@ export default function Resume() {
         path="/resume"
       />
 
+      <a
+        href="#resume-body"
+        className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-paper focus:not-sr-only focus:fixed focus:left-6 focus:top-4 focus:z-50 print:hidden"
+      >
+        Skip to content
+      </a>
+
       <div className="print:hidden">
         <Nav />
       </div>
 
-      <main className="resume shell max-w-4xl pb-24 pt-28 md:pt-36 print:pb-0 print:pt-0">
+      <main id="resume-body" className="resume shell max-w-4xl pb-24 pt-28 md:pt-36 print:pb-0 print:pt-0">
         <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="display text-[clamp(2.4rem,5.4vw,3.8rem)] leading-[0.94]">{site.name}</h1>
@@ -121,7 +128,7 @@ export default function Resume() {
                   <p className="label text-muted">{project.year}</p>
                 </div>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.description}</p>
-                <p className="mt-1.5 text-xs text-muted/80">{project.tags.join(' · ')}</p>
+                <p className="mt-1.5 text-xs text-muted">{project.tags.join(' · ')}</p>
               </article>
             ))}
           </div>

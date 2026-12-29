@@ -49,7 +49,7 @@ export default function Path() {
                     <p className="label text-muted">{item.period}</p>
                     <h4 className="mt-3 text-sm font-medium leading-snug text-ink">{item.title}</h4>
                     <p className="mt-1.5 text-sm text-muted">{item.school}</p>
-                    <p className="mt-1 text-xs text-muted/80">{item.location}</p>
+                    <p className="mt-1 text-xs text-muted">{item.location}</p>
                   </div>
                 ))}
               </div>

@@ -159,7 +159,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'living-in-bible',
-    updated: '2026-12-13',
+    updated: '2026-12-29',
     title: 'LIB: Living in Bible',
     kicker: 'Product build',
     year: '2026',
@@ -172,12 +172,12 @@ export const caseStudies: CaseStudy[] = [
       'Keeping highlights, notes, prayers and a journal in one library',
     ],
     stack: ['Vite', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Express', 'Supabase'],
-    live: 'https://living-in-bible.vercel.app',
-    liveLabel: 'living-in-bible.vercel.app',
+    live: 'https://lib.whitecatdev.ca',
+    liveLabel: 'lib.whitecatdev.ca',
     sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
     cover: { src: '/projects/lib.jpg', alt: 'The LIB home screen with the verse of the day and reading streak' },
     outcome:
-      'Live at living-in-bible.vercel.app and installable from the browser: the reader, search, plans and devotions work as a guest with no account and no network, and a free account adds synced highlights, notes and prayers. Licensed translations sit behind the server, so the key they depend on never reaches the browser.',
+      'Live at lib.whitecatdev.ca and installable from the browser: the reader, search, plans and devotions work as a guest with no account and no network, and a free account adds synced highlights, notes and prayers. Licensed translations sit behind the server, so the key they depend on never reaches the browser.',
     hindsight:
       'I would build the licensed-translation cache and its per-IP ceiling before the last two translations, because the forty-requests-an-hour limit is what decides how much of the NIV a visitor can actually read. I would also make the verse action sheet a single component from the start, since highlight, note, bookmark, copy and share each reopened the same popover, and to design the plans screen around a resumed day rather than a list of plans, which is the state most people come back in.',
     sections: [
@@ -300,7 +300,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'everly-wedding-planner',
-    updated: '2026-12-13',
+    updated: '2026-12-29',
     title: 'Everly Wedding Planner',
     kicker: 'Product build',
     year: '2026',
@@ -313,12 +313,12 @@ export const caseStudies: CaseStudy[] = [
       'Printing the run sheet and invitations from the same data',
     ],
     stack: ['Next.js App Router', 'TypeScript', 'MongoDB', 'Tailwind CSS 4', 'Gemini', 'Stripe', 'Turnstile'],
-    live: 'https://everly-wedding-planner.vercel.app',
-    liveLabel: 'everly-wedding-planner.vercel.app',
-    source: 'https://github.com/mark123jesper/everly-wedding-planner',
+    live: 'https://everly.whitecatdev.ca',
+    liveLabel: 'everly.whitecatdev.ca',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
     cover: { src: '/projects/everly.jpg', alt: 'The Everly landing page' },
     outcome:
-      'A capped beta of fifty accounts with a waitlist that takes over when the last one is taken, live at everly-wedding-planner.vercel.app. Budget, replies, seating and the run sheet all resolve against one plan, and a guest can answer for their party without an account.',
+      'A capped beta of fifty accounts with a waitlist that takes over when the last one is taken, live at everly.whitecatdev.ca. Budget, replies, seating and the run sheet all resolve against one plan, and a guest can answer for their party without an account.',
     hindsight:
       'The eleven tabs each grew their own fields, so the plan document now carries data that only one view reads. A second pass would group the fields by the question they answer and delete the ones nothing reads. I would also cache the assistant brief: assembling it on every message is the expensive part, and it changes far less often than the questions do.',
     sections: [
@@ -430,7 +430,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'white-cat-v2',
-    updated: '2026-12-13',
+    updated: '2026-12-29',
     title: 'White Cat Developer v2',
     kicker: 'Site rebuild',
     year: '2023',
@@ -443,11 +443,9 @@ export const caseStudies: CaseStudy[] = [
       'A record of where the cat mark and the name started',
     ],
     stack: ['React', 'Vite', 'JavaScript', 'CSS'],
-    live: 'https://mark123jesper-v2.vercel.app',
-    liveLabel: 'mark123jesper-v2.vercel.app',
     cover: { src: '/projects/v2.jpg', alt: 'The v2 home screen: teal sidebar and welcome heading' },
     outcome:
-      'A working single page that stayed live for a couple of years: fixed rail, a palette toggle remembered in localStorage, projects and CV on one screen. It is the version that settled the White Cat Dev name and the cat mark this site still uses.',
+      'A working single page that stayed live for a couple of years: fixed rail, a palette toggle remembered in localStorage, projects and CV on one screen. It is the version that settled the White Cat Dev name and the cat mark this site still uses. The old demo is paused, so the screenshots are its record now.',
     hindsight:
       'I would drop the rail on small screens instead of shrinking it, and give every section a real URL rather than an anchor. Sending someone a link to the projects should not land them back at the top. The palette should follow prefers-color-scheme first and treat the toggle as an override.',
     legacy: {
@@ -489,7 +487,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'escuela-de-sto-rosario',
-    updated: '2026-12-13',
+    updated: '2026-12-29',
     title: 'Escuela de Sto. Rosario',
     kicker: 'School site build',
     year: '2022',
@@ -502,12 +500,10 @@ export const caseStudies: CaseStudy[] = [
       'A teacher signing in through Auth0 to the portal',
     ],
     stack: ['React', 'React Router', 'Material UI', 'React-Bootstrap', 'Auth0', 'Firebase Realtime DB'],
-    live: 'https://react-school-web-app.vercel.app/',
-    liveLabel: 'react-school-web-app.vercel.app',
     source: 'https://github.com/mark123jesper/react-school-web-app',
     cover: { src: '/projects/escuela.jpg', alt: 'The school landing page with enrolment announcements' },
     outcome:
-      'A live school site at react-school-web-app.vercel.app: public admissions pages, an enquiry and admission funnel writing to Firebase, and a teacher portal reading both lists back in data grids, with no server to maintain and no account needed for a parent.',
+      'A school site: public admissions pages, an enquiry and admission funnel writing to Firebase, and a teacher portal reading both lists back in data grids, with no server to maintain and no account needed for a parent.',
     hindsight:
       'The student portal’s front-end-only login is the thing I would remove before calling this finished: an admin view over every family’s enquiry needs a server-side check, so both portals would sit behind Auth0 with one role table. I would also move the Firebase reads behind a small API route, so the dashboard stops knowing the database’s shape.',
     sections: [
@@ -544,7 +540,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'mern-memories',
-    updated: '2026-12-13',
+    updated: '2026-12-29',
     title: 'Mern Memories',
     kicker: 'Learning build',
     year: '2022',
@@ -557,12 +553,10 @@ export const caseStudies: CaseStudy[] = [
       'A worked example of the whole MERN request path',
     ],
     stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Redux', 'Material UI'],
-    live: 'https://mern-mermories.vercel.app/',
-    liveLabel: 'mern-mermories.vercel.app',
     source: 'https://github.com/mark123jesper/mern_mermories',
     cover: { src: '/projects/memories.jpg', alt: 'The memories feed with a create form above it' },
     outcome:
-      'A complete MERN exercise live at mern-mermories.vercel.app: sign-up, sign-in, create, edit, delete, like and search, with the Express routes, the JWT middleware and the Redux store forming one request path instead of separate tutorials.',
+      'A complete MERN exercise: sign-up, sign-in, create, edit, delete, like and search, with the Express routes, the JWT middleware and the Redux store forming one request path instead of separate tutorials.',
     hindsight:
       'Base64 images inside the document were fine for a demo and wrong for anything real. Uploads belong in object storage with a URL on the schema. The middleware that guesses the token type from its length is the other shortcut I would replace: name the issuer on the request and verify each kind properly.',
     sections: [
@@ -654,7 +648,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'dot-logix',
-    updated: '2026-12-13',
+    updated: '2026-12-29',
     title: '(dot)Logix',
     kicker: 'Group build',
     year: '2021',
@@ -667,12 +661,10 @@ export const caseStudies: CaseStudy[] = [
       'A reference build for SASS partials and CSS transitions',
     ],
     stack: ['HTML', 'SASS', 'Bootstrap 5', 'jQuery', 'Swiper'],
-    live: 'https://dot-logix.vercel.app/',
-    liveLabel: 'dot-logix.vercel.app',
     source: 'https://github.com/mark123jesper/dot-logix',
     cover: { src: '/projects/dotlogix.jpg', alt: 'The (dot)Logix studio home page' },
     outcome:
-      'A fictional studio site at dot-logix.vercel.app with a scroll-driven entrance, a proposal panel that slides over the page and twelve SASS partials compiled into one stylesheet. It is the build where CSS transitions and a single linked file stopped being abstract advice.',
+      'A fictional studio site with a scroll-driven entrance, a proposal panel that slides over the page and twelve SASS partials compiled into one stylesheet. It is the build where CSS transitions and a single linked file stopped being abstract advice.',
     hindsight:
       'Both the loader and the full-screen menu stand between a visitor and the content, and I would not make that trade twice: the loader goes, and the menu keeps a visible close control instead of relying on the same corner button that opened it. I would also compile the SASS in a real pipeline, with source maps, rather than through an editor plugin.',
     sections: [
@@ -757,7 +749,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'react-meetups',
-    updated: '2026-12-13',
+    updated: '2026-12-29',
     title: 'React Meetups',
     kicker: 'Learning build',
     year: '2022',
@@ -770,12 +762,10 @@ export const caseStudies: CaseStudy[] = [
       'A smallest-possible CRUD exercise',
     ],
     stack: ['React', 'React Router', 'Firebase Realtime DB', 'CSS Modules'],
-    live: 'https://react-meetup-rosy.vercel.app/',
-    liveLabel: 'react-meetup-rosy.vercel.app',
     source: 'https://github.com/mark123jesper/react-meetup',
     cover: { src: '/projects/meetups.jpg', alt: 'The React Meetups listing page' },
     outcome:
-      'A small, complete CRUD app live at react-meetup-rosy.vercel.app: list, add, favourite, with Firebase called as a plain REST endpoint and CSS modules per component. It is the project where routing and shared state clicked, in the smallest frame that could hold them.',
+      'A small, complete CRUD app: list, add, favourite, with Firebase called as a plain REST endpoint and CSS modules per component. It is the project where routing and shared state clicked, in the smallest frame that could hold them.',
     hindsight:
       'Favourites that vanish on refresh were the point of the exercise, and also the first thing a visitor tries to keep. I would persist them in localStorage and leave the context as the API in front. Fetching the list on every mount would become one cached request, invalidated by the POST that adds a meetup.',
     sections: [
@@ -812,7 +802,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'mark-bit',
-    updated: '2026-12-13',
+    updated: '2026-12-29',
     title: 'Mark.bit',
     kicker: 'First portfolio',
     year: '2021',
@@ -825,12 +815,10 @@ export const caseStudies: CaseStudy[] = [
       'The reference list every later version started from',
     ],
     stack: ['HTML', 'CSS', 'Bootstrap 5', 'jQuery'],
-    live: 'https://mark123jesper-beta.vercel.app/',
-    liveLabel: 'mark123jesper-beta.vercel.app',
     source: 'https://github.com/mark123jesper/mark123jesper-v1',
     cover: { src: '/projects/markbit.jpg', alt: 'The Mark.bit home screen in green on black' },
     outcome:
-      'The first portfolio, still live at mark123jesper-beta.vercel.app: a terminal-green single page with a typewriter heading, scrollspy navigation pinned to the bottom edge and the project-card shape this site still uses. It is where the name, the colour discipline and the habit of keeping references started.',
+      'The first portfolio: a terminal-green single page with a typewriter heading, scrollspy navigation pinned to the bottom edge and the project-card shape this site still uses. It is where the name, the colour discipline and the habit of keeping references started.',
     hindsight:
       'The loader and the typewriter both stand between a visitor and the work. I would keep the typewriter as a flourish and delete the loader. I would also write the project copy as outcomes rather than feature lists. That difference is most of the distance between this version and the current one.',
     legacy: {

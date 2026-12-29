@@ -66,25 +66,126 @@ export default function Work() {
         </Reveal>
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 md:gap-8">
-          {gridProjects.map((project, index) => (
-            <Reveal key={project.title} delay={index % 2 === 0 ? 0 : 0.08} className="h-full">
-              <article className="glass group flex h-full flex-col rounded-3xl p-5 md:p-6">
-                <a
-                  href={project.live ?? project.source}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block overflow-hidden rounded-2xl border border-line bg-surface"
-                >
+          {gridProjects.map((project, index) => {
+            const href = project.live ?? project.source
+            const media = (
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet={avifSrcSet(project.image)}
+                  sizes="(min-width: 768px) 44vw, 92vw"
+                />
+                <source
+                  type="image/webp"
+                  srcSet={webpSrcSet(project.image)}
+                  sizes="(min-width: 768px) 44vw, 92vw"
+                />
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  width={sizeOf(project.image)[0]}
+                  height={sizeOf(project.image)[1]}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ backgroundColor: colorOf(project.image) }}
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                />
+              </picture>
+            )
+
+            return (
+              <Reveal key={project.title} delay={index % 2 === 0 ? 0 : 0.08} className="h-full">
+                <article className="glass group flex h-full flex-col rounded-3xl p-5 md:p-6">
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block overflow-hidden rounded-2xl border border-line bg-surface"
+                    >
+                      {media}
+                    </a>
+                  ) : (
+                    <div className="block overflow-hidden rounded-2xl border border-line bg-surface">{media}</div>
+                  )}
+
+                  <div className="mt-5 flex items-start justify-between gap-6">
+                    <h3 className="display text-xl leading-tight md:text-2xl">
+                      {project.caseStudy ? (
+                        <Link href={project.caseStudy} className="transition-colors hover:text-accent">
+                          {project.title}
+                        </Link>
+                      ) : (
+                        project.title
+                      )}
+                    </h3>
+                    <span className="label mt-1 shrink-0 text-muted">{project.year}</span>
+                  </div>
+                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">{project.description}</p>
+                  <UseCases items={project.useCases} />
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <Tag key={tag}>{tag}</Tag>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto flex items-center gap-5 pt-5">
+                    {project.caseStudy && (
+                      <Link
+                        href={project.caseStudy}
+                        className="label link-underline inline-block text-accent hover:text-ink"
+                      >
+                        Case study
+                      </Link>
+                    )}
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="label link-underline inline-flex items-center gap-1.5 text-beam"
+                      >
+                        Live site
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
+                    {project.source && (
+                      <a
+                        href={project.source}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="label link-underline inline-flex items-center gap-1.5 text-muted hover:text-ink"
+                      >
+                        Source
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
+                  {project.legacy && <Legacy entry={project.legacy} boxed />}
+                </article>
+              </Reveal>
+            )
+          })}
+        </div>
+
+        <Reveal>
+          <div className="mt-24">
+            <h3 className="display text-2xl">More experiments</h3>
+            <ul className="mt-6 divide-y divide-line border-y border-line">
+              {moreProjects.map((project) => {
+                const href = project.live ?? project.source
+                const media = (
                   <picture>
                     <source
                       type="image/avif"
                       srcSet={avifSrcSet(project.image)}
-                      sizes="(min-width: 768px) 44vw, 92vw"
+                      sizes="(min-width: 768px) 15vw, 92vw"
                     />
                     <source
                       type="image/webp"
                       srcSet={webpSrcSet(project.image)}
-                      sizes="(min-width: 768px) 44vw, 92vw"
+                      sizes="(min-width: 768px) 15vw, 92vw"
                     />
                     <img
                       src={project.image}
@@ -94,137 +195,66 @@ export default function Work() {
                       loading="lazy"
                       decoding="async"
                       style={{ backgroundColor: colorOf(project.image) }}
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                      className="aspect-[16/10] w-full object-cover"
                     />
                   </picture>
-                </a>
+                )
 
-                <div className="mt-5 flex items-start justify-between gap-6">
-                  <h3 className="display text-xl leading-tight md:text-2xl">
-                    {project.caseStudy ? (
-                      <Link href={project.caseStudy} className="transition-colors hover:text-accent">
-                        {project.title}
-                      </Link>
-                    ) : (
-                      project.title
-                    )}
-                  </h3>
-                  <span className="label mt-1 shrink-0 text-muted">{project.year}</span>
-                </div>
-                <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">{project.description}</p>
-                <UseCases items={project.useCases} />
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-
-                <div className="mt-auto flex items-center gap-5 pt-5">
-                  {project.caseStudy && (
-                    <Link
-                      href={project.caseStudy}
-                      className="label link-underline inline-block text-accent hover:text-ink"
-                    >
-                      Case study
-                    </Link>
-                  )}
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="label link-underline inline-flex items-center gap-1.5 text-beam"
-                    >
-                      Live site
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  )}
-                  {project.source && (
-                    <a
-                      href={project.source}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="label link-underline inline-flex items-center gap-1.5 text-muted hover:text-ink"
-                    >
-                      Source
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  )}
-                </div>
-                {project.legacy && <Legacy entry={project.legacy} boxed />}
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal>
-          <div className="mt-24">
-            <h3 className="display text-2xl">More experiments</h3>
-            <ul className="mt-6 divide-y divide-line border-y border-line">
-              {moreProjects.map((project) => (
-                <li key={project.title}>
-                  <div className="grid gap-4 py-6 md:grid-cols-12 md:items-start md:gap-6">
-                    <a
-                      href={project.live ?? project.source}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block overflow-hidden rounded-xl border border-line bg-surface md:col-span-2"
-                    >
-                      <picture>
-                        <source
-                          type="image/avif"
-                          srcSet={avifSrcSet(project.image)}
-                          sizes="(min-width: 768px) 15vw, 92vw"
-                        />
-                        <source
-                          type="image/webp"
-                          srcSet={webpSrcSet(project.image)}
-                          sizes="(min-width: 768px) 15vw, 92vw"
-                        />
-                        <img
-                          src={project.image}
-                          alt={`${project.title} preview`}
-                          width={sizeOf(project.image)[0]}
-                          height={sizeOf(project.image)[1]}
-                          loading="lazy"
-                          decoding="async"
-                          style={{ backgroundColor: colorOf(project.image) }}
-                          className="aspect-[16/10] w-full object-cover"
-                        />
-                      </picture>
-                    </a>
-                    <div className="md:col-span-6">
-                      <a
-                        href={project.live ?? project.source}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="display link-underline text-lg leading-tight hover:text-accent"
-                      >
-                        {project.title}
-                      </a>
-                      <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
-                      <UseCases items={project.useCases} />
-                      {project.legacy && <Legacy entry={project.legacy} />}
+                return (
+                  <li key={project.title}>
+                    <div className="grid gap-4 py-6 md:grid-cols-12 md:items-start md:gap-6">
+                      {href ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="block overflow-hidden rounded-xl border border-line bg-surface md:col-span-2"
+                        >
+                          {media}
+                        </a>
+                      ) : (
+                        <div className="block overflow-hidden rounded-xl border border-line bg-surface md:col-span-2">
+                          {media}
+                        </div>
+                      )}
+                      <div className="md:col-span-6">
+                        {href ? (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="display link-underline text-lg leading-tight hover:text-accent"
+                          >
+                            {project.title}
+                          </a>
+                        ) : (
+                          <span className="display text-lg leading-tight">{project.title}</span>
+                        )}
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
+                        <UseCases items={project.useCases} />
+                        {project.legacy && <Legacy entry={project.legacy} />}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 md:col-span-3 md:pt-1">
+                        {project.tags.map((tag) => (
+                          <Tag key={tag}>{tag}</Tag>
+                        ))}
+                      </div>
+                      {project.source && (
+                        <a
+                          href={project.source}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="label inline-flex items-center gap-1 text-muted hover:text-accent md:col-span-1 md:justify-end"
+                          aria-label={`${project.title} source code`}
+                        >
+                          Code
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      )}
                     </div>
-                    <div className="flex flex-wrap gap-1.5 md:col-span-3 md:pt-1">
-                      {project.tags.map((tag) => (
-                        <Tag key={tag}>{tag}</Tag>
-                      ))}
-                    </div>
-                    <a
-                      href={project.source}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="label inline-flex items-center gap-1 text-muted hover:text-accent md:col-span-1 md:justify-end"
-                      aria-label={`${project.title} source code`}
-                    >
-                      Code
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </Reveal>

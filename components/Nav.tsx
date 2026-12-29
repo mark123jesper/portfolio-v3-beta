@@ -52,6 +52,8 @@ export default function Nav() {
   const { pathname } = useRouter()
   const reduce = useReducedMotion()
   const progress = useRef<HTMLDivElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
   const onHome = pathname === '/'
   const prefix = onHome ? '' : '/'
   const [scrolled, setScrolled] = useState(false)
@@ -68,6 +70,53 @@ export default function Nav() {
     else lenis.start()
 
     return () => lenis.start()
+  }, [open])
+
+  // The overlay covers the page, so while it is open the keyboard stays on the
+  // toggle and the menu links, Escape closes it, and focus goes back to the toggle.
+  useEffect(() => {
+    if (!open) return
+    const toggle = toggleRef.current
+    const panel = panelRef.current
+    if (!panel) return
+
+    panel.querySelector<HTMLElement>('a[href]')?.focus()
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setOpen(false)
+        toggle?.focus()
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const items = [
+        toggle,
+        ...Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')),
+      ].filter((element): element is HTMLElement => Boolean(element))
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (!first || !last) return
+
+      const active = document.activeElement
+      if (!items.includes(active as HTMLElement)) {
+        event.preventDefault()
+        first.focus()
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      if (panel.contains(document.activeElement)) toggle?.focus()
+    }
   }, [open])
 
   // The rule under the header is page progress, driven from the one place the
@@ -146,9 +195,11 @@ export default function Nav() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <motion.button
+              ref={toggleRef}
               type="button"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
+              aria-controls={open ? 'mobile-menu' : undefined}
               aria-label={open ? 'Close menu' : 'Open menu'}
               whileTap={reduce ? undefined : { scale: 0.9 }}
               className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-accent hover:text-accent md:hidden"
@@ -183,13 +234,15 @@ export default function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={panelRef}
+            id="mobile-menu"
             variants={reduce ? stillPanel : panel}
             initial="closed"
             animate="open"
             exit="closed"
             className="fixed inset-0 z-30 bg-paper/95 pt-16 backdrop-blur-xl md:hidden"
           >
-            <div className="shell flex flex-col py-8">
+            <nav aria-label="Menu" className="shell flex flex-col py-8">
               {sections.map((section) => (
                 <motion.div key={section.id} variants={reduce ? stillItem : item} className="border-b border-line">
                   <a
@@ -215,7 +268,7 @@ export default function Nav() {
                   {site.email}
                 </a>
               </motion.div>
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

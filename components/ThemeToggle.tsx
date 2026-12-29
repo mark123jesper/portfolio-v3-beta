@@ -15,7 +15,9 @@ export default function ThemeToggle() {
 
   useEffect(() => setMounted(true), [])
 
-  const isDark = resolvedTheme === 'dark'
+  // The server cannot know the stored theme, so the first client render keeps
+  // the server's label and the mounted state switches it to the real one.
+  const isDark = mounted && resolvedTheme === 'dark'
 
   // A palette change repaints the whole page, so it is crossfaded rather than
   // flashed. Browsers without view transitions, and reduced motion, switch.

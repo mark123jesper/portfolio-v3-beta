@@ -56,7 +56,7 @@ export default function Motion() {
       <Nav />
 
       <main id="motion-body" className="shell pb-24 pt-28 md:pt-36">
-        <header className="relative">
+        <header className="relative overflow-hidden">
           <div
             aria-hidden
             className="hz-decor pointer-events-none absolute right-[-18%] top-[-9rem] hidden w-[min(48vw,620px)] opacity-50 lg:block"
