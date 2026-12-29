@@ -80,6 +80,11 @@ export default function Resume() {
           ))}
         </ul>
 
+        <p className="label mt-4 inline-flex items-center gap-2 text-accent print:mt-2">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent print:hidden" />
+          Available for new projects now
+        </p>
+
         <Section id="profile" title="Profile">
           <p className="max-w-2xl text-sm leading-relaxed text-muted print:max-w-none print:text-[12px] print:leading-[1.45]">
             Front-end developer working in React, Next.js and TypeScript, with the back end close behind: Node,

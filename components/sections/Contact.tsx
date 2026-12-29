@@ -17,9 +17,13 @@ export default function Contact() {
             </TextReveal>
 
             <Reveal delay={0.08}>
+              <p className="label mt-8 inline-flex items-center gap-2 text-accent">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Available for new projects now
+              </p>
               <a
                 href={`mailto:${site.email}`}
-                className="mt-9 inline-flex items-center gap-3 border-b border-line pb-2 font-display text-xl font-medium text-ink transition-colors hover:border-accent hover:text-accent md:text-3xl"
+                className="mt-4 inline-flex items-center gap-3 border-b border-line pb-2 font-display text-xl font-medium text-ink transition-colors hover:border-accent hover:text-accent md:text-3xl"
               >
                 {site.email}
               </a>

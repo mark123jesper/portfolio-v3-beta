@@ -8,12 +8,9 @@ import { avifSrcSet, colorOf, sizeOf, webpSrcSet } from '@/lib/images'
 
 const spotlight = featuredProjects.filter((project) => project.caseStudy).slice(0, 3)
 const spotlightTitles = new Set(spotlight.map((project) => project.title))
-// The two source-aggregating products sit below all client work, at the end.
-const lateTitles = new Set(['Inkroll', 'Looking Glass'])
-const gridProjects = featuredProjects.filter(
-  (project) => !spotlightTitles.has(project.title) && !lateTitles.has(project.title),
-)
-const lateProjects = featuredProjects.filter((project) => lateTitles.has(project.title))
+// Mark chose to keep the home grid order as it was (Inkroll and Looking Glass
+// after Food Trip); only the switcher, /work and the résumé put them last.
+const gridProjects = featuredProjects.filter((project) => !spotlightTitles.has(project.title))
 const totalProjects = featuredProjects.length + clientWork.length + moreProjects.length
 
 function ProjectGrid({ projects, className = 'mt-16' }: { projects: Project[]; className?: string }) {
@@ -288,12 +285,6 @@ export default function Work() {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="mt-24">
-            <h3 className="display text-2xl">More product builds</h3>
-            <ProjectGrid projects={lateProjects} className="mt-6" />
-          </div>
-        </Reveal>
       </div>
     </section>
   )
