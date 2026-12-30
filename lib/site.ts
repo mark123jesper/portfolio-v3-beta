@@ -273,7 +273,7 @@ export const projectBuilds: Project[] = [
     ],
     tags: ['Vite', 'React 19', 'TypeScript', 'Supabase', 'Web Audio API'],
     image: '/projects/instrument-magus.jpg',
-    live: 'https://instrument-magus.pages.dev',
+    live: 'https://magus.whitecatdev.ca/',
     caseStudy: '/work/instrument-magus',
   },
   {

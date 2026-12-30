@@ -179,15 +179,15 @@ const studies: CaseStudy[] = [
       'Keeping lessons mastered, best scores, practice time and a streak in one account',
     ],
     stack: ['Vite', 'React 19', 'TypeScript', 'React Router', 'Supabase', 'Web Audio API'],
-    live: 'https://instrument-magus.pages.dev',
-    liveLabel: 'instrument-magus.pages.dev',
+    live: 'https://magus.whitecatdev.ca/',
+    liveLabel: 'magus.whitecatdev.ca',
     sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
     cover: {
       src: '/projects/instrument-magus.jpg',
       alt: 'The Instrument Magus home page with the headline “Play piano, guitar, and drums”, the circular seal and the three studio buttons',
     },
     outcome:
-      'Live at instrument-magus.pages.dev. Each studio is playable from the first tap: 49 piano keys from C3 to C7, six guitar strings across twelve frets from E2 to E5, and a nine-piece kit with a metronome. The 24 guided lessons run from open strings and single notes to full songs, and an account keeps lessons mastered, best scores, practice time and a streak.',
+      'Live at magus.whitecatdev.ca. Each studio is playable from the first tap: 49 piano keys from C3 to C7, six guitar strings across twelve frets from E2 to E5, and a nine-piece kit with a metronome. The 24 guided lessons run from open strings and single notes to full songs, and an account keeps lessons mastered, best scores, practice time and a streak.',
     hindsight:
       'Lessons are written as flat lists of notes, chords and drum hits, which made the first 24 quick to add but means a phrase used by two songs is written twice. I would add a small notation for bars and repeats before the next batch of songs, so a variation is written once. I would also add a content check that every lesson step names a real key, string and fret or pad, because with 24 lessons and three instrument models a wrong label is easy to miss by eye.',
     sections: [
