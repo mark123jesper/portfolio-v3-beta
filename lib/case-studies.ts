@@ -40,6 +40,194 @@ export type CaseStudy = {
 
 const studies: CaseStudy[] = [
   {
+    slug: 'parlote',
+    updated: '2026-12-30',
+    title: 'Parlote',
+    kicker: 'Product build',
+    year: '2026',
+    role: 'Design, front-end and back-end',
+    summary:
+      'A voice-first language PWA with seven courses from A0 to C2: Québec French, Spanish, German, Korean, Mandarin Chinese, Japanese and English. Each course has nine units, 36 short lessons and 180 practice moments, and every exercise can be answered by keyboard when voice is not available.',
+    useCases: [
+      'Learning a language through short phrases heard, answered and spoken aloud',
+      'Practising with the keyboard when the microphone is not available',
+      'Keeping a separate streak and progress for each course',
+    ],
+    stack: ['Vite', 'React 19', 'TypeScript', 'React Router', 'Supabase', 'PWA'],
+    live: 'https://parlote.whitecatdev.ca',
+    liveLabel: 'parlote.whitecatdev.ca',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
+    cover: {
+      src: '/projects/parlote.jpg',
+      alt: 'The Parlote home page with the headline “Learn it the way it’s really spoken”, a Québec French greeting card and a lesson preview',
+    },
+    outcome:
+      'Live at parlote.whitecatdev.ca and free during beta. The library holds 7 courses, 252 short lessons and 1,260 practice moments, each course with its own progress. A 60-second guest demo runs three questions without an account, and the installable app keeps its lessons in the browser so they open offline.',
+    hindsight:
+      'The synthetic voices keep the app small and offline, but every device reads a phrase a little differently. The change I would start with is a small set of recorded phrases for each course, with device voices as the fallback. I would also split each course into unit files before an eighth language arrives: the content decides how fast a new course ships, and one large file per language is harder to review with each pass.',
+    sections: [
+      {
+        title: 'Seven courses on one lesson engine',
+        body:
+          'Every course has the same structure: nine units, 36 short lessons and 180 practice moments, running from A0 to C2. The content lives as typed data, one file per language, and the lesson player reads the same exercise types for all seven: hear a phrase, pick the word that fits, put a sentence in order or say it into the microphone. The counts on the landing page come from those files, so the page and the app cannot disagree about how much a course holds.',
+      },
+      {
+        title: 'Voice first, keyboard always',
+        body:
+          'A phrase is read aloud through the browser’s speech synthesis, at normal or slow speed, and answers can be spoken through speech recognition. Recognition depends on the browser and on microphone permission, so every exercise also works with the keyboard: number keys pick a choice, Enter checks the answer, and fill-in-the-blank prompts can be typed. Voice is an option in every lesson, not a requirement, and the site says plainly that the voices are synthetic, not human recordings.',
+      },
+      {
+        title: 'Québec French, not generic French',
+        body:
+          'The French course is the French people speak in Québec: bienvenue is taught as “you’re welcome”, along with à tantôt, jaser, magasiner and the difference between dîner, diner and souper. Each course carries its own greeting and tagline in all seven interface languages, and the interface can be switched between those same seven languages. The English course is hidden while the site is read in English, so the interface never teaches English in English.',
+      },
+      {
+        title: 'A PWA that opens offline',
+        body:
+          'Parlote is installable and keeps its lessons in the browser after the first visit, so a lesson can open offline. Audio uses the device’s own voices, and progress saves when the connection is there. The 60-second guest demo runs three questions and saves nothing, while a free account keeps the streak, XP, daily goal and lesson progress for each course.',
+      },
+    ],
+    shots: [
+      {
+        src: '/case/parlote-demo.jpg',
+        alt: 'The Parlote demo page with a language picker, a Start the demo button and a note about voice recognition',
+        caption:
+          'The guest demo takes the first lesson in three questions with no account. The voice note is stated before anything asks for a microphone.',
+      },
+      {
+        src: '/case/parlote-question.jpg',
+        alt: 'A Québec French demo question asking “Bonjour, comment ça ___ ?” with three word choices, Hear it buttons and a Check button',
+        caption:
+          'A lesson exercise: hear the phrase at normal or slow speed, then pick the word that fits with a click or a number key. Voice is available, and the keyboard path stays clear.',
+      },
+    ],
+  },
+  {
+    slug: 'hourly-wage-ledger',
+    updated: '2026-12-30',
+    title: 'Hourly',
+    kicker: 'Product build',
+    year: '2026',
+    role: 'Design, front-end and back-end',
+    summary:
+      'A wage ledger and rate checker: record total pay and hours worked for each pay period, and see every period checked against the hourly rate you were promised or your own blended average. Shortfalls and surpluses are flagged, and the records stay in your account.',
+    useCases: [
+      'Checking each payslip against the hourly rate you agreed to',
+      'Seeing which pay periods came in under your average rate',
+      'Taking the ledger with you as a CSV file or a printout',
+    ],
+    stack: ['Vite', 'React 19', 'TypeScript', 'Supabase'],
+    live: 'https://ledger.whitecatdev.ca',
+    liveLabel: 'ledger.whitecatdev.ca',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
+    cover: {
+      src: '/projects/ledger.jpg',
+      alt: 'The Hourly sign-in page on a ruled cream background, with the Hourly mark above a sign-in card',
+    },
+    outcome:
+      'Live at ledger.whitecatdev.ca. Each period is checked against the agreed hourly rate or the blended average of everything recorded, and periods outside the tolerance are marked as a shortfall or a surplus. Records are stored in the signed-in account, and the CSV export and print view are built from the same checked rows.',
+    hindsight:
+      'I would let a visitor open a sample ledger before the sign-in card. The rate check is the whole point of the app, and the first screen asks for an account before showing it. I would also store pay in whole cents and hours in minutes, so every comparison is exact and rounding only happens on the way to the screen.',
+    sections: [
+      {
+        title: 'One payslip, one rate check',
+        body:
+          'A pay period holds a label, a date, the total pay and the total hours. The effective rate is pay divided by hours, and the check runs on a period straight away, so a payslip tells you what it worked out to as soon as it is entered. The amounts are the totals printed on the payslip or invoice. A sample ledger can be loaded to see the check before any real period is entered, and its made-up rows are marked as sample.',
+      },
+      {
+        title: 'Agreed rate or blended average',
+        body:
+          'The baseline is either the hourly rate you were promised or the blended rate of the whole ledger, which is total pay divided by total hours. Each period is compared with that baseline: what the hours should have paid, the difference, and the difference as a percentage. A period inside the tolerance is marked consistent; a negative variance is a shortfall, and a positive one is a surplus. Checks run on unrounded figures, and amounts display to two decimals.',
+      },
+      {
+        title: 'More than one way to enter hours',
+        body:
+          'Hours can be entered as one total, as hours per week across a number of weeks, week by week, or as hours per day across the days worked. The form adds them up for the saved period, so the rate check always divides by one hours total. Pay periods stay as rows in the ledger, and clearing the whole ledger asks for confirmation first.',
+      },
+      {
+        title: 'A drift chart and a ledger table',
+        body:
+          'The drift chart puts every period’s hourly rate beside the baseline line, so a run of thin payslips stands out before the numbers are read. Below it, the ledger table lists every period and filters to all, consistent, shortfall or surplus rows. The same rows go into the CSV export and the print view, and settings hold the baseline mode, agreed rate, tolerance and currency.',
+      },
+      {
+        title: 'Records stay with the account',
+        body:
+          'Sign-in uses Supabase email and password accounts straight through its auth and REST endpoints, without adding a client library to the bundle. Pay periods and settings are read after sign-in and saved back to the same account, so the ledger follows you past one browser. Passwords need at least ten characters. If the Supabase keys are missing, the app says that account storage is not configured instead of showing an empty ledger.',
+      },
+    ],
+    shots: [
+      {
+        src: '/case/ledger-signup.jpg',
+        alt: 'The Create an account form on the Hourly sign-in page, with email and password fields and a note that passwords need at least ten characters',
+        caption:
+          'An account keeps the ledger in one place. The form is the only screen behind it: the rate check itself starts once a pay period is entered.',
+      },
+    ],
+  },
+  {
+    slug: 'instrument-magus',
+    updated: '2026-12-30',
+    title: 'Instrument Magus',
+    kicker: 'Product build',
+    year: '2026',
+    role: 'Design, front-end and back-end',
+    summary:
+      'Three playable instrument studios in the browser: a 49-key piano, a six-string twelve-fret guitar and a nine-piece drum kit. Each studio has eight guided lessons, the next note is highlighted, and each step marks off as you play it. A lesson can be tried without an account; progress stays with one.',
+    useCases: [
+      'Trying a piano, guitar or drum lesson without an account',
+      'Following short lessons that mark each step as you play it',
+      'Keeping lessons mastered, best scores, practice time and a streak in one account',
+    ],
+    stack: ['Vite', 'React 19', 'TypeScript', 'React Router', 'Supabase', 'Web Audio API'],
+    live: 'https://instrument-magus.pages.dev',
+    liveLabel: 'instrument-magus.pages.dev',
+    sourceNote: 'The repository is private, but I am happy to walk through the code on request.',
+    cover: {
+      src: '/projects/instrument-magus.jpg',
+      alt: 'The Instrument Magus home page with the headline “Play piano, guitar, and drums”, the circular seal and the three studio buttons',
+    },
+    outcome:
+      'Live at instrument-magus.pages.dev. Each studio is playable from the first tap: 49 piano keys from C3 to C7, six guitar strings across twelve frets from E2 to E5, and a nine-piece kit with a metronome. The 24 guided lessons run from open strings and single notes to full songs, and an account keeps lessons mastered, best scores, practice time and a streak.',
+    hindsight:
+      'Lessons are written as flat lists of notes, chords and drum hits, which made the first 24 quick to add but means a phrase used by two songs is written twice. I would add a small notation for bars and repeats before the next batch of songs, so a variation is written once. I would also add a content check that every lesson step names a real key, string and fret or pad, because with 24 lessons and three instrument models a wrong label is easy to miss by eye.',
+    sections: [
+      {
+        title: 'Three studios, one way of playing',
+        body:
+          'Piano spans C3 to C7 with 49 keys and maps the computer keyboard from A to K, with Z and X shifting the octave. Guitar is a proper fretboard: six strings from low E2 to high E5 across twelve frets, twelve chord shapes, and strumming by dragging across the strings, or with Space and Shift+Space. Drums are a nine-piece acoustic kit (kick, snare, closed and open hats, three toms, ride and crash), hit by tap or key, with a metronome to keep time. Every key, string and pad sounds at concert pitch.',
+      },
+      {
+        title: 'Sound from the browser',
+        body:
+          'Sound comes from short MP3 samples shipped with the site, one folder each for piano, guitar and drums, and is played through the Web Audio API. Gain and filters shape each note, and notes can overlap when a chord or a roll needs them to. There is no plugin, no video and no setup: the instrument is the page.',
+      },
+      {
+        title: 'Lessons that listen',
+        body:
+          'Each studio has eight guided lessons, 24 in total, built from steps: a single note, a chord or a drum hit. The lesson view highlights the next key, string or pad, marks a step done when the right note is played, and shows how many lessons are mastered. Drills such as the white-key ladder and the chromatic climb sit beside songs such as Twinkle, Twinkle and Ode to Joy; the drum path moves from a single backbeat to ride grooves and an encore.',
+      },
+      {
+        title: 'One account for progress',
+        body:
+          'A lesson can be tried without an account. Signing in with Supabase keeps progress across visits: lessons mastered, best scores, practice time and a streak, shown together on the progress page. The progress rows live with the account, so the same record is there on the next visit.',
+      },
+    ],
+    shots: [
+      {
+        src: '/case/instrument-magus-piano.jpg',
+        alt: 'The Instrument Magus piano studio with a 49-key keyboard, computer-key labels, the lesson list and the next step shown',
+        caption:
+          'The piano studio maps the computer keyboard onto the keys and highlights the next note of the lesson. Each of the eight lessons steps through notes on the same keyboard.',
+      },
+      {
+        src: '/case/instrument-magus-drums.jpg',
+        alt: 'The Instrument Magus drum studio with a nine-piece kit and the lesson list',
+        caption:
+          'The drum studio draws all nine pieces with their keys on each pad. A tap or key plays the piece, and a metronome sits with the kit for keeping time.',
+      },
+    ],
+  },
+  {
     slug: 'inkroll',
     updated: '2026-12-24',
     title: 'Inkroll',
@@ -802,7 +990,7 @@ const studies: CaseStudy[] = [
   },
   {
     slug: 'mark-bit',
-    updated: '2026-12-29',
+    updated: '2026-12-30',
     title: 'Mark.bit',
     kicker: 'First portfolio',
     year: '2021',
@@ -860,11 +1048,14 @@ const studies: CaseStudy[] = [
   },
 ]
 
-// Client and commercial work leads every list; the two source-aggregating
-// products sit at the very end, below every other study. The next/previous
-// links follow this order.
+// Recent product builds lead the index; older versions, school and bootcamp
+// work follow, and Inkroll and Looking Glass keep their place at the very end,
+// below every other study. The next/previous links follow this order.
 const order = [
   'living-in-bible',
+  'parlote',
+  'hourly-wage-ledger',
+  'instrument-magus',
   'food-trip',
   'everly-wedding-planner',
   'safety-sparkle',

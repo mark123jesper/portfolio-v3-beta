@@ -10,10 +10,10 @@ import { Reveal } from '@/components/ui'
 import { site } from '@/lib/site'
 
 const numbers = [
-  ['Home first load, Next report', '204 kB', '186 kB'],
-  ['Home scripts fetched, uncompressed', '650 kB', '652 kB'],
-  ['/work first load, Next report', '202 kB', '158 kB'],
-  ['/motion first load, Next report', '181 kB', '137 kB'],
+  ['Home first load, Next report', '204 kB', '187 kB'],
+  ['Home scripts fetched, uncompressed', '650 kB', '655 kB'],
+  ['/work first load, Next report', '202 kB', '163 kB'],
+  ['/motion first load, Next report', '181 kB', '138 kB'],
   ['Hero scene chunk, deferred', '669 kB', '669 kB, after load, capable devices only'],
   ['Hero still', 'none', '72 kB WebP, every device'],
   ['WebGL work with the hero off screen', '0 draw calls', '0, scene paused'],
@@ -221,15 +221,15 @@ export default function Motion() {
               </div>
               <div className="mt-4 space-y-3 text-xs leading-relaxed text-muted">
                 <p>
-                  A first visit to the home page fetches 652 kB of script files, which is 219 kB gzipped including 31 kB
+                  A first visit to the home page fetches 655 kB of script files, which is 219 kB gzipped including 31 kB
                   of polyfills. The 669 kB hero scene is not in that count: it is a separate chunk fetched after load,
-                  on capable devices only. The featured switcher (4 kB) loads when the work section comes within
-                  400 px of the screen, and the case-study lightbox (3 kB) loads on the first screenshot click.
+                  on capable devices only. The featured switcher (4 kB) loads in an idle slice after the page has
+                  loaded, and the case-study lightbox (3 kB) loads on the first screenshot click.
                 </p>
                 <p>
                   GSAP is 44 kB gzipped. It stays in the first-load scripts on the home page because the hero headline
                   and scrub need it. On /work and /motion the page no longer requests it up front: the Next.js
-                  first-load report fell from 202 kB and 181 kB to 158 kB and 137 kB. Smooth scroll still fetches GSAP
+                  first-load report fell from 202 kB and 181 kB to 163 kB and 138 kB. Smooth scroll still fetches GSAP
                   with Lenis after hydration.
                 </p>
                 <p>

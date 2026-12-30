@@ -8,7 +8,7 @@ export const site = {
   email: 'whitecat123dev@gmail.com',
   url: 'https://www.whitecatdev.ca',
   /** ISO date of the site's last change — maintained by `npm run lastmod`. */
-  updated: '2026-12-29',
+  updated: '2026-12-30',
   description:
     'Mark Jesper Pillerva is a front-end developer in Ontario, Canada. He builds React, Next.js and Tailwind interfaces.',
 }
@@ -22,7 +22,7 @@ export const socials = [
 
 export const stats = [
   { value: '2 yrs', label: 'at Fligno' },
-  { value: '23', label: 'projects shipped' },
+  { value: '26', label: 'projects shipped' },
   { value: '5', label: 'roles so far' },
 ]
 
@@ -133,23 +133,23 @@ export type ClientProject = {
   legacy?: ProjectLegacy
 }
 
-// Client and commercial work leads the list, so the featured switcher and the
-// résumé open with it. The two source-aggregating products sit below it.
+// The featured five lead the switcher, the /work index and the résumé, in this
+// order. Every other project sits below them.
 export const featuredProjects: Project[] = [
   {
-    title: 'Safety, Sparkle & Green',
+    title: 'LIB: Living in Bible',
     year: '2026',
     description:
-      'A booking site for a Toronto-area home cleaning service: service pages, a two-minute booking flow and email confirmations.',
+      'A daily Bible PWA: all 31,102 verses of the KJV offline, five reading plans, devotionals, prayer and a journal. It is installable and usable without an account.',
     useCases: [
-      'Pricing a clean from the catalogue before booking',
-      'The office moving a job from request to completed',
-      'A customer keeping the arrival window in their inbox',
+      'A chapter a day with a streak that survives a closed tab',
+      'Studying offline, since the whole KJV ships with the app',
+      'Keeping highlights, notes, prayers and a journal in one library',
     ],
-    tags: ['Next.js', 'TypeScript', 'MongoDB', 'Tailwind CSS'],
-    image: '/projects/safety-sparkle.jpg',
-    live: 'https://www.ssghouseservices.ca',
-    caseStudy: '/work/safety-sparkle',
+    tags: ['Vite', 'React 19', 'TypeScript', 'Supabase'],
+    image: '/projects/lib.jpg',
+    live: 'https://lib.whitecatdev.ca',
+    caseStudy: '/work/living-in-bible',
   },
   {
     title: 'Everly Wedding Planner',
@@ -167,34 +167,19 @@ export const featuredProjects: Project[] = [
     caseStudy: '/work/everly-wedding-planner',
   },
   {
-    title: 'LIB: Living in Bible',
+    title: 'Safety, Sparkle & Green',
     year: '2026',
     description:
-      'A daily Bible PWA: all 31,102 verses of the KJV offline, five reading plans, devotionals, prayer and a journal. It is installable and usable without an account.',
+      'A booking site for a Toronto-area home cleaning service: service pages, a two-minute booking flow and email confirmations.',
     useCases: [
-      'A chapter a day with a streak that survives a closed tab',
-      'Studying offline, since the whole KJV ships with the app',
-      'Keeping highlights, notes, prayers and a journal in one library',
+      'Pricing a clean from the catalogue before booking',
+      'The office moving a job from request to completed',
+      'A customer keeping the arrival window in their inbox',
     ],
-    tags: ['Vite', 'React 19', 'TypeScript', 'Supabase'],
-    image: '/projects/lib.jpg',
-    live: 'https://lib.whitecatdev.ca',
-    caseStudy: '/work/living-in-bible',
-  },
-  {
-    title: 'Food Trip',
-    year: '2026',
-    description:
-      'A weekly meal planner built from your filters, one grocery list sorted by aisle, a cook mode for the kitchen, and four AI features fed by its own 60-recipe library.',
-    useCases: [
-      'Planning a week of dinners from one set of filters',
-      'Shopping a list that is already sorted by aisle',
-      'Cooking from the phone on the counter in cook mode',
-    ],
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'Groq'],
-    image: '/projects/foodtrip.jpg',
-    live: 'https://food-trip-ai.vercel.app',
-    caseStudy: '/work/food-trip',
+    tags: ['Next.js', 'TypeScript', 'MongoDB', 'Tailwind CSS'],
+    image: '/projects/safety-sparkle.jpg',
+    live: 'https://www.ssghouseservices.ca',
+    caseStudy: '/work/safety-sparkle',
   },
   {
     title: 'Inkroll',
@@ -212,6 +197,41 @@ export const featuredProjects: Project[] = [
     caseStudy: '/work/inkroll',
   },
   {
+    title: 'Parlote',
+    year: '2026',
+    description:
+      'A voice-first language PWA: seven courses from A0 to C2 with 252 short lessons and 1,260 practice moments, answerable by microphone or keyboard. Free during beta.',
+    useCases: [
+      'Learning phrases in seven languages from A0 to C2',
+      'Answering by microphone or by keyboard, whichever works',
+      'Installing the app and keeping each language’s progress',
+    ],
+    tags: ['Vite', 'React 19', 'TypeScript', 'Supabase', 'PWA'],
+    image: '/projects/parlote.jpg',
+    live: 'https://parlote.whitecatdev.ca',
+    caseStudy: '/work/parlote',
+  },
+]
+
+// Product builds, older versions and early projects sit below the featured
+// five; they share the home grid and the /work index.
+export const projectBuilds: Project[] = [
+  {
+    title: 'Food Trip',
+    year: '2026',
+    description:
+      'A weekly meal planner built from your filters, one grocery list sorted by aisle, a cook mode for the kitchen, and four AI features fed by its own 60-recipe library.',
+    useCases: [
+      'Planning a week of dinners from one set of filters',
+      'Shopping a list that is already sorted by aisle',
+      'Cooking from the phone on the counter in cook mode',
+    ],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Groq'],
+    image: '/projects/foodtrip.jpg',
+    live: 'https://food-trip-ai.vercel.app',
+    caseStudy: '/work/food-trip',
+  },
+  {
     title: 'Looking Glass',
     year: '2026',
     description:
@@ -225,6 +245,36 @@ export const featuredProjects: Project[] = [
     image: '/projects/looking-glass.jpg',
     live: 'https://lookingglass.whitecatdev.ca',
     caseStudy: '/work/looking-glass',
+  },
+  {
+    title: 'Hourly',
+    year: '2026',
+    description:
+      'A wage ledger and rate checker: record total pay and hours for each pay period, then check the effective hourly rate against the rate you agreed to or your blended average. Shortfalls are flagged.',
+    useCases: [
+      'Checking each payslip against the hourly rate you agreed to',
+      'Seeing which pay periods came in under your average rate',
+      'Taking the ledger with you as a CSV file or a printout',
+    ],
+    tags: ['Vite', 'React 19', 'TypeScript', 'Supabase'],
+    image: '/projects/ledger.jpg',
+    live: 'https://ledger.whitecatdev.ca',
+    caseStudy: '/work/hourly-wage-ledger',
+  },
+  {
+    title: 'Instrument Magus',
+    year: '2026',
+    description:
+      'Playable piano, guitar and drums studios with 24 guided lessons. Every key, string and pad sounds at concert pitch, and each lesson marks its steps as you play them.',
+    useCases: [
+      'Trying a piano, guitar or drum lesson without an account',
+      'Practising short lessons that mark each step as you play it',
+      'Keeping lessons mastered, best scores, practice time and a streak in one account',
+    ],
+    tags: ['Vite', 'React 19', 'TypeScript', 'Supabase', 'Web Audio API'],
+    image: '/projects/instrument-magus.jpg',
+    live: 'https://instrument-magus.pages.dev',
+    caseStudy: '/work/instrument-magus',
   },
   {
     title: 'White Cat Developer v2',

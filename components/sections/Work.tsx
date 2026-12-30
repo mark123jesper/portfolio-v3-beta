@@ -3,15 +3,22 @@ import Link from 'next/link'
 import TextReveal from '@/components/TextReveal'
 import { Reveal, Tag, ArrowUpRight } from '@/components/ui'
 import WorkSpotlightLazy from '@/components/sections/WorkSpotlightLazy'
-import { clientWork, featuredProjects, moreProjects, type Project, type ProjectLegacy } from '@/lib/site'
+import {
+  clientWork,
+  featuredProjects,
+  moreProjects,
+  projectBuilds,
+  type Project,
+  type ProjectLegacy,
+} from '@/lib/site'
 import { avifSrcSet, colorOf, sizeOf, webpSrcSet } from '@/lib/images'
 
-const spotlight = featuredProjects.filter((project) => project.caseStudy).slice(0, 3)
-const spotlightTitles = new Set(spotlight.map((project) => project.title))
-// Mark chose to keep the home grid order as it was (Inkroll and Looking Glass
-// after Food Trip); only the switcher, /work and the résumé put them last.
-const gridProjects = featuredProjects.filter((project) => !spotlightTitles.has(project.title))
-const totalProjects = featuredProjects.length + clientWork.length + moreProjects.length
+const spotlight = featuredProjects
+// The featured five fill the switcher; the remaining builds keep their own
+// order in the grid below it, with Food Trip and Looking Glass leading.
+const gridProjects = projectBuilds
+const totalProjects =
+  featuredProjects.length + projectBuilds.length + clientWork.length + moreProjects.length
 
 function ProjectGrid({ projects, className = 'mt-16' }: { projects: Project[]; className?: string }) {
   return (
@@ -152,8 +159,8 @@ export default function Work() {
                 Personal and client projects, from plain HTML through to React, Next.js and Laravel.
               </p>
               <p className="mt-2 max-w-xs text-xs leading-relaxed text-muted md:ml-auto">
-                {totalProjects} in all: {featuredProjects.length} featured, {clientWork.length} client builds at Fligno,{' '}
-                {moreProjects.length} experiments.
+                {totalProjects} in all: {featuredProjects.length} featured, {projectBuilds.length} project builds,{' '}
+                {clientWork.length} client builds at Fligno, {moreProjects.length} experiments.
               </p>
               <Link href="/work" className="label link-underline mt-4 inline-block text-accent hover:text-ink">
                 All case studies

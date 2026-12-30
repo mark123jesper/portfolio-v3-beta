@@ -11,7 +11,7 @@ import type { Project } from '@/lib/site'
 
 /**
  * The featured build switcher: one large project at a time with a row of
- * circular numbered thumbnails that really move between the three builds.
+ * numbered thumbnail buttons that really move between the featured builds.
  * Content fades and rises on change, or swaps without motion when the reader
  * asks for less.
  */
@@ -127,7 +127,7 @@ export default function WorkSpotlight({ projects }: { projects: Project[] }) {
       )}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-        <div role="group" aria-label="Featured projects" className="flex items-center gap-3">
+        <div role="group" aria-label="Featured projects" className="flex flex-wrap items-center gap-3">
           {projects.map((item, position) => {
             const active = position === index
             return (

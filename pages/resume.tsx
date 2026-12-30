@@ -6,10 +6,8 @@ import Nav from '@/components/Nav'
 import PageHead from '@/components/PageHead'
 import { education, experience, featuredProjects, site, skillGroups, socials } from '@/lib/site'
 
-const selectedTitles = ['Everly Wedding Planner', 'Safety, Sparkle & Green', 'LIB: Living in Bible', 'Food Trip']
-const selected = selectedTitles
-  .map((title) => featuredProjects.find((project) => project.title === title))
-  .filter((project): project is (typeof featuredProjects)[number] => Boolean(project))
+// The résumé opens with the same five featured builds, in the same order.
+const selected = featuredProjects
 
 const contact = [
   { label: site.email, href: `mailto:${site.email}` },

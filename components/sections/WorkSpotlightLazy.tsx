@@ -36,7 +36,10 @@ export default function WorkSpotlightLazy({ projects }: { projects: Project[] })
       {ready ? (
         <WorkSpotlight projects={projects} />
       ) : (
-        <div aria-hidden className="min-h-[760px] md:min-h-[540px]" />
+        <div
+          aria-hidden
+          className="min-h-[1110px] sm:min-h-[990px] md:min-h-[830px] lg:min-h-[645px] xl:min-h-[530px]"
+        />
       )}
     </div>
   )
